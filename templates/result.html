@@ -7,20 +7,47 @@
   <div class="matrix">
     {% for n in ["1","4","7","2","5","8","3","6","9"] %}
       <div class="cell">
-        <span class="num">{{ n }}</span>
-        <span class="count">{{ n * matrix[n] if matrix[n] else '—' }}</span>
+        {% if matrix[n] %}
+          <span class="count">{{ n * matrix[n] }}</span>
+        {% else %}
+          <span class="empty">—</span>
+        {% endif %}
       </div>
     {% endfor %}
   </div>
 
-  <p class="muted">Рабочие числа: {{ wn | join(', ') }}</p>
+  <p class="wn">Рабочие числа: <strong>{{ wn | join(', ') }}</strong></p>
 
   <h2>Цифры</h2>
-  <ul class="digits">
-    {% for d in "123456789" %}
-      <li>{{ d }}: {{ matrix[d] }}</li>
+  <div class="accordion">
+    {% for item in digits %}
+      <details class="item" {% if item.count > 0 %}open{% endif %}>
+        <summary>
+          <span class="item-title">{{ item.digit }} — {{ item.name }}</span>
+          <span class="badge {% if item.count == 0 %}badge-empty{% endif %}">
+            {% if item.count %}{{ item.count }}{% else %}0{% endif %}
+          </span>
+        </summary>
+        <p class="item-text">{{ item.text }}</p>
+      </details>
     {% endfor %}
-  </ul>
+  </div>
+
+<h2>Линии</h2>
+<div class="accordion">
+  {% for line in lines %}
+    <details class="item" {% if line.filled > 0 %}open{% endif %}>
+      <summary>
+        <span class="item-title">{{ line.name }}</span>
+        <span class="badge {% if line.filled == 0 %}badge-empty{% endif %}">
+          {{ line.filled }}
+        </span>
+      </summary>
+      <p class="item-text">{{ line.text }}</p>
+      <p class="item-hint">Ячейки: {{ line.cells[0] }}-{{ line.cells[1] }}-{{ line.cells[2] }}</p>
+    </details>
+  {% endfor %}
+</div>
 
   <a href="{{ url_for('index') }}" class="back">← Рассчитать ещё</a>
 {% endblock %}

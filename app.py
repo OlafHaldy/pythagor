@@ -1,12 +1,21 @@
 from datetime import date
+
 from flask import Flask, render_template, request
-from numerology import build_matrix, working_numbers
+
+from numerology import (
+    build_matrix,
+    interpret_digits,
+    interpret_lines,
+    working_numbers,
+)
 
 app = Flask(__name__)
+
 
 @app.route("/healthz")
 def healthz():
     return "ok"
+
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -17,15 +26,22 @@ def index():
                 raise ValueError
             birthdate = date(y, m, d)
         except (KeyError, ValueError):
-            return render_template("index.html", error="Введите корректную дату рождения"), 400
+            return (
+                render_template("index.html", error="Введите корректную дату рождения"),
+                400,
+            )
 
+        matrix = build_matrix(d, m, y)
         return render_template(
             "result.html",
-            matrix=build_matrix(d, m, y),
+            matrix=matrix,
             wn=working_numbers(d, m, y),
             birthdate=birthdate,
+            digits=interpret_digits(matrix),
+            lines=interpret_lines(matrix),
         )
     return render_template("index.html")
+
 
 if __name__ == "__main__":
     app.run(debug=True)

@@ -20,3 +20,54 @@ button:active { transform: translateY(1px); }
 .cell .num { font-size: .8rem; color: #9ca3af; }
 .cell .count { font-size: clamp(1rem, 5vw, 1.6rem); font-weight: 600; }
 .back { display: inline-block; margin-top: 24px; color: #4f46e5; text-decoration: none; }
+/* Матрица: только цифры */
+.cell .empty { color: #d1d5db; font-size: 1.2rem; }
+
+/* Рабочие числа */
+.wn { text-align: center; margin: 16px 0 8px; color: #4b5563; }
+
+/* Аккордеон */
+.accordion { display: grid; gap: 8px; margin-bottom: 24px; }
+.item {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.05);
+  overflow: hidden;
+}
+.item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+}
+.item summary::-webkit-details-marker { display: none; }
+.item summary::after {
+  content: "+";
+  color: #9ca3af;
+  font-weight: 400;
+  font-size: 1.2rem;
+  margin-left: 4px;
+  transition: transform .15s;
+}
+.item[open] summary::after { content: "−"; }
+.item-title { flex: 1; }
+.badge {
+  background: #eef2ff;
+  color: #4338ca;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: .85rem;
+  font-weight: 600;
+  min-width: 28px;
+  text-align: center;
+}
+.badge-empty { background: #f3f4f6; color: #9ca3af; }
+.item-text { margin: 0 16px 12px; color: #374151; line-height: 1.5; }
+.item-hint { margin: 0 16px 14px; color: #9ca3af; font-size: .85rem; }
+
+/* Кнопка «назад» */
+.back { display: inline-block; margin-top: 8px; color: #4f46e5; text-decoration: none; }
