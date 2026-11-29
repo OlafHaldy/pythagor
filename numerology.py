@@ -58,6 +58,7 @@ def interpret_lines(matrix: dict[str, int]) -> list[dict]:
             "filled": filled,
             "total": total,
             "overloaded": overloaded,
+            "captured_digits": list(cells) if overloaded else [],
             "text": entry["levels"].get(key, ""),
         })
     return result

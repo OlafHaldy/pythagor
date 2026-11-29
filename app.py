@@ -2,6 +2,7 @@ from datetime import date
 
 from flask import Flask, render_template, request
 
+from facts import build_facts
 from interpreter import build_narrative, build_planes
 from numerology import (
     build_matrix,
@@ -34,15 +35,18 @@ def index():
 
         matrix = build_matrix(d, m, y)
         lines_data = interpret_lines(matrix)
+        digits_data = interpret_digits(matrix)
+        facts = build_facts(matrix, lines_data, digits_data)
         return render_template(
             "result.html",
             matrix=matrix,
             wn=working_numbers(d, m, y),
             birthdate=birthdate,
-            digits=interpret_digits(matrix),
+            digits=digits_data,
             lines=lines_data,
-            narrative=build_narrative(matrix, lines_data),
+            narrative=build_narrative(matrix, lines_data, facts),
             planes=build_planes(matrix),
+            facts=facts,
         )
     return render_template("index.html")
 

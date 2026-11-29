@@ -53,6 +53,14 @@
           </span>
         </summary>
         <p class="item-text">{{ item.text }}</p>
+        {% set fact = facts.digits[item.digit] %}
+        {% if fact.captures %}
+          {% for cap in fact.captures %}
+            <p class="item-hint captured">
+              Под захватом «{{ cap.line }}»: {{ cap.full }}
+            </p>
+          {% endfor %}
+        {% endif %}
       </details>
     {% endfor %}
   </div>
@@ -68,6 +76,11 @@
           </span>
         </summary>
         <p class="item-text">{{ line.text }}</p>
+        {% if line.overloaded %}
+          <p class="item-hint captured">
+            Захватывает цифры: {{ line.captured_digits | join(', ') }} — они работают на линию, а не на себя.
+          </p>
+        {% endif %}
         <p class="item-hint">Ячейки: {{ line.cells[0] }}-{{ line.cells[1] }}-{{ line.cells[2] }}</p>
       </details>
     {% endfor %}
