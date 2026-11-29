@@ -3,6 +3,17 @@
 {% block content %}
   <h1>Психоматрица</h1>
   <p class="muted">Дата рождения: {{ birthdate.strftime('%d.%m.%Y') }}</p>
+  {% if narrative %}
+<section class="narrative">
+  <h2>Описание</h2>
+  {% for block in narrative %}
+    <div class="narrative-block">
+      <h3>{{ block.title }}</h3>
+      <p>{{ block.text }}</p>
+    </div>
+  {% endfor %}
+</section>
+{% endif %}
 
   <div class="matrix">
     {% for n in ["1","4","7","2","5","8","3","6","9"] %}

@@ -102,3 +102,13 @@ button:active { transform: translateY(1px); }
   font-size: .85rem;
 }
 .footer a { color: #9ca3af; text-decoration: underline; }
+.narrative { margin-bottom: 24px; }
+.narrative-block {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.05);
+}
+.narrative-block h3 { margin: 0 0 6px; font-size: 1rem; }
+.narrative-block p { margin: 0; color: #374151; line-height: 1.5; }
