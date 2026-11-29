@@ -112,3 +112,4 @@ button:active { transform: translateY(1px); }
 }
 .narrative-block h3 { margin: 0 0 6px; font-size: 1rem; }
 .narrative-block p { margin: 0; color: #374151; line-height: 1.5; }
+.badge-overload { background: #fef3c7; color: #92400e; }

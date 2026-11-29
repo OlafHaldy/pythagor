@@ -46,11 +46,18 @@ def interpret_lines(matrix: dict[str, int]) -> list[dict]:
     result = []
     for cells, entry in _INTERP["lines"].items():
         filled = sum(1 for c in cells if matrix[c] > 0)
-        key = "3+" if filled >= 3 else str(filled)
+        total = sum(matrix[c] for c in cells)
+        overloaded = total >= 6
+        if overloaded:
+            key = "overload"
+        else:
+            key = "3+" if filled >= 3 else str(filled)
         result.append({
             "cells": cells,
             "name": entry["name"],
             "filled": filled,
+            "total": total,
+            "overloaded": overloaded,
             "text": entry["levels"].get(key, ""),
         })
     return result

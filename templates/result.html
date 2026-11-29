@@ -3,17 +3,30 @@
 {% block content %}
   <h1>Психоматрица</h1>
   <p class="muted">Дата рождения: {{ birthdate.strftime('%d.%m.%Y') }}</p>
+
   {% if narrative %}
-<section class="narrative">
-  <h2>Описание</h2>
-  {% for block in narrative %}
-    <div class="narrative-block">
-      <h3>{{ block.title }}</h3>
-      <p>{{ block.text }}</p>
-    </div>
-  {% endfor %}
-</section>
-{% endif %}
+    <section class="narrative">
+      <h2>Описание</h2>
+      {% for block in narrative %}
+        <div class="narrative-block">
+          <h3>{{ block.title }}</h3>
+          <p>{{ block.text }}</p>
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  {% if planes %}
+    <section class="narrative">
+      <h2>Плоскости</h2>
+      {% for block in planes %}
+        <div class="narrative-block">
+          <h3>{{ block.title }}</h3>
+          <p>{{ block.text }}</p>
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
 
   <div class="matrix">
     {% for n in ["1","4","7","2","5","8","3","6","9"] %}
@@ -44,21 +57,21 @@
     {% endfor %}
   </div>
 
-<h2>Линии</h2>
-<div class="accordion">
-  {% for line in lines %}
-    <details class="item" {% if line.filled > 0 %}open{% endif %}>
-      <summary>
-        <span class="item-title">{{ line.name }}</span>
-        <span class="badge {% if line.filled == 0 %}badge-empty{% endif %}">
-          {{ line.filled }}
-        </span>
-      </summary>
-      <p class="item-text">{{ line.text }}</p>
-      <p class="item-hint">Ячейки: {{ line.cells[0] }}-{{ line.cells[1] }}-{{ line.cells[2] }}</p>
-    </details>
-  {% endfor %}
-</div>
+  <h2>Линии</h2>
+  <div class="accordion">
+    {% for line in lines %}
+      <details class="item" {% if line.filled > 0 %}open{% endif %}>
+        <summary>
+          <span class="item-title">{{ line.name }}</span>
+          <span class="badge {% if line.overloaded %}badge-overload{% elif line.filled == 0 %}badge-empty{% endif %}">
+            {% if line.overloaded %}перегруз{% else %}{{ line.filled }}{% endif %}
+          </span>
+        </summary>
+        <p class="item-text">{{ line.text }}</p>
+        <p class="item-hint">Ячейки: {{ line.cells[0] }}-{{ line.cells[1] }}-{{ line.cells[2] }}</p>
+      </details>
+    {% endfor %}
+  </div>
 
   <a href="{{ url_for('index') }}" class="back">← Рассчитать ещё</a>
 {% endblock %}
