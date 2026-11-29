@@ -1,0 +1,31 @@
+from datetime import date
+from flask import Flask, render_template, request
+from numerology import build_matrix, working_numbers
+
+app = Flask(__name__)
+
+@app.route("/healthz")
+def healthz():
+    return "ok"
+
+@app.route("/", methods=["GET", "POST"])
+def index():
+    if request.method == "POST":
+        try:
+            y, m, d = map(int, request.form["birthdate"].split("-"))
+            if not (1900 <= y <= date.today().year):
+                raise ValueError
+            birthdate = date(y, m, d)
+        except (KeyError, ValueError):
+            return render_template("index.html", error="Введите корректную дату рождения"), 400
+
+        return render_template(
+            "result.html",
+            matrix=build_matrix(d, m, y),
+            wn=working_numbers(d, m, y),
+            birthdate=birthdate,
+        )
+    return render_template("index.html")
+
+if __name__ == "__main__":
+    app.run(debug=True)

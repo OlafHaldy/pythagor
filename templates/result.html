@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Результат — Квадрат Пифагора{% endblock %}
+{% block content %}
+  <h1>Психоматрица</h1>
+  <p class="muted">Дата рождения: {{ birthdate.strftime('%d.%m.%Y') }}</p>
+
+  <div class="matrix">
+    {% for n in ["1","4","7","2","5","8","3","6","9"] %}
+      <div class="cell">
+        <span class="num">{{ n }}</span>
+        <span class="count">{{ n * matrix[n] if matrix[n] else '—' }}</span>
+      </div>
+    {% endfor %}
+  </div>
+
+  <p class="muted">Рабочие числа: {{ wn | join(', ') }}</p>
+
+  <h2>Цифры</h2>
+  <ul class="digits">
+    {% for d in "123456789" %}
+      <li>{{ d }}: {{ matrix[d] }}</li>
+    {% endfor %}
+  </ul>
+
+  <a href="{{ url_for('index') }}" class="back">← Рассчитать ещё</a>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Квадрат Пифагора</h1>
+  <p>Введите дату рождения, чтобы построить психоматрицу.</p>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post" class="card">
+    <label for="birthdate">Дата рождения</label>
+    <input type="date" id="birthdate" name="birthdate" required
+           min="1900-01-01" max="{{ today if today else '2026-12-31' }}">
+    <button type="submit">Рассчитать</button>
+  </form>
+{% endblock %}
