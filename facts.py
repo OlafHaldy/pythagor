@@ -13,6 +13,26 @@ for _arch, _data in _CAPTURES["archetypes"].items():
     for _line in _data["lines"]:
         _ARCH_BY_LINE[_line] = _arch
 
+_LINE_TYPE = {
+    "147": "человек-цель",
+    "258": "человек-семья",
+    "369": "человек-стабильность",
+    "123": "человек-самооценка",
+    "456": "человек-быт",
+    "789": "человек-талант",
+    "159": "человек-знание",
+    "357": "человек-темперамент",
+}
+
+_ARCH_TYPE = {
+    "action": "действия",
+    "connection": "связи",
+    "stability": "устойчивости",
+    "intensity": "накала",
+}
+
+_DIGIT_PRIORITY = "129754836"
+
 
 def _digit_level(count: int) -> str:
     if count == 0:
@@ -47,6 +67,7 @@ def _plane_level(total: int, filled: int) -> str:
         return "balanced"
     return "partial"
 
+
 def build_transitions(matrix: dict[str, int]) -> list[dict]:
     result = []
     for pair in _TRANSITIONS["pairs"]:
@@ -59,8 +80,100 @@ def build_transitions(matrix: dict[str, int]) -> list[dict]:
                 "short": pair["short"],
             })
     return result
+
+
+def _build_dominant(matrix, lines, plane_facts):
+    lead_line = max(lines, key=lambda l: (l["total"], l["filled"]))
+    arch = _ARCH_BY_LINE.get(lead_line["cells"], "")
+    lead_digit = max(
+        "123456789",
+        key=lambda d: (matrix[d], -_DIGIT_PRIORITY.index(d)),
+    )
+    lead_plane_key, lead_plane = max(
+        plane_facts.items(), key=lambda kv: kv[1]["total"]
+    )
+    return {
+        "line": {
+            "cells": lead_line["cells"],
+            "name": lead_line["name"],
+            "type": _LINE_TYPE.get(lead_line["cells"], "человек"),
+            "arch": arch,
+            "arch_name": _ARCH_TYPE.get(arch, ""),
+            "overloaded": lead_line["overloaded"],
+            "total": lead_line["total"],
+        },
+        "digit": {
+            "digit": lead_digit,
+            "count": matrix[lead_digit],
+        },
+        "plane": {
+            "key": lead_plane_key,
+            "title": lead_plane["title"],
+            "level": lead_plane["level"],
+        },
+    }
+
+
+def _build_conflicts(matrix, lines, plane_facts):
+    by_line = {}  # cells -> conflict dict
+
+    # Правило 1 + 2: объединяем по линии
+    for line in lines:
+        cells = line["cells"]
+        strong = [c for c in cells if matrix[c] >= 3]
+        weak = [c for c in cells if matrix[c] <= 1]
+        empty = [c for c in cells if matrix[c] == 0]
+        overloaded = line["overloaded"]
+
+        if not (strong and weak):
+            continue
+
+        # вес: сумма сильных * количество слабых (+ бонус за перегруз)
+        weight = sum(matrix[c] for c in strong) * len(weak)
+        if overloaded:
+            weight += 2
+
+        by_line[cells] = {
+            "line": line["name"],
+            "cells": cells,
+            "strong": strong,
+            "weak": weak,
+            "empty": empty,
+            "overloaded": overloaded,
+            "weight": weight,
+        }
+
+    # Правило 3: перегруженная плоскость ↔ пустая линия
+    plane_lines = {
+        "mental": ["147", "123", "159"],
+        "emotional": ["258", "357"],
+        "physical": ["369", "456", "789"],
+    }
+    line_map = {l["cells"]: l for l in lines}
+    for key, pf in plane_facts.items():
+        if pf["level"] != "overload":
+            continue
+        for cells in plane_lines.get(key, []):
+            line = line_map.get(cells)
+            if line and line["filled"] == 0:
+                # вес ниже, чем у line-конфликтов, но выше нуля
+                by_line.setdefault(cells, {
+                    "line": line["name"],
+                    "cells": cells,
+                    "strong": [],
+                    "weak": [],
+                    "empty": [],
+                    "overloaded": False,
+                    "weight": 0,
+                    "plane": pf["title"],
+                })
+
+    # сортировка по весу (убывание), стабильная по порядку линий
+    result = sorted(by_line.values(), key=lambda c: -c["weight"])
+    return result
+
+
 def build_facts(matrix: dict[str, int], lines: list[dict], digits: list[dict]) -> dict:
-    # карта: цифра -> список перегруженных линий (только для непустых цифр)
     captured_by = {}
     for line in lines:
         if line["overloaded"]:
@@ -129,4 +242,6 @@ def build_facts(matrix: dict[str, int], lines: list[dict], digits: list[dict]) -
         "lines": line_facts,
         "planes": plane_facts,
         "transitions": build_transitions(matrix),
+        "dominant": _build_dominant(matrix, lines, plane_facts),
+        "conflicts": _build_conflicts(matrix, lines, plane_facts),
     }

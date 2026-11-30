@@ -3,7 +3,13 @@ from datetime import date
 from flask import Flask, render_template, request
 
 from facts import build_facts
-from interpreter import build_narrative, build_planes
+from interpreter import (
+    build_narrative,
+    build_planes,
+    build_portrait,
+    build_conflicts_block,
+    build_transitions_block,
+)
 from numerology import (
     build_matrix,
     interpret_digits,
@@ -46,8 +52,10 @@ def index():
             lines=lines_data,
             narrative=build_narrative(matrix, lines_data, facts),
             planes=build_planes(matrix),
+            portrait=build_portrait(facts),
+            transitions=build_transitions_block(facts),   # ← dict
+            conflicts=build_conflicts_block(facts),
             facts=facts,
-            transitions=facts["transitions"],
         )
     return render_template("index.html")
 

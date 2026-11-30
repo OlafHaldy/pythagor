@@ -10,7 +10,10 @@ def working_numbers(day: int, month: int, year: int) -> list[int]:
     digits = [int(c) for c in f"{day:02d}{month:02d}{year:04d}"]
     w1 = sum(digits)
     w2 = sum(int(c) for c in str(w1))
-    w3 = w1 - 2 * int(str(day)[0])
+    if year >= 2000:
+        w3 = w1 + 19
+    else:
+        w3 = w1 - 2 * int(str(day)[0])
     w4 = sum(int(c) for c in str(w3))
     return [w1, w2, w3, w4]
 
@@ -59,6 +62,7 @@ def interpret_lines(matrix: dict[str, int]) -> list[dict]:
             "total": total,
             "overloaded": overloaded,
             "captured_digits": list(cells) if overloaded else [],
+            "captured_digits_filled": [c for c in cells if matrix[c] > 0] if overloaded else [],
             "text": entry["levels"].get(key, ""),
         })
     return result

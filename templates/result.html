@@ -4,6 +4,13 @@
   <h1>Психоматрица</h1>
   <p class="muted">Дата рождения: {{ birthdate.strftime('%d.%m.%Y') }}</p>
 
+  {% if portrait %}
+    <section class="narrative portrait">
+      <h2>{{ portrait.title }}</h2>
+      <p>{{ portrait.text }}</p>
+    </section>
+  {% endif %}
+
   {% if narrative %}
     <section class="narrative">
       <h2>Описание</h2>
@@ -27,16 +34,39 @@
       {% endfor %}
     </section>
   {% endif %}
+
   {% if transitions %}
     <section class="narrative">
-      <h2>Переходы</h2>
-      {% for t in transitions %}
-        <div class="narrative-block">
-          <p>{{ t.text }}</p>
-        </div>
-      {% endfor %}
+      <h2>{{ transitions.title }}</h2>
+      <p>{{ transitions.text }}</p>
     </section>
   {% endif %}
+
+  {% if conflicts %}
+    <section class="narrative conflicts">
+      <h2>Противоречия</h2>
+      {% for c in conflicts.top %}
+        <div class="narrative-block">
+          <h3>{{ c.title }}</h3>
+          <p>{{ c.text }}</p>
+        </div>
+      {% endfor %}
+      {% if conflicts.rest %}
+        <details class="item">
+          <summary>
+            <span class="item-title">Показать ещё ({{ conflicts.rest|length }})</span>
+          </summary>
+          {% for c in conflicts.rest %}
+            <div class="narrative-block">
+              <h3>{{ c.title }}</h3>
+              <p>{{ c.text }}</p>
+            </div>
+          {% endfor %}
+        </details>
+      {% endif %}
+    </section>
+  {% endif %}
+
   <div class="matrix">
     {% for n in ["1","4","7","2","5","8","3","6","9"] %}
       <div class="cell">
@@ -85,9 +115,9 @@
           </span>
         </summary>
         <p class="item-text">{{ line.text }}</p>
-        {% if line.overloaded %}
+        {% if line.overloaded and line.captured_digits_filled %}
           <p class="item-hint captured">
-            Захватывает цифры: {{ line.captured_digits | join(', ') }} — они работают на линию, а не на себя.
+            Захватывает цифры: {{ line.captured_digits_filled | join(', ') }} — они работают на линию, а не на себя.
           </p>
         {% endif %}
         <p class="item-hint">Ячейки: {{ line.cells[0] }}-{{ line.cells[1] }}-{{ line.cells[2] }}</p>

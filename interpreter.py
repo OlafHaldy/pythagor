@@ -47,6 +47,24 @@ def _plane_text(cells: str, matrix: dict[str, int]) -> str:
     return "Плоскость работает частично: не все ячейки заполнены, есть зоны развития."
 
 
+def _genitive_by_key(key: str) -> str:
+    """Родительный падеж для названий плоскостей по ключу."""
+    return {
+        "mental": "ментальной плоскости",
+        "emotional": "эмоциональной плоскости",
+        "physical": "физической плоскости",
+    }.get(key, "плоскости")
+
+
+def _join_sentences(parts: list[str]) -> str:
+    """Склеивает непустые части через ';', ставит заглавную и точку."""
+    clean = [p.strip() for p in parts if p and p.strip()]
+    if not clean:
+        return ""
+    text = "; ".join(clean)
+    return text[0].upper() + text[1:] + "."
+
+
 def build_planes(matrix: dict[str, int]) -> list[dict]:
     return [
         {"title": p["title"], "text": _plane_text(p["cells"], matrix)}
@@ -54,17 +72,13 @@ def build_planes(matrix: dict[str, int]) -> list[dict]:
     ]
 
 
-
 def build_transitions_block(facts: dict) -> dict | None:
     tr = facts.get("transitions", [])
-
     if not tr:
         return None
-
-    parts = [t["short"] for t in tr]
-    text = "; ".join(parts)
-    text = text[0].upper() + text[1:] + "."
-
+    text = _join_sentences([t.get("short", "") for t in tr])
+    if not text:
+        return None
     return {"title": "Переходы", "text": text}
 
 
@@ -80,7 +94,9 @@ def build_narrative(matrix: dict[str, int], lines: list[dict], facts: dict) -> l
             fact = facts["digits"][d]
 
             if "captures" in fact:
-                parts.append(fact["captures"][0]["short"])
+                # все capture-описания (у одной цифры может быть несколько линий)
+                for cap in fact["captures"]:
+                    parts.append(cap["short"])
             elif c == 0 or c >= 2:
                 parts.append(_digit_short(d, c))
 
@@ -95,10 +111,107 @@ def build_narrative(matrix: dict[str, int], lines: list[dict], facts: dict) -> l
             for d in theme["digits"]:
                 parts.append(_digit_short(d, matrix[d]))
 
-        text = "; ".join(parts)
-        text = text[0].upper() + text[1:] + "."
+        text = _join_sentences(parts)
+        if not text:
+            continue  # тема не даёт осмысленного текста — пропускаем
         blocks.append({"title": theme["title"], "text": text})
 
-
-
     return blocks
+
+
+def build_portrait(facts: dict) -> dict | None:
+    d = facts.get("dominant")
+    if not d:
+        return None
+
+    line = d["line"]
+    digit = d["digit"]
+    plane = d["plane"]
+
+    # 1. Доминанта
+    parts = [f"Это {line['type']}"]
+    if line["arch_name"]:
+        parts[0] += f" (линия {line['arch_name']}, «{line['name']}»)"
+    parts[0] += "."
+
+    # 2. Ведущая цифра
+    parts.append(
+        f"Ведущая цифра — {digit['digit']} "
+        f"({facts['digits'][digit['digit']]['name']}), в количестве {digit['count']}."
+    )
+
+    # 3. Перегруз / зона
+    if line["overloaded"]:
+        parts.append(
+            f"Линия «{line['name']}» перегружена — человек вкладывает в неё больше, "
+            f"чем требуется, и рискует износом."
+        )
+    elif line["total"] <= 2:
+        parts.append(
+            f"Линия «{line['name']}» в зоне развития — опора формируется через опыт."
+        )
+
+    # 4. Плоскость
+    if plane["level"] == "overload":
+        parts.append(
+            f"На фоне перегруженной {_genitive_by_key(plane['key'])} — "
+            f"ресурс уходит в одну сферу, остальные ждут."
+        )
+    elif plane["level"] == "zone":
+        parts.append(
+            f"{plane['title']} пуста — эта сфера требует сознательного внимания."
+        )
+
+    # 5. Следствие
+    parts.append(
+        "Сила — в способности держать направление; задача — "
+        "направить её в русло, а не тратить на всё сразу."
+    )
+
+    return {"title": "Портрет", "text": " ".join(parts)}
+
+
+def build_conflicts_block(facts: dict) -> dict | None:
+    conflicts = facts.get("conflicts", [])
+    if not conflicts:
+        return None
+
+    blocks = []
+    for c in conflicts:
+        line = c["line"]
+        strong = c.get("strong", [])
+        weak = c.get("weak", [])
+        empty = c.get("empty", [])
+        overloaded = c.get("overloaded", False)
+
+        if strong and weak:
+            text = (
+                f"Сильные цифры ({', '.join(strong)}) тянут линию «{line}», "
+                f"но слабые ({', '.join(weak)}) не дают опоры — "
+                f"сила уходит в перекос."
+            )
+            if overloaded and empty:
+                text += (
+                    f" При этом линия перегружена, а цифра "
+                    f"{', '.join(empty)} пуста — линия держится на сильных, "
+                    f"третья остаётся зоной развития."
+                )
+            elif overloaded:
+                text += " Линия перегружена — работает на пределе."
+        elif "plane" in c:
+            text = (
+                f"{c['plane']} перегружена, а линия «{line}» пуста — "
+                f"плоскость давит на линию, которая не готова её держать."
+            )
+        else:
+            continue
+
+        blocks.append({"title": line, "text": text})
+
+    if not blocks:
+        return None
+
+    return {
+        "top": blocks[:3],
+        "rest": blocks[3:] if len(blocks) > 3 else [],
+    }
