@@ -89,6 +89,17 @@
       {% endif %}
     </section>
   {% endif %}
+    {% if scenarios %}
+    <section class="narrative scenarios">
+      <h2>{{ scenarios.title }}</h2>
+      {% for b in scenarios.blocks %}
+        <div class="narrative-block">
+          <h3>{{ b.title }}</h3>
+          <p>{{ b.text }}</p>
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
 
   <div class="matrix">
     {% for n in ["1","4","7","2","5","8","3","6","9"] %}

@@ -10,6 +10,7 @@ from interpreter import (
     build_conflicts_block,
     build_transitions_block,
     build_karma_block,
+    build_scenarios_block,
 )
 from numerology import (
     build_matrix,
@@ -57,6 +58,7 @@ def index():
             transitions=build_transitions_block(facts),   # ← dict
             conflicts=build_conflicts_block(facts),
             karma=build_karma_block(facts),
+            scenarios=build_scenarios_block(facts),
             facts=facts,
         )
     return render_template("index.html")

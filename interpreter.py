@@ -228,3 +228,20 @@ def build_karma_block(facts: dict) -> dict | None:
         "digits": digits,
         "lines": lines,
     }
+def build_scenarios_block(facts: dict) -> dict | None:
+    lines_facts = facts.get("lines", {})
+    scenarios = _NARR.get("scenarios", {}).get("lines", {})
+
+    blocks = []
+    for cells, line in lines_facts.items():
+        level = line["level"]
+        if level not in ("overload", "zone"):
+            continue
+        text = scenarios.get(cells, {}).get(level)
+        if not text:
+            continue
+        blocks.append({"title": line["name"], "text": text})
+
+    if not blocks:
+        return None
+    return {"title": "Сценарии", "blocks": blocks}
