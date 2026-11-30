@@ -229,18 +229,31 @@ def build_karma_block(facts: dict) -> dict | None:
         "lines": lines,
     }
 def build_scenarios_block(facts: dict) -> dict | None:
-    lines_facts = facts.get("lines", {})
-    scenarios = _NARR.get("scenarios", {}).get("lines", {})
+    scenarios = _NARR.get("scenarios", {})
+    lines_scenarios = scenarios.get("lines", {})
+    digits_scenarios = scenarios.get("digits", {})
 
     blocks = []
-    for cells, line in lines_facts.items():
+
+    # 1. Сценарии линий (overload / zone)
+    for cells, line in facts.get("lines", {}).items():
         level = line["level"]
         if level not in ("overload", "zone"):
             continue
-        text = scenarios.get(cells, {}).get(level)
+        text = lines_scenarios.get(cells, {}).get(level)
         if not text:
             continue
         blocks.append({"title": line["name"], "text": text})
+
+    # 2. Сценарии перегруженных цифр (count >= 4)
+    for dgt, fact in facts.get("digits", {}).items():
+        if fact["count"] >= 4:
+            text = digits_scenarios.get(dgt)
+            if text:
+                blocks.append({
+                    "title": f"{dgt} — {fact['name']} (перегруз)",
+                    "text": text,
+                })
 
     if not blocks:
         return None
