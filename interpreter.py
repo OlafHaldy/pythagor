@@ -54,27 +54,51 @@ def build_planes(matrix: dict[str, int]) -> list[dict]:
     ]
 
 
+
+def build_transitions_block(facts: dict) -> dict | None:
+    tr = facts.get("transitions", [])
+
+    if not tr:
+        return None
+
+    parts = [t["short"] for t in tr]
+    text = "; ".join(parts)
+    text = text[0].upper() + text[1:] + "."
+
+    return {"title": "Переходы", "text": text}
+
+
 def build_narrative(matrix: dict[str, int], lines: list[dict], facts: dict) -> list[dict]:
     line_map = {l["cells"]: l for l in lines}
     blocks = []
+
     for theme in THEMES:
         parts = []
+
         for d in theme["digits"]:
             c = matrix[d]
             fact = facts["digits"][d]
+
             if "captures" in fact:
                 parts.append(fact["captures"][0]["short"])
             elif c == 0 or c >= 2:
                 parts.append(_digit_short(d, c))
+
         for cells in theme["lines"]:
             line = line_map[cells]
             f, o = line["filled"], line["overloaded"]
+
             if o or f == 0 or f >= 2:
                 parts.append(_line_short(cells, f, o))
+
         if not parts:
             for d in theme["digits"]:
                 parts.append(_digit_short(d, matrix[d]))
+
         text = "; ".join(parts)
         text = text[0].upper() + text[1:] + "."
         blocks.append({"title": theme["title"], "text": text})
+
+
+
     return blocks

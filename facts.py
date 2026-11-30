@@ -4,6 +4,9 @@ from pathlib import Path
 _CAPTURES = json.loads(
     Path(__file__).with_name("captures.json").read_text(encoding="utf-8")
 )
+_TRANSITIONS = json.loads(
+    Path(__file__).with_name("transitions.json").read_text(encoding="utf-8")
+)
 
 _ARCH_BY_LINE = {}
 for _arch, _data in _CAPTURES["archetypes"].items():
@@ -44,7 +47,18 @@ def _plane_level(total: int, filled: int) -> str:
         return "balanced"
     return "partial"
 
-
+def build_transitions(matrix: dict[str, int]) -> list[dict]:
+    result = []
+    for pair in _TRANSITIONS["pairs"]:
+        src, dst = pair["from"], pair["to"]
+        if matrix[src] >= 3 and matrix[dst] <= 1:
+            result.append({
+                "from": src,
+                "to": dst,
+                "text": pair["text"],
+                "short": pair["short"],
+            })
+    return result
 def build_facts(matrix: dict[str, int], lines: list[dict], digits: list[dict]) -> dict:
     # карта: цифра -> список перегруженных линий (только для непустых цифр)
     captured_by = {}
@@ -114,4 +128,5 @@ def build_facts(matrix: dict[str, int], lines: list[dict], digits: list[dict]) -
         "digits": digit_facts,
         "lines": line_facts,
         "planes": plane_facts,
+        "transitions": build_transitions(matrix),
     }

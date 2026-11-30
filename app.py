@@ -47,6 +47,7 @@ def index():
             narrative=build_narrative(matrix, lines_data, facts),
             planes=build_planes(matrix),
             facts=facts,
+            transitions=facts["transitions"],
         )
     return render_template("index.html")
 

@@ -27,7 +27,16 @@
       {% endfor %}
     </section>
   {% endif %}
-
+  {% if transitions %}
+    <section class="narrative">
+      <h2>Переходы</h2>
+      {% for t in transitions %}
+        <div class="narrative-block">
+          <p>{{ t.text }}</p>
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
   <div class="matrix">
     {% for n in ["1","4","7","2","5","8","3","6","9"] %}
       <div class="cell">
