@@ -211,6 +211,33 @@ def _build_temporal(birthdate, current_year: int):
         "theme": year_data["theme"],
         "text": year_data["text"],
     }
+def _build_luoshu(matrix):
+    luoshu_planes = {
+        "intellect": {"name": "Интеллект", "cells": "438"},
+        "will": {"name": "Воля", "cells": "951"},
+        "instinct": {"name": "Инстинкт", "cells": "276"},
+        "golden": {"name": "Золотая плоскость", "cells": "456"},
+        "silver": {"name": "Серебряная плоскость", "cells": "258"},
+    }
+    result = {}
+    for key, p in luoshu_planes.items():
+        cells = p["cells"]
+        total = sum(matrix[c] for c in cells)
+        filled = sum(1 for c in cells if matrix[c] > 0)
+        if filled == 3:
+            level = "complete"
+        elif filled == 0:
+            level = "empty"
+        else:
+            level = "partial"
+        result[key] = {
+            "name": p["name"],
+            "cells": cells,
+            "total": total,
+            "filled": filled,
+            "level": level,
+        }
+    return result
 def build_facts(
     matrix: dict[str, int],
     lines: list[dict],
@@ -291,5 +318,6 @@ def build_facts(
         "karma": _build_karma(matrix, lines, digits),
         "temporal": _build_temporal(birthdate, current_year)
                     if birthdate and current_year else None,
+        "luoshu": _build_luoshu(matrix), 
     
     }

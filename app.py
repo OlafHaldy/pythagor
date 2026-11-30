@@ -13,6 +13,7 @@ from interpreter import (
     build_scenarios_block,
     build_temporal_block,
     build_recommendations_block,
+    build_luoshu_block,
 )
 from numerology import (
     build_matrix,
@@ -69,6 +70,7 @@ def index():
             scenarios=build_scenarios_block(facts),
             temporal=build_temporal_block(facts),
             recommendations=build_recommendations_block(facts), 
+            luoshu=build_luoshu_block(facts),
             facts=facts,
         )
     return render_template("index.html")

@@ -304,3 +304,19 @@ def build_recommendations_block(facts: dict) -> dict | None:
     blocks = blocks[:5]
 
     return {"title": "Рекомендации", "blocks": blocks}
+def build_luoshu_block(facts: dict) -> dict | None:
+    luoshu = facts.get("luoshu", {})
+    if not luoshu:
+        return None
+
+    narr = _NARR.get("luoshu", {}).get("planes", {})
+    blocks = []
+    for key, p in luoshu.items():
+        text = narr.get(key, {}).get(p["level"])
+        if not text:
+            continue
+        blocks.append({"title": p["name"], "text": text})
+
+    if not blocks:
+        return None
+    return {"title": "Дополнительные плоскости", "blocks": blocks}
