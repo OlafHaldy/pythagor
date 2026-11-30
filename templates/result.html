@@ -105,7 +105,17 @@
       {% endfor %}
     </section>
   {% endif %}
-
+  {% if recommendations %}
+    <section class="narrative recommendations">
+      <h2>{{ recommendations.title }}</h2>
+      {% for b in recommendations.blocks %}
+        <div class="narrative-block">
+          <h3>{{ b.title }}</h3>
+          <p>{{ b.text }}</p>
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
   <div class="matrix">
     {% for n in ["1","4","7","2","5","8","3","6","9"] %}
       <div class="cell">

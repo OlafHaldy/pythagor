@@ -12,6 +12,7 @@ from interpreter import (
     build_karma_block,
     build_scenarios_block,
     build_temporal_block,
+    build_recommendations_block,
 )
 from numerology import (
     build_matrix,
@@ -67,6 +68,7 @@ def index():
             karma=build_karma_block(facts),
             scenarios=build_scenarios_block(facts),
             temporal=build_temporal_block(facts),
+            recommendations=build_recommendations_block(facts), 
             facts=facts,
         )
     return render_template("index.html")

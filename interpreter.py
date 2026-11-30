@@ -256,3 +256,38 @@ def build_temporal_block(facts: dict) -> dict | None:
             f"({temporal['theme'].lower()}). {temporal['text']}"
         ),
     }
+def build_recommendations_block(facts: dict) -> dict | None:
+    recs = _NARR.get("recommendations", {})
+    lines_recs = recs.get("lines", {})
+    digits_recs = recs.get("digits", {})
+
+    blocks = []
+
+    # 1. Перегруженные линии (overload) — приоритет
+    for cells, line in facts.get("lines", {}).items():
+        if line["level"] == "overload":
+            text = lines_recs.get(cells, {}).get("overload")
+            if text:
+                blocks.append({"title": f"{line['name']} (перегруз)", "text": text})
+
+    # 2. Пустые линии (zone)
+    for cells, line in facts.get("lines", {}).items():
+        if line["level"] == "zone":
+            text = lines_recs.get(cells, {}).get("zone")
+            if text:
+                blocks.append({"title": f"{line['name']} (зона)", "text": text})
+
+    # 3. Кармические цифры (count=0)
+    karma = facts.get("karma", {})
+    for k in karma.get("digits", []):
+        text = digits_recs.get(k["digit"])
+        if text:
+            blocks.append({"title": f"{k['digit']} — {k['name']}", "text": text})
+
+    if not blocks:
+        return None
+
+    # Ограничение: не больше 5 советов
+    blocks = blocks[:5]
+
+    return {"title": "Рекомендации", "blocks": blocks}
