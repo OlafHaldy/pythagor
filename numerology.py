@@ -66,3 +66,13 @@ def interpret_lines(matrix: dict[str, int]) -> list[dict]:
             "text": entry["levels"].get(key, ""),
         })
     return result
+def personal_year(birthdate, current_year: int) -> int:
+    """Персональный год: день + месяц + текущий год, свёрнутые до 1–9."""
+    total = (
+        sum(int(c) for c in str(birthdate.day))
+        + sum(int(c) for c in str(birthdate.month))
+        + sum(int(c) for c in str(current_year))
+    )
+    while total > 9:
+        total = sum(int(c) for c in str(total))
+    return total    

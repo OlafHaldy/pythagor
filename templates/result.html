@@ -10,7 +10,12 @@
       <p>{{ portrait.text }}</p>
     </section>
   {% endif %}
-
+  {% if temporal %}
+    <section class="narrative temporal">
+      <h2>{{ temporal.title }}</h2>
+      <p>{{ temporal.text }}</p>
+    </section>
+  {% endif %}
   {% if narrative %}
     <section class="narrative">
       <h2>Описание</h2>

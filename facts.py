@@ -200,8 +200,24 @@ def _build_karma(matrix, lines, digits):
         "lines": line_lessons,
     }
 
+def _build_temporal(birthdate, current_year: int):
+    from numerology import personal_year
 
-def build_facts(matrix: dict[str, int], lines: list[dict], digits: list[dict]) -> dict:
+    year_num = personal_year(birthdate, current_year)
+    year_data = _NARR["temporal"]["years"][str(year_num)]
+    return {
+        "year": current_year,
+        "personal_year": year_num,
+        "theme": year_data["theme"],
+        "text": year_data["text"],
+    }
+def build_facts(
+    matrix: dict[str, int],
+    lines: list[dict],
+    digits: list[dict],
+    birthdate=None,
+    current_year: int | None = None,
+) -> dict:
     captured_by = {}
     for line in lines:
         if line["overloaded"]:
@@ -273,4 +289,7 @@ def build_facts(matrix: dict[str, int], lines: list[dict], digits: list[dict]) -
         "dominant": _build_dominant(matrix, lines, plane_facts),
         "conflicts": _build_conflicts(matrix, lines, plane_facts),
         "karma": _build_karma(matrix, lines, digits),
+        "temporal": _build_temporal(birthdate, current_year)
+                    if birthdate and current_year else None,
+    
     }

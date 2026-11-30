@@ -11,6 +11,7 @@ from interpreter import (
     build_transitions_block,
     build_karma_block,
     build_scenarios_block,
+    build_temporal_block,
 )
 from numerology import (
     build_matrix,
@@ -44,7 +45,13 @@ def index():
         matrix = build_matrix(d, m, y)
         lines_data = interpret_lines(matrix)
         digits_data = interpret_digits(matrix)
-        facts = build_facts(matrix, lines_data, digits_data)
+        facts = build_facts(
+            matrix,
+            lines_data,
+            digits_data,
+            birthdate=birthdate,
+            current_year=date.today().year,
+        )
         return render_template(
             "result.html",
             matrix=matrix,
@@ -55,10 +62,11 @@ def index():
             narrative=build_narrative(matrix, lines_data, facts),
             planes=build_planes(matrix),
             portrait=build_portrait(facts),
-            transitions=build_transitions_block(facts),   # ← dict
+            transitions=build_transitions_block(facts),
             conflicts=build_conflicts_block(facts),
             karma=build_karma_block(facts),
             scenarios=build_scenarios_block(facts),
+            temporal=build_temporal_block(facts),
             facts=facts,
         )
     return render_template("index.html")

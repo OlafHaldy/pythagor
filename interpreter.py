@@ -245,3 +245,14 @@ def build_scenarios_block(facts: dict) -> dict | None:
     if not blocks:
         return None
     return {"title": "Сценарии", "blocks": blocks}
+def build_temporal_block(facts: dict) -> dict | None:
+    temporal = facts.get("temporal")
+    if not temporal:
+        return None
+    return {
+        "title": "Текущий год",
+        "text": (
+            f"{temporal['year']} год — персональный год {temporal['personal_year']} "
+            f"({temporal['theme'].lower()}). {temporal['text']}"
+        ),
+    }
