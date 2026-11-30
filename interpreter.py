@@ -274,21 +274,17 @@ def build_recommendations_block(facts: dict) -> dict | None:
 
     blocks = []
 
-    # 1. Перегруженные линии (overload) — приоритет
+    # 1. Рекомендации для всех линий (по их уровню)
     for cells, line in facts.get("lines", {}).items():
-        if line["level"] == "overload":
-            text = lines_recs.get(cells, {}).get("overload")
-            if text:
-                blocks.append({"title": f"{line['name']} (перегруз)", "text": text})
+        level = line["level"]
+        text = lines_recs.get(cells, {}).get(level)
+        if text:
+            blocks.append({
+                "title": f"{line['name']} ({level})",
+                "text": text,
+            })
 
-    # 2. Пустые линии (zone)
-    for cells, line in facts.get("lines", {}).items():
-        if line["level"] == "zone":
-            text = lines_recs.get(cells, {}).get("zone")
-            if text:
-                blocks.append({"title": f"{line['name']} (зона)", "text": text})
-
-    # 3. Кармические цифры (count=0)
+    # 2. Рекомендации для кармических цифр (count=0)
     karma = facts.get("karma", {})
     for k in karma.get("digits", []):
         text = digits_recs.get(k["digit"])
