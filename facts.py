@@ -7,6 +7,9 @@ _CAPTURES = json.loads(
 _TRANSITIONS = json.loads(
     Path(__file__).with_name("transitions.json").read_text(encoding="utf-8")
 )
+_NARR = json.loads(
+    Path(__file__).with_name("narrative.json").read_text(encoding="utf-8")
+)
 
 _ARCH_BY_LINE = {}
 for _arch, _data in _CAPTURES["archetypes"].items():
@@ -172,6 +175,31 @@ def _build_conflicts(matrix, lines, plane_facts):
     result = sorted(by_line.values(), key=lambda c: -c["weight"])
     return result
 
+def _build_karma(matrix, lines, digits):
+    digit_lessons = []
+    for d in digits:
+        dgt = d["digit"]
+        if matrix[dgt] == 0:
+            digit_lessons.append({
+                "digit": dgt,
+                "name": d["name"],
+                "text": _NARR["karma"]["digits"][dgt],
+            })
+
+    line_lessons = []
+    for line in lines:
+        if line["filled"] == 0:
+            line_lessons.append({
+                "cells": line["cells"],
+                "name": line["name"],
+                "text": _NARR["karma"]["lines"][line["cells"]],
+            })
+
+    return {
+        "digits": digit_lessons,
+        "lines": line_lessons,
+    }
+
 
 def build_facts(matrix: dict[str, int], lines: list[dict], digits: list[dict]) -> dict:
     captured_by = {}
@@ -244,4 +272,5 @@ def build_facts(matrix: dict[str, int], lines: list[dict], digits: list[dict]) -
         "transitions": build_transitions(matrix),
         "dominant": _build_dominant(matrix, lines, plane_facts),
         "conflicts": _build_conflicts(matrix, lines, plane_facts),
+        "karma": _build_karma(matrix, lines, digits),
     }

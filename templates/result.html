@@ -66,6 +66,29 @@
       {% endif %}
     </section>
   {% endif %}
+    {% if karma %}
+    <section class="narrative karma">
+      <h2>{{ karma.title }}</h2>
+      {% if karma.digits %}
+        <h3>Уроки цифр</h3>
+        {% for k in karma.digits %}
+          <div class="narrative-block">
+            <h4>{{ k.digit }} — {{ k.name }}</h4>
+            <p>{{ k.text }}</p>
+          </div>
+        {% endfor %}
+      {% endif %}
+      {% if karma.lines %}
+        <h3>Задачи линий</h3>
+        {% for k in karma.lines %}
+          <div class="narrative-block">
+            <h4>{{ k.name }}</h4>
+            <p>{{ k.text }}</p>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </section>
+  {% endif %}
 
   <div class="matrix">
     {% for n in ["1","4","7","2","5","8","3","6","9"] %}

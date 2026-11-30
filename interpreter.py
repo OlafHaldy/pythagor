@@ -215,3 +215,16 @@ def build_conflicts_block(facts: dict) -> dict | None:
         "top": blocks[:3],
         "rest": blocks[3:] if len(blocks) > 3 else [],
     }
+def build_karma_block(facts: dict) -> dict | None:
+    karma = facts.get("karma", {})
+    digits = karma.get("digits", [])
+    lines = karma.get("lines", [])
+
+    if not digits and not lines:
+        return None
+
+    return {
+        "title": "Кармические уроки",
+        "digits": digits,
+        "lines": lines,
+    }
