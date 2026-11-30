@@ -235,11 +235,9 @@ def build_scenarios_block(facts: dict) -> dict | None:
 
     blocks = []
 
-    # 1. Сценарии линий (overload / zone)
+    # 1. Сценарии линий (все 5 уровней)
     for cells, line in facts.get("lines", {}).items():
         level = line["level"]
-        if level not in ("overload", "zone"):
-            continue
         text = lines_scenarios.get(cells, {}).get(level)
         if not text:
             continue
