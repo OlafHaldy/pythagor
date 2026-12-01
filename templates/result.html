@@ -7,17 +7,40 @@
     <h1 class="scroll-title">Психоматрица</h1>
     <p class="scroll-subtitle">{{ birthdate.strftime('%d.%m.%Y') }}</p>
 
+  <div class="matrix-wrap">
     <div class="matrix">
       {% for n in ["1","4","7","2","5","8","3","6","9"] %}
-        <div class="cell {% if not matrix[n] %}empty{% endif %}">
+        <button
+          type="button"
+          class="cell matrix-cell {% if not matrix[n] %}empty{% endif %}"
+          data-digit="{{ n }}"
+          aria-label="Цифра {{ n }}, повторений: {{ matrix[n] }}"
+        >
           {% if matrix[n] %}
             {{ n * matrix[n] }}
           {% else %}
             —
           {% endif %}
-        </div>
+        </button>
       {% endfor %}
     </div>
+  </div>
+  <div class="matrix-popup" id="matrixPopup" hidden>
+  <button
+    type="button"
+    class="matrix-popup-close"
+    id="matrixPopupClose"
+    aria-label="Закрыть"
+  >×</button>
+
+  <div class="matrix-popup-digit" id="popupDigit"></div>
+  <h3 class="matrix-popup-title" id="popupTitle"></h3>
+  <p class="matrix-popup-count" id="popupCount"></p>
+  <p class="matrix-popup-text" id="popupText"></p>
+</div>
+  <a class="scroll-button new-calculation" href="{{ url_for('index') }}">
+    Сделать другой расчёт
+  </a>
 
     <p class="wn">Рабочие числа: <strong>{{ wn | join(', ') }}</strong></p>
 
@@ -267,5 +290,53 @@
       switchTab(btn.dataset.tab);
     });
   });
+</script>
+<script type="application/json" id="digitInfoData">
+    {{ digit_info | tojson }}
+</script>
+<script>
+  (() => {
+   const digitInfo = JSON.parse(
+    document.getElementById("digitInfoData").textContent
+);
+
+    const popup = document.getElementById("matrixPopup");
+    const popupDigit = document.getElementById("popupDigit");
+    const popupTitle = document.getElementById("popupTitle");
+    const popupCount = document.getElementById("popupCount");
+    const popupText = document.getElementById("popupText");
+    const closeButton = document.getElementById("matrixPopupClose");
+
+    if (!popup) return;
+
+    function closePopup() {
+        popup.hidden = true;
+    }
+
+    document.querySelectorAll(".matrix-cell").forEach(cell => {
+        cell.addEventListener("click", () => {
+            const digit = cell.dataset.digit;
+
+            // Повторный клик по выбранной цифре закрывает окно
+            if (!popup.hidden && popup.dataset.activeDigit === digit) {
+                closePopup();
+                return;
+            }
+
+            const info = digitInfo[digit];
+            if (!info) return;
+
+            popupDigit.textContent = digit;
+            popupTitle.textContent = info.name;
+            popupCount.textContent = "Количество повторений: " + info.count;
+            popupText.textContent = info.text || "Для этой цифры пока нет отдельной трактовки.";
+
+            popup.dataset.activeDigit = digit;
+            popup.hidden = false;
+        });
+    });
+
+    closeButton.addEventListener("click", closePopup);
+})();
 </script>
 {% endblock %}

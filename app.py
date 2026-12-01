@@ -60,6 +60,7 @@ def index():
             wn=working_numbers(d, m, y),
             birthdate=birthdate,
             digits=digits_data,
+            digit_info={item["digit"]: item for item in digits_data},
             lines=lines_data,
             narrative=build_narrative(matrix, lines_data, facts),
             planes=build_planes(matrix),

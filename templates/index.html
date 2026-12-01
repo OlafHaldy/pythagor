@@ -1,11 +1,12 @@
+
 {% extends "base.html" %}
 {% block title %}Психоматрица — Квадрат Пифагора{% endblock %}
 {% block content %}
-<div class="spread">
-  <!-- Левый свиток: форма -->
+<div class="spread landing">
   <div class="scroll-left">
     <h1 class="scroll-title">Психоматрица</h1>
     <p class="scroll-subtitle">Введите дату рождения</p>
+
     <form class="scroll-form" method="POST">
       <input
         type="date"
@@ -18,23 +19,10 @@
       >
       <button type="submit" class="scroll-button">Рассчитать</button>
     </form>
+
     {% if error %}
       <p class="scroll-error">{{ error }}</p>
     {% endif %}
-  </div>
-
-  <!-- Правый свиток: скрыт на лендинге -->
-  <div class="scroll-right scroll-right-hidden">
-    <div class="bookmarks">
-      <button class="bookmark active">Начало</button>
-    </div>
-    <div class="scroll-content">
-      <div class="scroll-content-inner">
-        <div class="tab-body">
-          <p>Введите дату рождения слева — свиток развернётся.</p>
-        </div>
-      </div>
-    </div>
   </div>
 </div>
 {% endblock %}

@@ -368,3 +368,138 @@ body::before {
     justify-content: center;
   }
 }
+/* === Начальный экран: центральная панель === */
+
+.spread.landing {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    min-height: calc(100vh - 80px);
+    margin: 0 auto;
+}
+
+.landing .scroll-left {
+    width: 100%;
+    max-width: 420px;
+    min-height: auto;
+    box-sizing: border-box;
+
+    /* Убираем изображение свитка */
+    background-image: none;
+    background-color: rgba(45, 45, 45, 0.78);
+
+    /* Оформление панели */
+    padding: 42px 36px;
+    border: 1px solid rgba(210, 190, 150, 0.25);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(5px);
+}
+
+/* Поле ввода и кнопка */
+.landing .scroll-form {
+    width: 100%;
+}
+
+.landing .scroll-input,
+.landing .scroll-button {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+@media (max-width: 600px) {
+    .spread.landing {
+        min-height: calc(100vh - 40px);
+    }
+
+    .landing .scroll-left {
+        padding: 32px 24px;
+    }
+}
+/* === Кнопка нового расчёта === */
+.new-calculation {
+    display: block;
+    width: fit-content;
+    margin: 14px auto 20px;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+/* === Интерактивная матрица === */
+
+.matrix-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 240px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+
+.matrix-wrap .matrix {
+    width: 100%;
+    height: 100%;
+}
+
+/* Всплывающее окно */
+.matrix-popup {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
+    text-align: center;
+
+    background: rgba(35, 31, 29, 0.97);
+    border: 1px solid rgba(210, 190, 150, 0.5);
+    border-radius: 8px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.55);
+    color: #e5dccb;
+}
+
+.matrix-popup[hidden] {
+    display: none;
+}
+
+.matrix-popup-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+
+    border: none;
+    background: transparent;
+    color: #d6c5a5;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.matrix-popup-digit {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #c5a66d;
+    margin-bottom: 8px;
+}
+
+.matrix-popup-title {
+    font-size: 1.15rem;
+    margin: 0 0 10px;
+}
+
+.matrix-popup-count {
+    font-size: 0.9rem;
+    color: #c5a66d;
+    margin: 0 0 12px;
+}
+
+.matrix-popup-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0;
+}
