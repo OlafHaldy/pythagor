@@ -1,18 +1,163 @@
+/* =========================================
+   PYTHAGOR — DESIGN SYSTEM
+   v2.13 — ролевые переменные + шрифты
+   ========================================= */
+
+/* =========================================
+   1. ШРИФТЫ
+   ========================================= */
+
+/* am_xix — «Психоматрица» */
+@font-face {
+  font-family: 'AmXix';
+  src: url('fonts/am_xix.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Typey — закладки, заголовки разделов */
+@font-face {
+  font-family: 'Typey';
+  src: url('fonts/Typey.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Typey';
+  src: url('fonts/Typey_Italic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* KyivTypeSans — основной текст */
+@font-face {
+  font-family: 'KyivTypeSans';
+  src: url('fonts/KyivTypeSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KyivTypeSans';
+  src: url('fonts/KyivTypeSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================
+   2. ПЕРЕМЕННЫЕ — ПО РОЛЯМ
+   ========================================= */
+
+:root {
+
+  /* --- Цвета: заголовки --- */
+  --color-title-main: #499732;        /* «Психоматрица» */
+  --color-title-section: #2b0e4d;     /* заголовки разделов, карточки, аккордеоны */
+  --color-title-sub: #09466e;         /* подзаголовки h5/h6, символ линии */
+
+  /* --- Цвета: матрица --- */
+  --color-matrix-digit: #8d3e0a;      /* цифры в ячейках */
+  --color-matrix-empty: rgba(159, 185, 10, 0.3);  /* пустые ячейки */
+
+  /* --- Цвета: текст --- */
+  --color-text: #181108;              /* основной */
+  --color-text-soft: #3a2e1e;         /* второстепенный */
+  --color-muted: #be051e;             /* приглушённый */
+
+  /* --- Акцент и служебные --- */
+  --color-accent: #8b5a2b;
+  --color-accent-light: #a6733a;
+  --color-danger: #c0392b;
+  --color-danger-muted: #92400e;
+
+  /* --- Бумага (тёмные панели, popup) --- */
+  --color-paper: #f4ead2;
+  --color-paper-light: #e5dccb;
+  --color-paper-accent: #c5a66d;
+
+  /* --- Фон --- */
+  --color-background: #1a1410;
+
+  /* --- Прозрачные поверхности --- */
+  --surface-white-10: rgba(255, 255, 255, 0.10);
+  --surface-white-20: rgba(255, 255, 255, 0.20);
+  --surface-white-25: rgba(255, 255, 255, 0.25);
+  --surface-white-40: rgba(255, 255, 255, 0.40);
+  --surface-white-60: rgba(255, 255, 255, 0.60);
+
+  --surface-bronze-10: rgba(139, 90, 43, 0.10);
+  --surface-bronze-20: rgba(139, 90, 43, 0.20);
+  --surface-bronze-25: rgba(139, 90, 43, 0.25);
+  --surface-bronze-30: rgba(139, 90, 43, 0.30);
+  --surface-bronze-35: rgba(139, 90, 43, 0.35);
+  --surface-bronze-50: rgba(139, 90, 43, 0.50);
+  --surface-bronze-60: rgba(139, 90, 43, 0.60);
+
+  --surface-dark: rgba(35, 31, 29, 0.97);
+  --surface-landing: rgba(45, 45, 45, 0.45);   /* ← прозрачнее (было 0.78) */
+
+  /* --- Шрифты: по ролям --- */
+  --font-title-main: 'AmXix', 'Playfair Display', serif;      /* «Психоматрица» */
+  --font-title-section: 'Typey', 'Playfair Display', serif;   /* закладки, заголовки */
+  --font-body: 'KyivTypeSans', 'Inter', sans-serif;            /* текст */
+
+  /* --- Размеры --- */
+  --font-size-xs: 0.8rem;
+  --font-size-sm: 0.85rem;
+  --font-size-base: 0.9rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.15rem;
+  --font-size-xl: 1.2rem;
+  --font-size-title: 1.8rem;
+
+  --line-height-body: 1.5;
+  --line-height-reading: 1.6;
+
+  /* --- Геометрия --- */
+  --radius-small: 4px;
+  --radius-medium: 6px;
+  --radius-large: 8px;
+  --radius-round: 10px;
+  --radius-pill: 999px;
+
+  /* --- Тени --- */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-scroll: 0 20px 40px rgba(0, 0, 0, 0.6);
+  --shadow-popup: 0 5px 25px rgba(0, 0, 0, 0.55);
+  --shadow-landing: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+  /* --- Анимация --- */
+  --transition-fast: 0.1s;
+  --transition-normal: 0.2s;
+  --transition-slow: 0.5s;
+}
+
+/* =========================================
+   3. СБРОС И БАЗА
+   ========================================= */
+
 * { box-sizing: border-box; }
 
 html, body {
   margin: 0;
-  padding: 0;
+  padding: 40px 20px;
+  min-height: 100vh;
+  background-color: var(--color-background);
   background-image: url('img/ono.jpg');
   background-size: contain;
   background-position: center;
   background-attachment: fixed;
   background-repeat: no-repeat;
-  background-color: #1a1410;
-  font-family: 'Inter', sans-serif;
-  color: #2c2418;
-  min-height: 100vh;
-  padding: 40px 20px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--color-text);
 }
 
 body::before {
@@ -23,12 +168,15 @@ body::before {
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
-  background-color: #1a1410;
+  background-color: var(--color-background);
   filter: blur(10px) brightness(0.4);
   z-index: -1;
 }
 
-/* === Разворот === */
+/* =========================================
+   4. КАРКАС — РАЗВОРОТ
+   ========================================= */
+
 .spread {
   max-width: 1300px;
   margin: 0 auto;
@@ -40,13 +188,54 @@ body::before {
   z-index: 1;
 }
 
-/* === Левый свиток === */
+/* =========================================
+   5. ЛЕНДИНГ
+   ========================================= */
+
+.spread.landing {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 80px);
+  margin: 0 auto;
+}
+
+.landing .scroll-left {
+  width: 100%;
+  max-width: 420px;
+  min-height: auto;
+  box-sizing: border-box;
+  background-image: none;
+  background-color: var(--surface-landing);
+  padding: 42px 36px;
+  border: 1px solid rgba(210, 190, 150, 0.25);
+  border-radius: 12px;
+  box-shadow: var(--shadow-landing);
+  backdrop-filter: blur(3px);           /* ← было 5px */
+}
+
+.landing .scroll-form {
+  width: 100%;
+}
+
+.landing .scroll-input,
+.landing .scroll-button {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* =========================================
+   6. ЛЕВАЯ КОЛОНКА — СВИТОК
+   ========================================= */
+
 .scroll-left {
-  background-image: url('img/on2.jpg');
-  background-size: 100% 100%;
-  background-position: center top;
-  background-repeat: no-repeat;
-  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+  background-color: var(--surface-landing);   /* полупрозрачное серое поле */
+  border: 1px solid rgba(210, 190, 150, 0.25); /* та же рамка, что на лендинге */
+  border-radius: 12px;
+  backdrop-filter: blur(3px);                  /* размытие фона за панелью */
+  box-shadow: var(--shadow-landing);
   padding: 12% 10%;
   min-height: 500px;
   display: flex;
@@ -54,11 +243,10 @@ body::before {
   justify-content: center;
 }
 
-
 .scroll-title {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.8rem;
-  color: #4a2f1a;
+  font-family: var(--font-title-main);   /* am_xix */
+  font-size: var(--font-size-title);
+  color: var(--color-title-main);        /* ← отдельная переменная */
   text-align: center;
   margin: 0 0 4px;
   letter-spacing: 2px;
@@ -67,13 +255,14 @@ body::before {
 
 .scroll-subtitle {
   text-align: center;
-  color: #6b4423;
+  color: var(--color-muted);
   font-style: italic;
   margin: 0 0 24px;
-  font-size: 0.9rem;
+  font-size: var(--font-size-base);
+  font-family: var(--font-body);
 }
 
-/* === Форма === */
+/* Форма */
 .scroll-form {
   display: flex;
   flex-direction: column;
@@ -82,39 +271,39 @@ body::before {
 
 .scroll-input {
   padding: 12px 16px;
-  font-size: 1rem;
-  border: 1px solid rgba(139, 90, 43, 0.5);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.4);
-  color: #2c2418;
+  font-size: var(--font-size-md);
+  border: 1px solid var(--surface-bronze-50);
+  border-radius: var(--radius-small);
+  background: var(--surface-white-40);
+  color: var(--color-text);
   text-align: center;
-  font-family: inherit;
+  font-family: var(--font-body);
 }
 
 .scroll-input:focus {
   outline: none;
-  border-color: #8b5a2b;
-  background: rgba(255, 255, 255, 0.6);
+  border-color: var(--color-accent);
+  background: var(--surface-white-60);
 }
 
 .scroll-button {
   padding: 12px 24px;
-  font-size: 1rem;
+  font-size: var(--font-size-md);
   font-weight: 600;
   letter-spacing: 1px;
-  color: #f4ead2;
-  background: linear-gradient(135deg, #6b4423, #8b5a2b);
+  color: var(--color-paper);
+  background: linear-gradient(135deg, var(--color-muted), var(--color-accent));
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-small);
   cursor: pointer;
   text-transform: uppercase;
-  font-family: inherit;
-  transition: transform 0.1s, box-shadow 0.2s;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  font-family: var(--font-body);
+  transition: transform var(--transition-fast), box-shadow var(--transition-normal);
+  box-shadow: var(--shadow-card);
 }
 
 .scroll-button:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .scroll-button:active {
@@ -125,10 +314,37 @@ body::before {
   color: #e8a0a0;
   text-align: center;
   margin-top: 12px;
-  font-size: 0.9rem;
+  font-size: var(--font-size-base);
+  font-family: var(--font-body);
 }
 
-/* === Матрица === */
+/* Кнопка нового расчёта */
+.new-calculation {
+  display: block;
+  width: fit-content;
+  margin: 14px auto 20px;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   7. МАТРИЦА И POPUP
+   ========================================= */
+
+.matrix-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.matrix-wrap .matrix {
+  width: 100%;
+  height: 100%;
+}
+
 .matrix {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -139,61 +355,143 @@ body::before {
 }
 
 .cell {
-  background: rgba(139, 90, 43, 0.1);
-  border: 1px solid rgba(139, 90, 43, 0.35);
-  border-radius: 4px;
+  background: var(--surface-bronze-10);
+  border: 1px solid var(--surface-bronze-35);
+  border-radius: var(--radius-small);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.3rem;
   font-weight: 600;
-  color: #4a2f1a;
+  color: var(--color-matrix-digit);      /* ← отдельная переменная */
   letter-spacing: 1px;
+  font-family: var(--font-body);
 }
 
 .cell.empty {
-  color: rgba(139, 90, 43, 0.3);
+  color: var(--color-matrix-empty);      /* ← отдельная переменная */
   font-weight: 400;
 }
 
+.matrix-popup {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  text-align: center;
+  background: var(--surface-dark);
+  border: 1px solid rgba(210, 190, 150, 0.5);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-popup);
+  color: var(--color-paper-light);
+}
+
+.matrix-popup[hidden] { display: none; }
+
+.matrix-popup-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: none;
+  background: transparent;
+  color: #d6c5a5;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.matrix-popup-digit {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--color-paper-accent);
+  margin-bottom: 8px;
+  font-family: var(--font-body);
+}
+
+.matrix-popup-symbol-title {
+  font-family: var(--font-title-section);
+  font-size: var(--font-size-lg);
+  color: var(--color-paper-accent);
+  margin: 0 0 4px;
+}
+
+.matrix-popup-symbol-text {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  color: var(--color-paper-light);
+  margin: 0 0 12px;
+  font-style: italic;
+  font-family: var(--font-body);
+}
+
+.matrix-popup-title {
+  font-family: var(--font-title-section);
+  font-size: var(--font-size-xl);
+  color: var(--color-paper-accent);
+  margin: 0 0 6px;
+}
+
+.matrix-popup-count {
+  font-size: var(--font-size-base);
+  color: var(--color-paper-accent);
+  margin: 0 0 12px;
+  font-family: var(--font-body);
+}
+
+.matrix-popup-text {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
+  margin: 0;
+  font-family: var(--font-body);
+}
+
+/* Рабочие числа */
 .wn {
   text-align: center;
-  font-family: 'Playfair Display', serif;
-  font-size: 1rem;
-  color: #4a2f1a;
+  font-family: var(--font-title-section);
+  font-size: var(--font-size-md);
+  color: var(--color-title-section);
   margin: 0 0 16px;
 }
 
 .wn strong {
-  color: #8b5a2b;
+  color: var(--color-accent);
   font-size: 1.1rem;
   letter-spacing: 1px;
 }
 
-/* === Карточки (портрет, текущий год) === */
+/* Карточки */
 .card {
-  background: rgba(255, 255, 255, 0.25);
-  border: 1px solid rgba(139, 90, 43, 0.25);
-  border-radius: 6px;
+  background: var(--surface-white-25);
+  border: 1px solid var(--surface-bronze-25);
+  border-radius: var(--radius-medium);
   padding: 12px 16px;
   margin-bottom: 12px;
 }
 
 .card h3 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1rem;
-  color: #4a2f1a;
+  font-family: var(--font-title-section);
+  font-size: var(--font-size-md);
+  color: var(--color-title-section);
   margin: 0 0 6px;
 }
 
 .card p {
   margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: #3a2e1e;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  color: var(--color-text-soft);
+  font-family: var(--font-body);
 }
 
-/* === Правый свиток === */
+/* =========================================
+   8. ПРАВАЯ КОЛОНКА — ЗАКЛАДКИ + КОНТЕНТ
+   ========================================= */
+
 .scroll-right {
   display: flex;
   flex-direction: column;
@@ -205,7 +503,6 @@ body::before {
   pointer-events: none;
 }
 
-/* === Закладки === */
 .bookmarks {
   display: flex;
   flex-wrap: wrap;
@@ -214,17 +511,17 @@ body::before {
 
 .bookmark {
   padding: 10px 18px;
-  background: linear-gradient(135deg, #6b4423, #8b5a2b);
-  color: #f4ead2;
-  font-size: 0.85rem;
+  background: linear-gradient(135deg, var(--color-muted), var(--color-accent));
+  color: var(--color-paper);
+  font-size: var(--font-size-sm);
   font-weight: 500;
   letter-spacing: 0.5px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-medium);
   cursor: pointer;
-  font-family: inherit;
+  font-family: var(--font-title-section);   /* Typey */
   box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
-  transition: transform 0.1s, background 0.2s;
+  transition: transform var(--transition-fast), background var(--transition-normal);
 }
 
 .bookmark:hover {
@@ -232,19 +529,18 @@ body::before {
 }
 
 .bookmark.active {
-  background: linear-gradient(135deg, #8b5a2b, #a6733a);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
   box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
 }
 
-/* === Свиток контента === */
 .scroll-content {
   position: relative;
   background-image: url('img/in.png');
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+  filter: drop-shadow(var(--shadow-scroll));
   min-height: 400px;
-  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+  transition: transform var(--transition-slow) cubic-bezier(0.4, 0, 0.2, 1),
               opacity 0.3s ease;
   transform-origin: top center;
   overflow: hidden;
@@ -260,43 +556,109 @@ body::before {
   padding: 10% 12%;
 }
 
+/* =========================================
+   9. ТАБЫ — КОНТЕНТ
+   ========================================= */
+
 .tab-body h4 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.2rem;
-  color: #4a2f1a;
+  font-family: var(--font-title-section);
+  font-size: var(--font-size-xl);
+  color: var(--color-title-section);
   margin: 0 0 12px;
 }
 
 .tab-body h5 {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.05rem;
-  color: #4a2f1a;
+  font-family: var(--font-title-section);
+  font-size: var(--font-size-lg);
+  color: var(--color-title-sub);
   margin: 16px 0 8px;
 }
 
 .tab-body h6 {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-body);
   font-size: 0.95rem;
-  color: #6b4423;
+  color: var(--color-title-sub);
   margin: 12px 0 6px;
 }
 
 .tab-body p {
   margin: 0 0 10px;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: #3a2e1e;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-reading);
+  color: var(--color-text-soft);
+  font-family: var(--font-body);
 }
 
 .tab-block {
   margin-bottom: 16px;
 }
 
-/* === Аккордеоны === */
+/* =========================================
+   10. АККОРДЕОНЫ
+   ========================================= */
+
+/* Основной аккордеон (.acc) */
+.acc {
+  background: var(--surface-white-20);
+  border: 1px solid var(--surface-bronze-25);
+  border-radius: var(--radius-small);
+  padding: 8px 12px;
+  margin-bottom: 6px;
+}
+
+.acc summary {
+  cursor: pointer;
+  font-family: var(--font-title-section);
+  font-size: var(--font-size-md);
+  color: var(--color-title-section);
+  font-weight: 500;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary::marker { display: none; content: ""; }
+
+.acc summary::after {
+  content: "+";
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  color: var(--color-accent);
+  transition: transform var(--transition-normal);
+}
+
+.acc[open] summary::after {
+  content: "−";
+}
+
+.acc-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--surface-bronze-20);
+}
+
+.acc-body p {
+  margin: 0 0 8px;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-reading);
+  color: var(--color-text-soft);
+  font-family: var(--font-body);
+}
+
+.acc-body h5 {
+  font-family: var(--font-title-section);
+  font-size: var(--font-size-md);
+  color: var(--color-title-sub);
+  margin: 12px 0 6px;
+}
+
+/* Вложенный аккордеон (.item) */
 .item {
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(139, 90, 43, 0.25);
-  border-radius: 4px;
+  background: var(--surface-white-20);
+  border: 1px solid var(--surface-bronze-25);
+  border-radius: var(--radius-small);
   padding: 8px 12px;
   margin-bottom: 6px;
 }
@@ -307,49 +669,76 @@ body::before {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  list-style: none;
 }
 
+.item summary::-webkit-details-marker { display: none; }
+.item summary::marker { display: none; content: ""; }
+
 .item-title {
-  font-size: 0.9rem;
-  color: #4a2f1a;
+  font-size: var(--font-size-base);
+  color: var(--color-title-section);
+  font-family: var(--font-body);
 }
 
 .badge {
-  background: rgba(139, 90, 43, 0.2);
-  color: #4a2f1a;
+  background: var(--surface-bronze-20);
+  color: var(--color-title-section);
   padding: 2px 8px;
-  border-radius: 10px;
-  font-size: 0.8rem;
+  border-radius: var(--radius-round);
+  font-size: var(--font-size-xs);
+  font-family: var(--font-body);
 }
 
 .badge-empty {
-  background: rgba(139, 90, 43, 0.1);
-  color: rgba(139, 90, 43, 0.6);
+  background: var(--surface-bronze-10);
+  color: var(--surface-bronze-60);
 }
 
 .badge-overload {
-  background: #c0392b;
+  background: var(--color-danger);
   color: #fff;
 }
 
 .item-text {
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: #3a2e1e;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  color: var(--color-text-soft);
   margin: 8px 0;
+  font-family: var(--font-body);
 }
 
 .item-hint {
-  font-size: 0.8rem;
-  color: #6b4423;
+  font-size: var(--font-size-xs);
+  color: var(--color-muted);
   margin: 4px 0;
+  font-family: var(--font-body);
 }
 
 .item-hint.captured {
-  color: #92400e;
+  color: var(--color-danger-muted);
 }
 
-/* === Адаптив === */
+.item-symbol-title {
+  font-family: var(--font-title-section);
+  font-size: var(--font-size-md);
+  color: var(--color-title-sub);
+  margin: 10px 0 4px;
+}
+
+.item-symbol-text {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  color: var(--color-text-soft);
+  font-style: italic;
+  margin: 0 0 8px;
+  font-family: var(--font-body);
+}
+
+/* =========================================
+   11. АДАПТИВ
+   ========================================= */
+
 @media (max-width: 900px) {
   .spread {
     grid-template-columns: 1fr;
@@ -368,138 +757,13 @@ body::before {
     justify-content: center;
   }
 }
-/* === Начальный экран: центральная панель === */
-
-.spread.landing {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    max-width: none;
-    min-height: calc(100vh - 80px);
-    margin: 0 auto;
-}
-
-.landing .scroll-left {
-    width: 100%;
-    max-width: 420px;
-    min-height: auto;
-    box-sizing: border-box;
-
-    /* Убираем изображение свитка */
-    background-image: none;
-    background-color: rgba(45, 45, 45, 0.78);
-
-    /* Оформление панели */
-    padding: 42px 36px;
-    border: 1px solid rgba(210, 190, 150, 0.25);
-    border-radius: 12px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(5px);
-}
-
-/* Поле ввода и кнопка */
-.landing .scroll-form {
-    width: 100%;
-}
-
-.landing .scroll-input,
-.landing .scroll-button {
-    box-sizing: border-box;
-    width: 100%;
-}
 
 @media (max-width: 600px) {
-    .spread.landing {
-        min-height: calc(100vh - 40px);
-    }
+  .spread.landing {
+    min-height: calc(100vh - 40px);
+  }
 
-    .landing .scroll-left {
-        padding: 32px 24px;
-    }
-}
-/* === Кнопка нового расчёта === */
-.new-calculation {
-    display: block;
-    width: fit-content;
-    margin: 14px auto 20px;
-    text-align: center;
-    text-decoration: none;
-    box-sizing: border-box;
-}
-/* === Интерактивная матрица === */
-
-.matrix-wrap {
-    position: relative;
-    width: 100%;
-    max-width: 240px;
-    aspect-ratio: 1;
-    margin: 0 auto;
-}
-
-.matrix-wrap .matrix {
-    width: 100%;
-    height: 100%;
-}
-
-/* Всплывающее окно */
-.matrix-popup {
-    position: absolute;
-    inset: 0;
-    z-index: 10;
-    box-sizing: border-box;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    padding: 30px 20px;
-    text-align: center;
-
-    background: rgba(35, 31, 29, 0.97);
-    border: 1px solid rgba(210, 190, 150, 0.5);
-    border-radius: 8px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.55);
-    color: #e5dccb;
-}
-
-.matrix-popup[hidden] {
-    display: none;
-}
-
-.matrix-popup-close {
-    position: absolute;
-    top: 8px;
-    right: 12px;
-
-    border: none;
-    background: transparent;
-    color: #d6c5a5;
-    font-size: 28px;
-    cursor: pointer;
-}
-
-.matrix-popup-digit {
-    font-size: 2.5rem;
-    font-weight: bold;
-    color: #c5a66d;
-    margin-bottom: 8px;
-}
-
-.matrix-popup-title {
-    font-size: 1.15rem;
-    margin: 0 0 10px;
-}
-
-.matrix-popup-count {
-    font-size: 0.9rem;
-    color: #c5a66d;
-    margin: 0 0 12px;
-}
-
-.matrix-popup-text {
-    font-size: 0.9rem;
-    line-height: 1.5;
-    margin: 0;
+  .landing .scroll-left {
+    padding: 32px 24px;
+  }
 }

@@ -31,7 +31,8 @@ def _digit_level(count: int, levels: dict) -> str:
     return levels.get(str(count), "")
 
 
-def interpret_digits(matrix: dict[str, int]) -> list[dict]:
+
+def interpret_digits(matrix):
     result = []
     for d in "123456789":
         entry = _INTERP["digits"][d]
@@ -41,8 +42,11 @@ def interpret_digits(matrix: dict[str, int]) -> list[dict]:
             "name": entry["name"],
             "count": count,
             "text": _digit_level(count, entry["levels"]),
+            "symbol_title": entry["symbol_title"],
+            "symbol_text": entry["symbol_text"],
         })
     return result
+
 
 
 def interpret_lines(matrix: dict[str, int]) -> list[dict]:
@@ -64,6 +68,8 @@ def interpret_lines(matrix: dict[str, int]) -> list[dict]:
             "captured_digits": list(cells) if overloaded else [],
             "captured_digits_filled": [c for c in cells if matrix[c] > 0] if overloaded else [],
             "text": entry["levels"].get(key, ""),
+            "symbol_title": entry["symbol_title"],
+            "symbol_text": entry["symbol_text"],
         })
     return result
 def personal_year(birthdate, current_year: int) -> int:

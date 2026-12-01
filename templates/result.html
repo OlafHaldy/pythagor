@@ -25,7 +25,8 @@
       {% endfor %}
     </div>
   </div>
-  <div class="matrix-popup" id="matrixPopup" hidden>
+
+<div class="matrix-popup" id="matrixPopup" hidden>
   <button
     type="button"
     class="matrix-popup-close"
@@ -34,10 +35,15 @@
   >×</button>
 
   <div class="matrix-popup-digit" id="popupDigit"></div>
-  <h3 class="matrix-popup-title" id="popupTitle"></h3>
+
+  <h3 class="matrix-popup-symbol-title" id="popupSymbolTitle"></h3>
+  <p class="matrix-popup-symbol-text" id="popupSymbolText"></p>
+
+  <h4 class="matrix-popup-title" id="popupTitle"></h4>
   <p class="matrix-popup-count" id="popupCount"></p>
   <p class="matrix-popup-text" id="popupText"></p>
 </div>
+
   <a class="scroll-button new-calculation" href="{{ url_for('index') }}">
     Сделать другой расчёт
   </a>
@@ -226,25 +232,33 @@
 
     <details class="acc">
       <summary>Линии</summary>
-      <div class="acc-body">
-        {% for line in lines %}
-          <details class="item" {% if line.filled > 0 %}open{% endif %}>
-            <summary>
-              <span class="item-title">{{ line.name }}</span>
-              <span class="badge {% if line.overloaded %}badge-overload{% elif line.filled == 0 %}badge-empty{% endif %}">
-                {% if line.overloaded %}перегруз{% else %}{{ line.filled }}{% endif %}
-              </span>
-            </summary>
-            <p class="item-text">{{ line.text }}</p>
-            {% if line.overloaded and line.captured_digits_filled %}
-              <p class="item-hint captured">
-                Захватывает цифры: {{ line.captured_digits_filled | join(', ') }} — они работают на линию, а не на себя.
-              </p>
-            {% endif %}
-            <p class="item-hint">Ячейки: {{ line.cells[0] }}-{{ line.cells[1] }}-{{ line.cells[2] }}</p>
-          </details>
-        {% endfor %}
-      </div>
+
+<div class="acc-body">
+  {% for line in lines %}
+    <details class="item" {% if line.filled > 0 %}open{% endif %}>
+      <summary>
+        <span class="item-title">{{ line.name }}</span>
+        <span class="badge {% if line.overloaded %}badge-overload{% elif line.filled == 0 %}badge-empty{% endif %}">
+          {% if line.overloaded %}перегруз{% else %}{{ line.filled }}{% endif %}
+        </span>
+      </summary>
+
+      <h4 class="item-symbol-title">{{ line.symbol_title }}</h4>
+      <p class="item-symbol-text">{{ line.symbol_text }}</p>
+
+      <p class="item-text">{{ line.text }}</p>
+
+      {% if line.overloaded and line.captured_digits_filled %}
+        <p class="item-hint captured">
+          Захватывает цифры: {{ line.captured_digits_filled | join(', ') }} — они работают на линию, а не на себя.
+        </p>
+      {% endif %}
+
+      <p class="item-hint">Ячейки: {{ line.cells[0] }}-{{ line.cells[1] }}-{{ line.cells[2] }}</p>
+    </details>
+  {% endfor %}
+</div>
+
     </details>
   </div>
 </div>
@@ -303,6 +317,8 @@
     const popup = document.getElementById("matrixPopup");
     const popupDigit = document.getElementById("popupDigit");
     const popupTitle = document.getElementById("popupTitle");
+    const popupSymbolTitle = document.getElementById("popupSymbolTitle");
+    const popupSymbolText = document.getElementById("popupSymbolText");
     const popupCount = document.getElementById("popupCount");
     const popupText = document.getElementById("popupText");
     const closeButton = document.getElementById("matrixPopupClose");
@@ -327,10 +343,13 @@
             if (!info) return;
 
             popupDigit.textContent = digit;
+
+            popupSymbolTitle.textContent = info.symbol_title || "";
+            popupSymbolText.textContent = info.symbol_text || "";
+
             popupTitle.textContent = info.name;
             popupCount.textContent = "Количество повторений: " + info.count;
             popupText.textContent = info.text || "Для этой цифры пока нет отдельной трактовки.";
-
             popup.dataset.activeDigit = digit;
             popup.hidden = false;
         });

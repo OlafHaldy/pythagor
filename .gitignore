@@ -4,3 +4,7 @@ __pycache__/
 venv/
 .env
 .pytest_cache/
+# Временные файлы
+ADD_SYMBOLS.py
+*.bak
+PYTHAGOR_PROJECT_LOG_*.md
