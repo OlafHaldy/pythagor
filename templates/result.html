@@ -1,188 +1,271 @@
 {% extends "base.html" %}
-{% block title %}Результат — Квадрат Пифагора{% endblock %}
+{% block title %}Результат — Психоматрица{% endblock %}
 {% block content %}
-  <h1>Психоматрица</h1>
-  <p class="muted">Дата рождения: {{ birthdate.strftime('%d.%m.%Y') }}</p>
+<div class="spread">
+  <!-- Левый свиток: матрица + рабочие числа + портрет + текущий год -->
+  <div class="scroll-left">
+    <h1 class="scroll-title">Психоматрица</h1>
+    <p class="scroll-subtitle">{{ birthdate.strftime('%d.%m.%Y') }}</p>
 
-  {% if portrait %}
-    <section class="narrative portrait">
-      <h2>{{ portrait.title }}</h2>
-      <p>{{ portrait.text }}</p>
-    </section>
-  {% endif %}
-  {% if temporal %}
-    <section class="narrative temporal">
-      <h2>{{ temporal.title }}</h2>
-      <p>{{ temporal.text }}</p>
-    </section>
-  {% endif %}
-  {% if narrative %}
-    <section class="narrative">
-      <h2>Описание</h2>
-      {% for block in narrative %}
-        <div class="narrative-block">
-          <h3>{{ block.title }}</h3>
-          <p>{{ block.text }}</p>
+    <div class="matrix">
+      {% for n in ["1","4","7","2","5","8","3","6","9"] %}
+        <div class="cell {% if not matrix[n] %}empty{% endif %}">
+          {% if matrix[n] %}
+            {{ n * matrix[n] }}
+          {% else %}
+            —
+          {% endif %}
         </div>
       {% endfor %}
-    </section>
-  {% endif %}
+    </div>
 
-  {% if planes %}
-    <section class="narrative">
-      <h2>Плоскости</h2>
-      {% for block in planes %}
-        <div class="narrative-block">
-          <h3>{{ block.title }}</h3>
-          <p>{{ block.text }}</p>
-        </div>
-      {% endfor %}
-    </section>
-  {% endif %}
-  {% if luoshu %}
-    <section class="narrative luoshu">
-      <h2>{{ luoshu.title }}</h2>
-      {% for b in luoshu.blocks %}
-        <div class="narrative-block">
-          <h3>{{ b.title }}</h3>
-          <p>{{ b.text }}</p>
-        </div>
-      {% endfor %}
-    </section>
-  {% endif %}
-  {% if transitions %}
-    <section class="narrative">
-      <h2>{{ transitions.title }}</h2>
-      <p>{{ transitions.text }}</p>
-    </section>
-  {% endif %}
+    <p class="wn">Рабочие числа: <strong>{{ wn | join(', ') }}</strong></p>
 
-  {% if conflicts %}
-    <section class="narrative conflicts">
-      <h2>Противоречия</h2>
-      {% for c in conflicts.top %}
-        <div class="narrative-block">
-          <h3>{{ c.title }}</h3>
-          <p>{{ c.text }}</p>
-        </div>
-      {% endfor %}
-      {% if conflicts.rest %}
-        <details class="item">
-          <summary>
-            <span class="item-title">Показать ещё ({{ conflicts.rest|length }})</span>
-          </summary>
-          {% for c in conflicts.rest %}
-            <div class="narrative-block">
-              <h3>{{ c.title }}</h3>
-              <p>{{ c.text }}</p>
-            </div>
-          {% endfor %}
-        </details>
-      {% endif %}
-    </section>
-  {% endif %}
-    {% if karma %}
-    <section class="narrative karma">
-      <h2>{{ karma.title }}</h2>
-      {% if karma.digits %}
-        <h3>Уроки цифр</h3>
-        {% for k in karma.digits %}
-          <div class="narrative-block">
-            <h4>{{ k.digit }} — {{ k.name }}</h4>
-            <p>{{ k.text }}</p>
-          </div>
-        {% endfor %}
-      {% endif %}
-      {% if karma.lines %}
-        <h3>Задачи линий</h3>
-        {% for k in karma.lines %}
-          <div class="narrative-block">
-            <h4>{{ k.name }}</h4>
-            <p>{{ k.text }}</p>
-          </div>
-        {% endfor %}
-      {% endif %}
-    </section>
-  {% endif %}
-    {% if scenarios %}
-    <section class="narrative scenarios">
-      <h2>{{ scenarios.title }}</h2>
-      {% for b in scenarios.blocks %}
-        <div class="narrative-block">
-          <h3>{{ b.title }}</h3>
-          <p>{{ b.text }}</p>
-        </div>
-      {% endfor %}
-    </section>
-  {% endif %}
-  {% if recommendations %}
-    <section class="narrative recommendations">
-      <h2>{{ recommendations.title }}</h2>
-      {% for b in recommendations.blocks %}
-        <div class="narrative-block">
-          <h3>{{ b.title }}</h3>
-          <p>{{ b.text }}</p>
-        </div>
-      {% endfor %}
-    </section>
-  {% endif %}
-  <div class="matrix">
-    {% for n in ["1","4","7","2","5","8","3","6","9"] %}
-      <div class="cell">
-        {% if matrix[n] %}
-          <span class="count">{{ n * matrix[n] }}</span>
-        {% else %}
-          <span class="empty">—</span>
-        {% endif %}
+    {% if portrait %}
+      <div class="card">
+        <h3>{{ portrait.title }}</h3>
+        <p>{{ portrait.text }}</p>
       </div>
-    {% endfor %}
+    {% endif %}
+
+    {% if temporal %}
+      <div class="card">
+        <h3>{{ temporal.title }}</h3>
+        <p>{{ temporal.text }}</p>
+      </div>
+    {% endif %}
   </div>
 
-  <p class="wn">Рабочие числа: <strong>{{ wn | join(', ') }}</strong></p>
+  <!-- Правый свиток: закладки + контент -->
+  <div class="scroll-right">
+    <div class="bookmarks">
+      <button class="bookmark active" data-tab="start">Начало</button>
+      <button class="bookmark" data-tab="passport">Паспорт</button>
+      <button class="bookmark" data-tab="interp">Интерпретация</button>
+      <button class="bookmark" data-tab="recs">Рекомендации</button>
+      <button class="bookmark" data-tab="tech">Тех.инфа</button>
+    </div>
 
-  <h2>Цифры</h2>
-  <div class="accordion">
-    {% for item in digits %}
-      <details class="item" {% if item.count > 0 %}open{% endif %}>
-        <summary>
-          <span class="item-title">{{ item.digit }} — {{ item.name }}</span>
-          <span class="badge {% if item.count == 0 %}badge-empty{% endif %}">
-            {% if item.count %}{{ item.count }}{% else %}0{% endif %}
-          </span>
-        </summary>
-        <p class="item-text">{{ item.text }}</p>
-        {% set fact = facts.digits[item.digit] %}
-        {% if fact.captures %}
-          {% for cap in fact.captures %}
-            <p class="item-hint captured">
-              Под захватом «{{ cap.line }}»: {{ cap.full }}
-            </p>
+    <div class="scroll-content" id="scrollContent">
+      <div class="scroll-content-inner">
+        <div class="tab-body" id="tabBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Скрытые блоки с контентом (для JS) -->
+<div style="display:none;">
+  <!-- Начало -->
+  <div id="content-start">
+    <h4>Начало</h4>
+    <p>Матрица, рабочие числа, портрет и текущий год — в левой части свитка.</p>
+    <p>Справа — закладки с подробным разбором.</p>
+  </div>
+
+  <!-- Паспорт -->
+  <div id="content-passport">
+    <h4>Паспорт</h4>
+
+    {% if narrative %}
+      {% for block in narrative %}
+        <details class="acc">
+          <summary>{{ block.title }}</summary>
+          <div class="acc-body">
+            <p>{{ block.text }}</p>
+          </div>
+        </details>
+      {% endfor %}
+    {% endif %}
+
+    {% if planes %}
+      <details class="acc">
+        <summary>Плоскости</summary>
+        <div class="acc-body">
+          {% for p in planes %}
+            <p><strong>{{ p.title }}</strong> — {{ p.text }}</p>
           {% endfor %}
-        {% endif %}
+        </div>
       </details>
-    {% endfor %}
+    {% endif %}
+
+    {% if luoshu %}
+      <details class="acc">
+        <summary>{{ luoshu.title }}</summary>
+        <div class="acc-body">
+          {% for b in luoshu.blocks %}
+            <p><strong>{{ b.title }}</strong> — {{ b.text }}</p>
+          {% endfor %}
+        </div>
+      </details>
+    {% endif %}
+
+    {% if transitions %}
+      <details class="acc">
+        <summary>{{ transitions.title }}</summary>
+        <div class="acc-body">
+          <p>{{ transitions.text }}</p>
+        </div>
+      </details>
+    {% endif %}
+
+    {% if conflicts %}
+      <details class="acc">
+        <summary>Противоречия ({{ conflicts.top|length + conflicts.rest|length }})</summary>
+        <div class="acc-body">
+          {% for c in conflicts.top %}
+            <p><strong>{{ c.title }}</strong> — {{ c.text }}</p>
+          {% endfor %}
+          {% for c in conflicts.rest %}
+            <p><strong>{{ c.title }}</strong> — {{ c.text }}</p>
+          {% endfor %}
+        </div>
+      </details>
+    {% endif %}
   </div>
 
-  <h2>Линии</h2>
-  <div class="accordion">
-    {% for line in lines %}
-      <details class="item" {% if line.filled > 0 %}open{% endif %}>
-        <summary>
-          <span class="item-title">{{ line.name }}</span>
-          <span class="badge {% if line.overloaded %}badge-overload{% elif line.filled == 0 %}badge-empty{% endif %}">
-            {% if line.overloaded %}перегруз{% else %}{{ line.filled }}{% endif %}
-          </span>
-        </summary>
-        <p class="item-text">{{ line.text }}</p>
-        {% if line.overloaded and line.captured_digits_filled %}
-          <p class="item-hint captured">
-            Захватывает цифры: {{ line.captured_digits_filled | join(', ') }} — они работают на линию, а не на себя.
-          </p>
-        {% endif %}
-        <p class="item-hint">Ячейки: {{ line.cells[0] }}-{{ line.cells[1] }}-{{ line.cells[2] }}</p>
+  <!-- Интерпретация -->
+  <div id="content-interp">
+    <h4>Интерпретация</h4>
+
+    {% if karma %}
+      <details class="acc">
+        <summary>{{ karma.title }}</summary>
+        <div class="acc-body">
+          {% if karma.digits %}
+            <h5>Уроки цифр</h5>
+            {% for k in karma.digits %}
+              <p><strong>{{ k.digit }} — {{ k.name }}</strong> — {{ k.text }}</p>
+            {% endfor %}
+          {% endif %}
+          {% if karma.lines %}
+            <h5>Задачи линий</h5>
+            {% for k in karma.lines %}
+              <p><strong>{{ k.name }}</strong> — {{ k.text }}</p>
+            {% endfor %}
+          {% endif %}
+        </div>
       </details>
-    {% endfor %}
+    {% endif %}
+
+    {% if scenarios %}
+      <details class="acc">
+        <summary>{{ scenarios.title }}</summary>
+        <div class="acc-body">
+          {% for b in scenarios.blocks %}
+            <p><strong>{{ b.title }}</strong> — {{ b.text }}</p>
+          {% endfor %}
+        </div>
+      </details>
+    {% endif %}
   </div>
 
-  <a href="{{ url_for('index') }}" class="back">← Рассчитать ещё</a>
+  <!-- Рекомендации -->
+  <div id="content-recs">
+    <h4>Рекомендации</h4>
+    {% if recommendations %}
+      {% for b in recommendations.blocks %}
+        <p><strong>{{ b.title }}</strong> — {{ b.text }}</p>
+      {% endfor %}
+    {% else %}
+      <p>Рекомендаций нет.</p>
+    {% endif %}
+  </div>
+
+  <!-- Тех.инфа -->
+  <div id="content-tech">
+    <h4>Тех.инфа</h4>
+
+    <details class="acc">
+      <summary>Цифры</summary>
+      <div class="acc-body">
+        {% for item in digits %}
+          <details class="item" {% if item.count > 0 %}open{% endif %}>
+            <summary>
+              <span class="item-title">{{ item.digit }} — {{ item.name }}</span>
+              <span class="badge {% if item.count == 0 %}badge-empty{% endif %}">
+                {% if item.count %}{{ item.count }}{% else %}0{% endif %}
+              </span>
+            </summary>
+            <p class="item-text">{{ item.text }}</p>
+            {% set fact = facts.digits[item.digit] %}
+            {% if fact.captures %}
+              {% for cap in fact.captures %}
+                <p class="item-hint captured">
+                  Под захватом «{{ cap.line }}»: {{ cap.full }}
+                </p>
+              {% endfor %}
+            {% endif %}
+          </details>
+        {% endfor %}
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Линии</summary>
+      <div class="acc-body">
+        {% for line in lines %}
+          <details class="item" {% if line.filled > 0 %}open{% endif %}>
+            <summary>
+              <span class="item-title">{{ line.name }}</span>
+              <span class="badge {% if line.overloaded %}badge-overload{% elif line.filled == 0 %}badge-empty{% endif %}">
+                {% if line.overloaded %}перегруз{% else %}{{ line.filled }}{% endif %}
+              </span>
+            </summary>
+            <p class="item-text">{{ line.text }}</p>
+            {% if line.overloaded and line.captured_digits_filled %}
+              <p class="item-hint captured">
+                Захватывает цифры: {{ line.captured_digits_filled | join(', ') }} — они работают на линию, а не на себя.
+              </p>
+            {% endif %}
+            <p class="item-hint">Ячейки: {{ line.cells[0] }}-{{ line.cells[1] }}-{{ line.cells[2] }}</p>
+          </details>
+        {% endfor %}
+      </div>
+    </details>
+  </div>
+</div>
+
+<script>
+  const tabs = {
+    start: document.getElementById('content-start'),
+    passport: document.getElementById('content-passport'),
+    interp: document.getElementById('content-interp'),
+    recs: document.getElementById('content-recs'),
+    tech: document.getElementById('content-tech'),
+  };
+
+  const tabBody = document.getElementById('tabBody');
+  const scrollContent = document.getElementById('scrollContent');
+  let currentTab = 'start';
+  let isAnimating = false;
+
+  function renderTab(id) {
+    tabBody.innerHTML = tabs[id].innerHTML;
+  }
+
+  function switchTab(id) {
+    if (isAnimating || id === currentTab) return;
+    isAnimating = true;
+    currentTab = id;
+    scrollContent.classList.add('collapsed');
+    setTimeout(() => {
+      renderTab(id);
+      setTimeout(() => {
+        scrollContent.classList.remove('collapsed');
+        setTimeout(() => { isAnimating = false; }, 500);
+      }, 50);
+    }, 500);
+  }
+
+  renderTab('start');
+
+  document.querySelectorAll('.bookmark').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.bookmark').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      switchTab(btn.dataset.tab);
+    });
+  });
+</script>
 {% endblock %}

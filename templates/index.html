@@ -1,34 +1,40 @@
 {% extends "base.html" %}
+{% block title %}Психоматрица — Квадрат Пифагора{% endblock %}
 {% block content %}
-  <header class="hero">
-    <h1>Квадрат Пифагора</h1>
-    <p class="lead">Психоматрица по дате рождения: цифры, линии, расшифровка.</p>
-  </header>
+<div class="spread">
+  <!-- Левый свиток: форма -->
+  <div class="scroll-left">
+    <h1 class="scroll-title">Психоматрица</h1>
+    <p class="scroll-subtitle">Введите дату рождения</p>
+    <form class="scroll-form" method="POST">
+      <input
+        type="date"
+        name="birthdate"
+        class="scroll-input"
+        required
+        min="1900-01-01"
+        max="2026-12-31"
+        value="1991-02-14"
+      >
+      <button type="submit" class="scroll-button">Рассчитать</button>
+    </form>
+    {% if error %}
+      <p class="scroll-error">{{ error }}</p>
+    {% endif %}
+  </div>
 
-  {% if error %}<p class="error">{{ error }}</p>{% endif %}
-
-  <form method="post" class="card">
-    <label for="birthdate">Дата рождения</label>
-    <input type="date" id="birthdate" name="birthdate" required min="1900-01-01">
-    <button type="submit">Рассчитать</button>
-  </form>
-
-  <section class="features">
-    <h2>Что вы получите</h2>
-    <ul>
-      <li><strong>Матрицу 3×3</strong> — сколько раз встречается каждая цифра от 1 до 9.</li>
-      <li><strong>Расшифровку по цифрам</strong> — характер, энергия, логика, память и остальное.</li>
-      <li><strong>Восемь линий</strong> — целеустремлённость, семья, стабильность, талант и другие.</li>
-    </ul>
-  </section>
-
-  <p class="disclaimer">
-    Нумерологическая методика. Не является научным методом и не заменяет консультацию специалиста.
-  </p>
-
-  <footer class="footer">
-    <span>Квадрат Пифагора</span>
-    <span>·</span>
-    <a href="https://github.com/OlafHaldy/pythagor" target="_blank" rel="noopener">GitHub</a>
-  </footer>
+  <!-- Правый свиток: скрыт на лендинге -->
+  <div class="scroll-right scroll-right-hidden">
+    <div class="bookmarks">
+      <button class="bookmark active">Начало</button>
+    </div>
+    <div class="scroll-content">
+      <div class="scroll-content-inner">
+        <div class="tab-body">
+          <p>Введите дату рождения слева — свиток развернётся.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 {% endblock %}
