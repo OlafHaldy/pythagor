@@ -1,54 +1,61 @@
+
 {% extends "base.html" %}
 {% block title %}Результат — Психоматрица{% endblock %}
+
 {% block content %}
 <div class="spread">
-  <!-- Левый свиток: матрица + рабочие числа + портрет + текущий год -->
+
+  <!-- Левый свиток: матрица, рабочие числа, портрет и текущий год -->
   <div class="scroll-left">
+
     <h1 class="scroll-title">Психоматрица</h1>
     <p class="scroll-subtitle">{{ birthdate.strftime('%d.%m.%Y') }}</p>
 
-  <div class="matrix-wrap">
-    <div class="matrix">
-      {% for n in ["1","4","7","2","5","8","3","6","9"] %}
-        <button
-          type="button"
-          class="cell matrix-cell {% if not matrix[n] %}empty{% endif %}"
-          data-digit="{{ n }}"
-          aria-label="Цифра {{ n }}, повторений: {{ matrix[n] }}"
-        >
-          {% if matrix[n] %}
-            {{ n * matrix[n] }}
-          {% else %}
-            —
-          {% endif %}
-        </button>
-      {% endfor %}
+    <div class="matrix-wrap">
+      <div class="matrix">
+        {% for n in ["1","4","7","2","5","8","3","6","9"] %}
+          <button
+            type="button"
+            class="cell matrix-cell {% if not matrix[n] %}empty{% endif %}"
+            data-digit="{{ n }}"
+            aria-label="Цифра {{ n }}, повторений: {{ matrix[n] }}"
+          >
+            {% if matrix[n] %}
+              {{ n * matrix[n] }}
+            {% else %}
+              —
+            {% endif %}
+          </button>
+        {% endfor %}
+      </div>
     </div>
-  </div>
 
-<div class="matrix-popup" id="matrixPopup" hidden>
-  <button
-    type="button"
-    class="matrix-popup-close"
-    id="matrixPopupClose"
-    aria-label="Закрыть"
-  >×</button>
+    <!-- Всплывающее окно цифры -->
+    <div class="matrix-popup" id="matrixPopup" hidden>
+      <button
+        type="button"
+        class="matrix-popup-close"
+        id="matrixPopupClose"
+        aria-label="Закрыть"
+      >×</button>
 
-  <div class="matrix-popup-digit" id="popupDigit"></div>
+      <div class="matrix-popup-digit" id="popupDigit"></div>
 
-  <h3 class="matrix-popup-symbol-title" id="popupSymbolTitle"></h3>
-  <p class="matrix-popup-symbol-text" id="popupSymbolText"></p>
+      <h3 class="matrix-popup-symbol-title" id="popupSymbolTitle"></h3>
+      <p class="matrix-popup-symbol-text" id="popupSymbolText"></p>
 
-  <h4 class="matrix-popup-title" id="popupTitle"></h4>
-  <p class="matrix-popup-count" id="popupCount"></p>
-  <p class="matrix-popup-text" id="popupText"></p>
-</div>
+      <h4 class="matrix-popup-title" id="popupTitle"></h4>
+      <p class="matrix-popup-count" id="popupCount"></p>
+      <p class="matrix-popup-text" id="popupText"></p>
+    </div>
 
-  <a class="scroll-button new-calculation" href="{{ url_for('index') }}">
-    Сделать другой расчёт
-  </a>
+    <a class="scroll-button new-calculation" href="{{ url_for('index') }}">
+      Сделать другой расчёт
+    </a>
 
-    <p class="wn">Рабочие числа: <strong>{{ wn | join(', ') }}</strong></p>
+    <p class="wn">
+      Рабочие числа: <strong>{{ wn | join(', ') }}</strong>
+    </p>
 
     {% if portrait %}
       <div class="card">
@@ -63,10 +70,12 @@
         <p>{{ temporal.text }}</p>
       </div>
     {% endif %}
+
   </div>
 
-  <!-- Правый свиток: закладки + контент -->
+  <!-- Правый свиток: закладки и контент -->
   <div class="scroll-right">
+
     <div class="bookmarks">
       <button class="bookmark active" data-tab="start">Начало</button>
       <button class="bookmark" data-tab="legend">Легенда</button>
@@ -81,132 +90,152 @@
         <div class="tab-body" id="tabBody"></div>
       </div>
     </div>
+
   </div>
 </div>
 
-<!-- Скрытые блоки с контентом (для JS) -->
-<div style="display:none;">
+
+<!-- Скрытые блоки контента для переключения вкладок -->
+<div hidden>
+
   <!-- Начало -->
   <div id="content-start">
-    <!-- Легенда AI -->
-<div id="content-legend">
-    <h4>Легенда</h4>
-
-    {% if ai_legend %}
-        <div class="ai-legend">
-            {{ ai_legend | markdown if false else ai_legend }}
-        </div>
-    {% elif ai_error %}
-        <p>Не удалось создать легенду: {{ ai_error }}</p>
-    {% else %}
-        <p>Легенда пока не создана.</p>
-    {% endif %}
-</div>
     <h4>Начало</h4>
-    <p>Матрица, рабочие числа, портрет и текущий год — в левой части свитка.</p>
+    <p>
+      Матрица, рабочие числа, портрет и текущий год —
+      в левой части свитка.
+    </p>
     <p>Справа — закладки с подробным разбором.</p>
   </div>
 
-  <!-- Паспорт -->
-<div id="content-passport">
-  <h4>Паспорт</h4>
 
-  {% if narrative %}
-    {% for block in narrative %}
+  <!-- Легенда AI -->
+  <div id="content-legend">
+    <h4>Легенда</h4>
+
+    {% if ai_legend %}
+      <div class="ai-legend">
+        {{ ai_legend | markdown if false else ai_legend }}
+      </div>
+    {% elif ai_error %}
+      <p>Не удалось создать легенду: {{ ai_error }}</p>
+    {% else %}
+      <p>Легенда пока не создана.</p>
+    {% endif %}
+  </div>
+
+
+  <!-- Паспорт -->
+  <div id="content-passport">
+    <h4>Паспорт</h4>
+
+    {% if narrative %}
+      {% for block in narrative %}
+        <details class="acc" name="passport">
+          <summary>{{ block.title }}</summary>
+          <div class="acc-body">
+            <p>{{ block.text }}</p>
+          </div>
+        </details>
+      {% endfor %}
+    {% endif %}
+
+    {% if planes %}
       <details class="acc" name="passport">
-        <summary>{{ block.title }}</summary>
+        <summary>Плоскости</summary>
         <div class="acc-body">
-          <p>{{ block.text }}</p>
+          {% for p in planes %}
+            <p><strong>{{ p.title }}</strong> — {{ p.text }}</p>
+          {% endfor %}
         </div>
       </details>
-    {% endfor %}
-  {% endif %}
+    {% endif %}
 
-  {% if planes %}
-    <details class="acc" name="passport">
-      <summary>Плоскости</summary>
-      <div class="acc-body">
-        {% for p in planes %}
-          <p><strong>{{ p.title }}</strong> — {{ p.text }}</p>
-        {% endfor %}
-      </div>
-    </details>
-  {% endif %}
+    {% if luoshu %}
+      <details class="acc" name="passport">
+        <summary>{{ luoshu.title }}</summary>
+        <div class="acc-body">
+          {% for b in luoshu.blocks %}
+            <p><strong>{{ b.title }}</strong> — {{ b.text }}</p>
+          {% endfor %}
+        </div>
+      </details>
+    {% endif %}
 
-  {% if luoshu %}
-    <details class="acc" name="passport">
-      <summary>{{ luoshu.title }}</summary>
-      <div class="acc-body">
-        {% for b in luoshu.blocks %}
-          <p><strong>{{ b.title }}</strong> — {{ b.text }}</p>
-        {% endfor %}
-      </div>
-    </details>
-  {% endif %}
+    {% if transitions %}
+      <details class="acc" name="passport">
+        <summary>{{ transitions.title }}</summary>
+        <div class="acc-body">
+          <p>{{ transitions.text }}</p>
+        </div>
+      </details>
+    {% endif %}
 
-  {% if transitions %}
-    <details class="acc" name="passport">
-      <summary>{{ transitions.title }}</summary>
-      <div class="acc-body">
-        <p>{{ transitions.text }}</p>
-      </div>
-    </details>
-  {% endif %}
+    {% if conflicts %}
+      <details class="acc" name="passport">
+        <summary>
+          Противоречия ({{ conflicts.top|length + conflicts.rest|length }})
+        </summary>
+        <div class="acc-body">
+          {% for c in conflicts.top %}
+            <p><strong>{{ c.title }}</strong> — {{ c.text }}</p>
+          {% endfor %}
 
-  {% if conflicts %}
-    <details class="acc" name="passport">
-      <summary>Противоречия ({{ conflicts.top|length + conflicts.rest|length }})</summary>
-      <div class="acc-body">
-        {% for c in conflicts.top %}
-          <p><strong>{{ c.title }}</strong> — {{ c.text }}</p>
-        {% endfor %}
-        {% for c in conflicts.rest %}
-          <p><strong>{{ c.title }}</strong> — {{ c.text }}</p>
-        {% endfor %}
-      </div>
-    </details>
-  {% endif %}
-</div>
+          {% for c in conflicts.rest %}
+            <p><strong>{{ c.title }}</strong> — {{ c.text }}</p>
+          {% endfor %}
+        </div>
+      </details>
+    {% endif %}
+  </div>
+
 
   <!-- Интерпретация -->
-<div id="content-interp">
-  <h4>Интерпретация</h4>
+  <div id="content-interp">
+    <h4>Интерпретация</h4>
 
-  {% if karma %}
-    <details class="acc" name="interp">
-      <summary>{{ karma.title }}</summary>
-      <div class="acc-body">
-        {% if karma.digits %}
-          <h5>Уроки цифр</h5>
-          {% for k in karma.digits %}
-            <p><strong>{{ k.digit }} — {{ k.name }}</strong> — {{ k.text }}</p>
-          {% endfor %}
-        {% endif %}
-        {% if karma.lines %}
-          <h5>Задачи линий</h5>
-          {% for k in karma.lines %}
-            <p><strong>{{ k.name }}</strong> — {{ k.text }}</p>
-          {% endfor %}
-        {% endif %}
-      </div>
-    </details>
-  {% endif %}
+    {% if karma %}
+      <details class="acc" name="interp">
+        <summary>{{ karma.title }}</summary>
+        <div class="acc-body">
 
-  {% if scenarios %}
-    <details class="acc" name="interp">
-      <summary>{{ scenarios.title }}</summary>
-      <div class="acc-body">
-        {% for b in scenarios.blocks %}
-          <p><strong>{{ b.title }}</strong> — {{ b.text }}</p>
-        {% endfor %}
-      </div>
-    </details>
-  {% endif %}
-</div>
+          {% if karma.digits %}
+            <h5>Уроки цифр</h5>
+            {% for k in karma.digits %}
+              <p>
+                <strong>{{ k.digit }} — {{ k.name }}</strong> — {{ k.text }}
+              </p>
+            {% endfor %}
+          {% endif %}
+
+          {% if karma.lines %}
+            <h5>Задачи линий</h5>
+            {% for k in karma.lines %}
+              <p><strong>{{ k.name }}</strong> — {{ k.text }}</p>
+            {% endfor %}
+          {% endif %}
+
+        </div>
+      </details>
+    {% endif %}
+
+    {% if scenarios %}
+      <details class="acc" name="interp">
+        <summary>{{ scenarios.title }}</summary>
+        <div class="acc-body">
+          {% for b in scenarios.blocks %}
+            <p><strong>{{ b.title }}</strong> — {{ b.text }}</p>
+          {% endfor %}
+        </div>
+      </details>
+    {% endif %}
+  </div>
+
 
   <!-- Рекомендации -->
   <div id="content-recs">
     <h4>Рекомендации</h4>
+
     {% if recommendations %}
       {% for b in recommendations.blocks %}
         <p><strong>{{ b.title }}</strong> — {{ b.text }}</p>
@@ -216,161 +245,229 @@
     {% endif %}
   </div>
 
-  <!-- Тех.инфа -->
-<div id="content-tech">
-  <h4>Тех.инфа</h4>
 
-  <details class="acc" name="tech">
-    <summary>Цифры</summary>
-    <div class="acc-body">
-      {% for item in digits %}
-        <details class="item" name="tech-digits" {% if item.count > 0 %}open{% endif %}>
-          ...
-        </details>
-      {% endfor %}
-    </div>
-  </details>
+  <!-- Техническая информация -->
+  <div id="content-tech">
+    <h4>Тех.инфа</h4>
 
-  <details class="acc" name="tech">
-    <summary>Линии</summary>
-    <div class="acc-body">
-      {% for line in lines %}
-        <details class="item" name="tech-lines" {% if line.filled > 0 %}open{% endif %}>
-          ...
-        </details>
-      {% endfor %}
-    </div>
-  </details>
-</div>
+    <!-- Цифры -->
+    <details class="acc" name="tech">
+      <summary>Цифры</summary>
+
+      <div class="acc-body">
+        {% for item in digits %}
+          <details
+            class="item"
+            name="tech-digits"
+            {% if item.count > 0 %}open{% endif %}
+          >
+            <summary>
+              <span class="item-title">
+                {{ item.digit }} — {{ item.name }}
+              </span>
+
+              <span class="badge {% if item.count == 0 %}badge-empty{% endif %}">
+                {% if item.count %}{{ item.count }}{% else %}0{% endif %}
+              </span>
+            </summary>
+
+            <p class="item-text">{{ item.text }}</p>
+
+            {% set fact = facts.digits[item.digit] %}
+            {% if fact.captures %}
+              {% for cap in fact.captures %}
+                <p class="item-hint captured">
+                  Под захватом «{{ cap.line }}»: {{ cap.full }}
+                </p>
+              {% endfor %}
+            {% endif %}
+
+          </details>
+        {% endfor %}
+      </div>
     </details>
 
-    <details class="acc">
+
+    <!-- Линии -->
+    <details class="acc" name="tech">
       <summary>Линии</summary>
 
-<div class="acc-body">
-  {% for line in lines %}
-    <details class="item" {% if line.filled > 0 %}open{% endif %}>
-      <summary>
-        <span class="item-title">{{ line.name }}</span>
-        <span class="badge {% if line.overloaded %}badge-overload{% elif line.filled == 0 %}badge-empty{% endif %}">
-          {% if line.overloaded %}перегруз{% else %}{{ line.filled }}{% endif %}
-        </span>
-      </summary>
+      <div class="acc-body">
+        {% for line in lines %}
+          <details
+            class="item"
+            name="tech-lines"
+            {% if line.filled > 0 %}open{% endif %}
+          >
+            <summary>
+              <span class="item-title">{{ line.name }}</span>
 
-      <h4 class="item-symbol-title">{{ line.symbol_title }}</h4>
-      <p class="item-symbol-text">{{ line.symbol_text }}</p>
+              <span class="badge {% if line.overloaded %}badge-overload{% elif line.filled == 0 %}badge-empty{% endif %}">
+                {% if line.overloaded %}
+                  перегруз
+                {% else %}
+                  {{ line.filled }}
+                {% endif %}
+              </span>
+            </summary>
 
-      <p class="item-text">{{ line.text }}</p>
+            <h4 class="item-symbol-title">{{ line.symbol_title }}</h4>
+            <p class="item-symbol-text">{{ line.symbol_text }}</p>
 
-      {% if line.overloaded and line.captured_digits_filled %}
-        <p class="item-hint captured">
-          Захватывает цифры: {{ line.captured_digits_filled | join(', ') }} — они работают на линию, а не на себя.
-        </p>
-      {% endif %}
+            <p class="item-text">{{ line.text }}</p>
 
-      <p class="item-hint">Ячейки: {{ line.cells[0] }}-{{ line.cells[1] }}-{{ line.cells[2] }}</p>
+            {% if line.overloaded and line.captured_digits_filled %}
+              <p class="item-hint captured">
+                Захватывает цифры:
+                {{ line.captured_digits_filled | join(', ') }}
+                — они работают на линию, а не на себя.
+              </p>
+            {% endif %}
+
+            <p class="item-hint">
+              Ячейки: {{ line.cells[0] }}-{{ line.cells[1] }}-{{ line.cells[2] }}
+            </p>
+
+          </details>
+        {% endfor %}
+      </div>
     </details>
-  {% endfor %}
-</div>
 
-    </details>
   </div>
+
 </div>
 
+
+<!-- Данные для Popup -->
+<script type="application/json" id="digitInfoData">
+  {{ digit_info | tojson }}
+</script>
+
+
+<!-- Переключение вкладок -->
 <script>
+(() => {
   const tabs = {
     start: document.getElementById('content-start'),
+    legend: document.getElementById('content-legend'),
     passport: document.getElementById('content-passport'),
     interp: document.getElementById('content-interp'),
     recs: document.getElementById('content-recs'),
-    tech: document.getElementById('content-tech'),
-    legend: document.getElementById('content-legend'),
+    tech: document.getElementById('content-tech')
   };
 
   const tabBody = document.getElementById('tabBody');
   const scrollContent = document.getElementById('scrollContent');
+  const bookmarkButtons = document.querySelectorAll('.bookmark');
+
+  if (!tabBody || !scrollContent) return;
+
   let currentTab = 'start';
   let isAnimating = false;
 
   function renderTab(id) {
+    if (!tabs[id]) return;
     tabBody.innerHTML = tabs[id].innerHTML;
   }
 
   function switchTab(id) {
-    if (isAnimating || id === currentTab) return;
+    if (!tabs[id] || isAnimating || id === currentTab) return;
+
     isAnimating = true;
     currentTab = id;
+
     scrollContent.classList.add('collapsed');
+
     setTimeout(() => {
       renderTab(id);
+
       setTimeout(() => {
         scrollContent.classList.remove('collapsed');
-        setTimeout(() => { isAnimating = false; }, 500);
+
+        setTimeout(() => {
+          isAnimating = false;
+        }, 500);
+
       }, 50);
+
     }, 500);
   }
 
   renderTab('start');
 
-  document.querySelectorAll('.bookmark').forEach(btn => {
+  bookmarkButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.bookmark').forEach(b => b.classList.remove('active'));
+      bookmarkButtons.forEach(b => b.classList.remove('active'));
+
       btn.classList.add('active');
       switchTab(btn.dataset.tab);
     });
   });
-</script>
-<script type="application/json" id="digitInfoData">
-    {{ digit_info | tojson }}
-</script>
-<script>
-  (() => {
-   const digitInfo = JSON.parse(
-    document.getElementById("digitInfoData").textContent
-);
 
-    const popup = document.getElementById("matrixPopup");
-    const popupDigit = document.getElementById("popupDigit");
-    const popupTitle = document.getElementById("popupTitle");
-    const popupSymbolTitle = document.getElementById("popupSymbolTitle");
-    const popupSymbolText = document.getElementById("popupSymbolText");
-    const popupCount = document.getElementById("popupCount");
-    const popupText = document.getElementById("popupText");
-    const closeButton = document.getElementById("matrixPopupClose");
-
-    if (!popup) return;
-
-    function closePopup() {
-        popup.hidden = true;
-    }
-
-    document.querySelectorAll(".matrix-cell").forEach(cell => {
-        cell.addEventListener("click", () => {
-            const digit = cell.dataset.digit;
-
-            // Повторный клик по выбранной цифре закрывает окно
-            if (!popup.hidden && popup.dataset.activeDigit === digit) {
-                closePopup();
-                return;
-            }
-
-            const info = digitInfo[digit];
-            if (!info) return;
-
-            popupDigit.textContent = digit;
-
-            popupSymbolTitle.textContent = info.symbol_title || "";
-            popupSymbolText.textContent = info.symbol_text || "";
-
-            popupTitle.textContent = info.name;
-            popupCount.textContent = "Количество повторений: " + info.count;
-            popupText.textContent = info.text || "Для этой цифры пока нет отдельной трактовки.";
-            popup.dataset.activeDigit = digit;
-            popup.hidden = false;
-        });
-    });
-
-    closeButton.addEventListener("click", closePopup);
 })();
 </script>
+
+
+<!-- Popup матрицы -->
+<script>
+(() => {
+  const dataElement = document.getElementById('digitInfoData');
+  const popup = document.getElementById('matrixPopup');
+
+  if (!dataElement || !popup) return;
+
+  let digitInfo;
+
+  try {
+    digitInfo = JSON.parse(dataElement.textContent);
+  } catch (error) {
+    console.error('Ошибка чтения данных цифр:', error);
+    return;
+  }
+
+  const popupDigit = document.getElementById('popupDigit');
+  const popupTitle = document.getElementById('popupTitle');
+  const popupSymbolTitle = document.getElementById('popupSymbolTitle');
+  const popupSymbolText = document.getElementById('popupSymbolText');
+  const popupCount = document.getElementById('popupCount');
+  const popupText = document.getElementById('popupText');
+  const closeButton = document.getElementById('matrixPopupClose');
+
+  function closePopup() {
+    popup.hidden = true;
+    delete popup.dataset.activeDigit;
+  }
+
+  document.querySelectorAll('.matrix-cell').forEach(cell => {
+    cell.addEventListener('click', () => {
+      const digit = cell.dataset.digit;
+
+      if (!popup.hidden && popup.dataset.activeDigit === digit) {
+        closePopup();
+        return;
+      }
+
+      const info = digitInfo[digit];
+      if (!info) return;
+
+      popupDigit.textContent = digit;
+      popupSymbolTitle.textContent = info.symbol_title || '';
+      popupSymbolText.textContent = info.symbol_text || '';
+      popupTitle.textContent = info.name || '';
+      popupCount.textContent = 'Количество повторений: ' + info.count;
+      popupText.textContent =
+        info.text || 'Для этой цифры пока нет отдельной трактовки.';
+
+      popup.dataset.activeDigit = digit;
+      popup.hidden = false;
+    });
+  });
+
+  if (closeButton) {
+    closeButton.addEventListener('click', closePopup);
+  }
+
+})();
+</script>
+
 {% endblock %}

@@ -1,6 +1,7 @@
+
 /* =========================================
    PYTHAGOR — DESIGN SYSTEM
-   v2.13 — ролевые переменные + шрифты
+   v2.14 — подключение дизайн-токенов
    ========================================= */
 
 /* =========================================
@@ -51,99 +52,12 @@
 }
 
 /* =========================================
-   2. ПЕРЕМЕННЫЕ — ПО РОЛЯМ
-   ========================================= */
-
-:root {
-
-  /* --- Цвета: заголовки --- */
-  --color-title-main: #3f11039a;        /* «Психоматрица» */
-  --color-title-section: #448ac4;     /* заголовки разделов, карточки, аккордеоны */
-  --color-title-sub: #09466e;         /* подзаголовки h5/h6, символ линии */
-
-  /* --- Цвета: матрица --- */
-  --color-matrix-digit: #9aa81b;      /* цифры в ячейках */
-  --color-matrix-empty: rgba(36, 245, 8, 0.3);  /* пустые ячейки */
-
-  /* --- Цвета: текст --- */
-  --color-text: #181108;              /* основной */
-  --color-text-soft: #0f0c07;         /* второстепенный */
-  --color-muted: #33050c;             /* приглушённый */
-
-  /* --- Акцент и служебные --- */
-  --color-accent: #8b5a2b;
-  --color-accent-light: #a6733a;
-  --color-danger: #c0392b;
-  --color-danger-muted: #92400e;
-
-  /* --- Бумага (тёмные панели, popup) --- */
-  --color-paper: #f4ead2;
-  --color-paper-light: #e5dccb;
-  --color-paper-accent: #c5a66d;
-
-  /* --- Фон --- */
-  --color-background: #1a1410;
-
-  /* --- Прозрачные поверхности --- */
-  --surface-white-10: rgba(255, 255, 255, 0.10);
-  --surface-white-20: rgba(255, 255, 255, 0.20);
-  --surface-white-25: rgba(255, 255, 255, 0.25);
-  --surface-white-40: rgba(255, 255, 255, 0.40);
-  --surface-white-60: rgba(255, 255, 255, 0.60);
-
-  --surface-bronze-10: rgba(139, 90, 43, 0.10);
-  --surface-bronze-20: rgba(139, 90, 43, 0.20);
-  --surface-bronze-25: rgba(139, 90, 43, 0.25);
-  --surface-bronze-30: rgba(139, 90, 43, 0.30);
-  --surface-bronze-35: rgba(139, 90, 43, 0.35);
-  --surface-bronze-50: rgba(139, 90, 43, 0.50);
-  --surface-bronze-60: rgba(139, 90, 43, 0.60);
-
-  --surface-dark: rgba(35, 31, 29, 0.97);
-  --surface-landing: rgba(45, 45, 45, 0.45);   /* ← прозрачнее (было 0.78) */
-
-  /* --- Шрифты: по ролям --- */
-  --font-title-main: 'AmXix', 'Playfair Display', serif;      /* «Психоматрица» */
-  --font-title-section: 'Typey', 'Playfair Display', serif;   /* закладки, заголовки */
-  --font-body: 'KyivTypeSans', 'Inter', sans-serif;            /* текст */
-
-  /* --- Размеры --- */
-  --font-size-xs: 0.8rem;
-  --font-size-sm: 0.85rem;
-  --font-size-base: 0.9rem;
-  --font-size-md: 1rem;
-  --font-size-lg: 1.15rem;
-  --font-size-xl: 1.2rem;
-  --font-size-title: 1.8rem;
-
-  --line-height-body: 1.5;
-  --line-height-reading: 1.6;
-
-  /* --- Геометрия --- */
-  --radius-small: 4px;
-  --radius-medium: 6px;
-  --radius-large: 8px;
-  --radius-round: 10px;
-  --radius-pill: 999px;
-
-  /* --- Тени --- */
-  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.4);
-  --shadow-scroll: 0 20px 40px rgba(0, 0, 0, 0.6);
-  --shadow-popup: 0 5px 25px rgba(0, 0, 0, 0.55);
-  --shadow-landing: 0 8px 30px rgba(0, 0, 0, 0.35);
-
-  /* --- Анимация --- */
-  --transition-fast: 0.1s;
-  --transition-normal: 0.2s;
-  --transition-slow: 0.5s;
-}
-
-/* =========================================
    3. СБРОС И БАЗА
    ========================================= */
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 html, body {
   margin: 0;
@@ -210,10 +124,10 @@ body::before {
   background-image: none;
   background-color: var(--surface-landing);
   padding: 42px 36px;
-  border: 1px solid rgba(210, 190, 150, 0.25);
+  border: 1px solid var(--color-border-soft);
   border-radius: 12px;
   box-shadow: var(--shadow-landing);
-  backdrop-filter: blur(3px);           /* ← было 5px */
+  backdrop-filter: blur(3px);
 }
 
 .landing .scroll-form {
@@ -231,10 +145,10 @@ body::before {
    ========================================= */
 
 .scroll-left {
-  background-color: var(--surface-landing);   /* полупрозрачное серое поле */
-  border: 1px solid rgba(210, 190, 150, 0.25); /* та же рамка, что на лендинге */
+  background-color: var(--surface-landing);
+  border: 1px solid var(--color-border-soft);
   border-radius: 12px;
-  backdrop-filter: blur(3px);                  /* размытие фона за панелью */
+  backdrop-filter: blur(3px);
   box-shadow: var(--shadow-landing);
   padding: 12% 10%;
   min-height: 500px;
@@ -244,9 +158,9 @@ body::before {
 }
 
 .scroll-title {
-  font-family: var(--font-title-main);   /* am_xix */
+  font-family: var(--font-title-main);
   font-size: var(--font-size-title);
-  color: var(--color-title-main);        /* ← отдельная переменная */
+  color: var(--color-title-main);
   text-align: center;
   margin: 0 0 4px;
   letter-spacing: 2px;
@@ -311,7 +225,7 @@ body::before {
 }
 
 .scroll-error {
-  color: #e8a0a0;
+  color: var(--color-error);
   text-align: center;
   margin-top: 12px;
   font-size: var(--font-size-base);
@@ -363,13 +277,13 @@ body::before {
   justify-content: center;
   font-size: 1.3rem;
   font-weight: 600;
-  color: var(--color-matrix-digit);      /* ← отдельная переменная */
+  color: var(--color-matrix-digit);
   letter-spacing: 1px;
   font-family: var(--font-body);
 }
 
 .cell.empty {
-  color: var(--color-matrix-empty);      /* ← отдельная переменная */
+  color: var(--color-matrix-empty);
   font-weight: 400;
 }
 
@@ -385,13 +299,15 @@ body::before {
   padding: 30px 20px;
   text-align: center;
   background: var(--surface-dark);
-  border: 1px solid rgba(210, 190, 150, 0.5);
+  border: 1px solid var(--color-border-medium);
   border-radius: var(--radius-large);
   box-shadow: var(--shadow-popup);
   color: var(--color-paper-light);
 }
 
-.matrix-popup[hidden] { display: none; }
+.matrix-popup[hidden] {
+  display: none;
+}
 
 .matrix-popup-close {
   position: absolute;
@@ -399,7 +315,7 @@ body::before {
   right: 12px;
   border: none;
   background: transparent;
-  color: #d6c5a5;
+  color: var(--color-popup-close);
   font-size: 28px;
   cursor: pointer;
 }
@@ -519,7 +435,7 @@ body::before {
   border: none;
   border-radius: var(--radius-medium);
   cursor: pointer;
-  font-family: var(--font-title-section);   /* Typey */
+  font-family: var(--font-title-section);
   box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
   transition: transform var(--transition-fast), background var(--transition-normal);
 }
@@ -533,14 +449,18 @@ body::before {
   box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
 }
 
+
 .scroll-content {
   position: relative;
   filter: drop-shadow(var(--shadow-scroll));
   min-height: 400px;
-  transition: transform var(--transition-slow) cubic-bezier(0.4, 0, 0.2, 1),
-              opacity 0.3s ease;
+
+  transition:
+    transform var(--transition-slow) cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease;
+
   transform-origin: top center;
-  overflow: visible; /* Чтобы тени не обрезались */
+  overflow: visible;
 }
 
 .scroll-content.collapsed {
@@ -551,90 +471,79 @@ body::before {
 
 .scroll-content-inner {
   position: relative;
-  /* Внутренние отступы: сверху и снизу даем место для краев */
-  padding: 60px 12% 80px; 
-  
-  /* 1. Базовый цвет старой бумаги */
+  padding: 60px 12% 80px;
   background-color: #e3d5b8;
-  
-  /* 2. Пятна и состаривание (радиальные градиенты) */
-  background-image: 
-    radial-gradient(circle at 15% 20%, rgba(139, 90, 43, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(60, 40, 20, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
-  
-  /* 3. Текстура волокон (мелкий шум через CSS, если браузер поддерживает) */
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(40, 20, 10, 0.25) 0%,
+      transparent 8%,
+      transparent 92%,
+      rgba(40, 20, 10, 0.25) 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(40, 20, 10, 0.25) 0%,
+      transparent 6%,
+      transparent 94%,
+      rgba(40, 20, 10, 0.25) 100%
+    ),
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(139, 90, 43, 0.15) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(60, 40, 20, 0.15) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0.1) 0%,
+      transparent 60%
+    );
+
   background-blend-mode: multiply;
-  
-  /* 4. Мягкие тени по краям, чтобы создать объем бумаги */
-  box-shadow: 
+
+  box-shadow:
     inset 0 0 40px rgba(139, 90, 43, 0.15),
     inset 0 0 10px rgba(0, 0, 0, 0.05);
+
+  border-radius: 8px;
 }
 
-/* 5. Рваные / обугленные края */
 .scroll-content-inner::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  
-  /* Несколько теней создают иллюзию неровного обгоревшего края */
-  box-shadow: 
+
+  box-shadow:
     inset 2px 2px 6px rgba(40, 20, 10, 0.3),
     inset -2px -2px 6px rgba(40, 20, 10, 0.3),
     inset 6px 6px 15px rgba(80, 50, 20, 0.1),
     inset -6px -6px 15px rgba(80, 50, 20, 0.1);
-    
-  /* Маска для рваных краев (опционально, если хочешь совсем эффект "обгорелости") */
+
   border-radius: 3px 8px 4px 10px / 10px 4px 8px 3px;
 }
 
-/* 3. Низ свитка (печать) — крепим к низу */
 .scroll-content::after {
   content: '';
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 250px; /* Примерная высота нижней части с печатью */
+  height: 250px;
+
   background-image: url('img/in-bottom.png');
   background-position: bottom center;
   background-repeat: no-repeat;
   background-size: 100% auto;
-  pointer-events: none; /* чтобы можно было кликать по тексту под ним */
+
+  pointer-events: none;
   z-index: 1;
-}
-
-/* 4. Чтобы текст не залезал под печать и верхушку */
-.scroll-content-inner {
-  /* ... твои padding, background-color, box-shadow ... */
-
-  background-image: 
-    /* Затемнение сверху и снизу */
-    linear-gradient(to bottom, 
-      rgba(40, 20, 10, 0.25) 0%, 
-      transparent 8%, 
-      transparent 92%, 
-      rgba(40, 20, 10, 0.25) 100%
-    ),
-    
-    /* Затемнение по бокам */
-    linear-gradient(to right, 
-      rgba(40, 20, 10, 0.25) 0%, 
-      transparent 6%, 
-      transparent 94%, 
-      rgba(40, 20, 10, 0.25) 100%
-    ),
-
-    /* Твои старые пятна (оставляем для текстуры) */
-    radial-gradient(circle at 15% 20%, rgba(139, 90, 43, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(60, 40, 20, 0.15) 0%, transparent 50%),
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
-
-  background-blend-mode: multiply;
-  border-radius: 8px;
-
 }
 
 
@@ -700,8 +609,14 @@ body::before {
   align-items: center;
 }
 
-.acc summary::-webkit-details-marker { display: none; }
-.acc summary::marker { display: none; content: ""; }
+.acc summary::-webkit-details-marker {
+  display: none;
+}
+
+.acc summary::marker {
+  display: none;
+  content: "";
+}
 
 .acc summary::after {
   content: "+";
@@ -754,8 +669,14 @@ body::before {
   list-style: none;
 }
 
-.item summary::-webkit-details-marker { display: none; }
-.item summary::marker { display: none; content: ""; }
+.item summary::-webkit-details-marker {
+  display: none;
+}
+
+.item summary::marker {
+  display: none;
+  content: "";
+}
 
 .item-title {
   font-size: var(--font-size-base);
@@ -779,7 +700,7 @@ body::before {
 
 .badge-overload {
   background: var(--color-danger);
-  color: #fff;
+  color: var(--color-white);
 }
 
 .item-text {
@@ -859,7 +780,7 @@ body::before {
 
 :root {
   --background-image-desktop: url('img/ono.jpg');
---background-image-mobile: url('img/ono-mobile.jpg');
+  --background-image-mobile: url('img/ono-mobile.jpg');
 }
 
 /* --- Планшеты и небольшие экраны --- */
@@ -1083,15 +1004,124 @@ body::before {
 
   /* Свиток с текстом */
 
-  .scroll-content {
-    width: 100%;
-    min-height: 320px;
-    background-size: 100% 100%;
-  }
+/* =========================================
+   SCROLL — состаренная бумага
+   ========================================= */
 
-  .scroll-content-inner {
-    padding: 36px 25px;
-  }
+.scroll-content {
+  position: relative;
+  filter: drop-shadow(var(--shadow-scroll));
+  min-height: 400px;
+
+  transition:
+    transform var(--transition-slow) cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease;
+
+  transform-origin: top center;
+  overflow: visible;
+}
+
+.scroll-content.collapsed {
+  transform: scaleY(0.05);
+  opacity: 0;
+  min-height: 0;
+}
+
+/* Основная поверхность бумаги */
+
+.scroll-content-inner {
+  position: relative;
+  padding: 60px 12% 80px;
+
+  background-color: #e3d5b8;
+
+  background-image:
+    /* Затемнение сверху и снизу */
+    linear-gradient(
+      to bottom,
+      rgba(40, 20, 10, 0.25) 0%,
+      transparent 8%,
+      transparent 92%,
+      rgba(40, 20, 10, 0.25) 100%
+    ),
+
+    /* Затемнение по бокам */
+    linear-gradient(
+      to right,
+      rgba(40, 20, 10, 0.25) 0%,
+      transparent 6%,
+      transparent 94%,
+      rgba(40, 20, 10, 0.25) 100%
+    ),
+
+    /* Пятна и следы времени */
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(139, 90, 43, 0.15) 0%,
+      transparent 40%
+    ),
+
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(60, 40, 20, 0.15) 0%,
+      transparent 50%
+    ),
+
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 255, 255, 0.1) 0%,
+      transparent 60%
+    );
+
+  background-blend-mode: multiply;
+
+  box-shadow:
+    inset 0 0 40px rgba(139, 90, 43, 0.15),
+    inset 0 0 10px rgba(0, 0, 0, 0.05);
+
+  border-radius: 8px;
+}
+
+/* Неровные, состаренные края */
+
+.scroll-content-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  box-shadow:
+    inset 2px 2px 6px rgba(40, 20, 10, 0.3),
+    inset -2px -2px 6px rgba(40, 20, 10, 0.3),
+    inset 6px 6px 15px rgba(80, 50, 20, 0.1),
+    inset -6px -6px 15px rgba(80, 50, 20, 0.1);
+
+  border-radius: 3px 8px 4px 10px / 10px 4px 8px 3px;
+}
+
+/* Нижняя декоративная печать */
+
+.scroll-content::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 250px;
+
+  background-image: url('img/in-bottom.png');
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+
+
 
   /* Заголовки и текст */
 

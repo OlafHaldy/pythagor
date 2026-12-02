@@ -1,0 +1,100 @@
+:root {
+
+  /* --- Цвета: заголовки --- */
+  --color-title-main: #3f11039a;        /* «Психоматрица» */
+  --color-title-section: #448ac4;     /* заголовки разделов, карточки, аккордеоны */
+  --color-title-sub: #09466e;         /* подзаголовки h5/h6, символ линии */
+
+  /* --- Цвета: матрица --- */
+  --color-matrix-digit: #9aa81b;      /* цифры в ячейках */
+  --color-matrix-empty: rgba(36, 245, 8, 0.3);  /* пустые ячейки */
+
+  /* --- Цвета: текст --- */
+  --color-text: #181108;              /* основной */
+  --color-text-soft: #0f0c07;         /* второстепенный */
+  --color-muted: #33050c;             /* приглушённый */
+
+  /* --- Акцент и служебные --- */
+  --color-accent: #8b5a2b;
+  --color-accent-light: #a6733a;
+  --color-danger: #c0392b;
+  --color-danger-muted: #92400e;
+
+  /* --- Бумага (тёмные панели, popup) --- */
+  --color-paper: #f4ead2;
+  --color-paper-light: #e5dccb;
+  --color-paper-accent: #c5a66d;
+
+  /* --- Фон --- */
+  --color-background: #1a1410;
+
+  /* --- Прозрачные поверхности --- */
+  --surface-white-10: rgba(255, 255, 255, 0.10);
+  --surface-white-20: rgba(255, 255, 255, 0.20);
+  --surface-white-25: rgba(255, 255, 255, 0.25);
+  --surface-white-40: rgba(255, 255, 255, 0.40);
+  --surface-white-60: rgba(255, 255, 255, 0.60);
+
+  --surface-bronze-10: rgba(139, 90, 43, 0.10);
+  --surface-bronze-20: rgba(139, 90, 43, 0.20);
+  --surface-bronze-25: rgba(139, 90, 43, 0.25);
+  --surface-bronze-30: rgba(139, 90, 43, 0.30);
+  --surface-bronze-35: rgba(139, 90, 43, 0.35);
+  --surface-bronze-50: rgba(139, 90, 43, 0.50);
+  --surface-bronze-60: rgba(139, 90, 43, 0.60);
+
+  --surface-dark: rgba(35, 31, 29, 0.97);
+  --surface-landing: rgba(45, 45, 45, 0.45);   /* ← прозрачнее (было 0.78) */
+
+  /* --- Шрифты: по ролям --- */
+  --font-title-main: 'AmXix', 'Playfair Display', serif;      /* «Психоматрица» */
+  --font-title-section: 'Typey', 'Playfair Display', serif;   /* закладки, заголовки */
+  --font-body: 'KyivTypeSans', 'Inter', sans-serif;            /* текст */
+
+  /* --- Размеры --- */
+  --font-size-xs: 0.8rem;
+  --font-size-sm: 0.85rem;
+  --font-size-base: 0.9rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.15rem;
+  --font-size-xl: 1.2rem;
+  --font-size-title: 1.8rem;
+
+  --line-height-body: 1.5;
+  --line-height-reading: 1.6;
+    /* --- Дополнительные размеры текста --- */
+  --font-size-xxs: 0.75rem;
+  --font-size-compact: 0.83rem;
+  --font-size-small-reading: 0.86rem;
+  --font-size-mobile-reading: 0.88rem;
+  --font-size-subtitle: 0.95rem;
+
+  /* --- Размеры специальных элементов --- */
+  --font-size-matrix: 1.3rem;
+  --font-size-emphasis: 1.1rem;
+
+  /* --- Геометрия --- */
+  --radius-small: 4px;
+  --radius-medium: 6px;
+  --radius-large: 8px;
+  --radius-round: 10px;
+  --radius-pill: 999px;
+
+  /* --- Тени --- */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-scroll: 0 20px 40px rgba(0, 0, 0, 0.6);
+  --shadow-popup: 0 5px 25px rgba(0, 0, 0, 0.55);
+  --shadow-landing: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+  /* --- Анимация --- */
+  --transition-fast: 0.1s;
+  --transition-normal: 0.2s;
+  --transition-slow: 0.5s;
+    /* Дополнительные цвета */
+  --color-border-soft: rgba(210, 190, 150, 0.25);
+  --color-border-medium: rgba(210, 190, 150, 0.5);
+  --color-error: #e8a0a0;
+  --color-popup-close: #d6c5a5;
+  --color-white: #ffffff;
+}
