@@ -15,7 +15,6 @@ from interpreter import (
     build_recommendations_block,
     build_luoshu_block,
 )
-from schools import load_interpretations
 from ai import generate, AIError
 from square_prompt import build_square_prompt
 from numerology import (
