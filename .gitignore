@@ -8,3 +8,19 @@ venv/
 ADD_SYMBOLS.py
 *.bak
 PYTHAGOR_PROJECT_LOG_*.md
+
+# Будущие модули ИИ
+ai.py
+fact_collector.py
+schools.py
+schools.json
+school_interpretations.json
+square_prompt.py
+
+# Скрипты миграции
+migrate_*.py
+
+# Тестовые картинки
+static/img/2.png
+static/img/in1.png
+static/img/in2.png

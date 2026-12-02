@@ -15,12 +15,17 @@ from interpreter import (
     build_recommendations_block,
     build_luoshu_block,
 )
+from schools import load_interpretations
+from ai import generate, AIError
+from square_prompt import build_square_prompt
 from numerology import (
     build_matrix,
     interpret_digits,
     interpret_lines,
     working_numbers,
+    
 )
+
 
 app = Flask(__name__)
 
@@ -54,6 +59,26 @@ def index():
             birthdate=birthdate,
             current_year=date.today().year,
         )
+
+        ai_data = {
+            "birthdate": birthdate.isoformat(),
+            "working_numbers": working_numbers(d, m, y),
+            "matrix": matrix,
+            "digits": digits_data,
+            "lines": lines_data,
+            "facts": facts,
+        }
+
+        ai_legend = None
+        ai_error = None
+
+        try:
+            author_interpretations = load_interpretations()["interpretations"]["author"]
+            prompt = build_square_prompt(ai_data, author_interpretations)
+            ai_legend = generate(prompt)
+        except AIError as error:
+            ai_error = str(error)
+
         return render_template(
             "result.html",
             matrix=matrix,
@@ -72,6 +97,8 @@ def index():
             temporal=build_temporal_block(facts),
             recommendations=build_recommendations_block(facts), 
             luoshu=build_luoshu_block(facts),
+            ai_legend=ai_legend,
+            ai_error=ai_error,
             facts=facts,
         )
     return render_template("index.html")

@@ -69,6 +69,7 @@
   <div class="scroll-right">
     <div class="bookmarks">
       <button class="bookmark active" data-tab="start">Начало</button>
+      <button class="bookmark" data-tab="legend">Легенда</button>
       <button class="bookmark" data-tab="passport">Паспорт</button>
       <button class="bookmark" data-tab="interp">Интерпретация</button>
       <button class="bookmark" data-tab="recs">Рекомендации</button>
@@ -87,107 +88,121 @@
 <div style="display:none;">
   <!-- Начало -->
   <div id="content-start">
+    <!-- Легенда AI -->
+<div id="content-legend">
+    <h4>Легенда</h4>
+
+    {% if ai_legend %}
+        <div class="ai-legend">
+            {{ ai_legend | markdown if false else ai_legend }}
+        </div>
+    {% elif ai_error %}
+        <p>Не удалось создать легенду: {{ ai_error }}</p>
+    {% else %}
+        <p>Легенда пока не создана.</p>
+    {% endif %}
+</div>
     <h4>Начало</h4>
     <p>Матрица, рабочие числа, портрет и текущий год — в левой части свитка.</p>
     <p>Справа — закладки с подробным разбором.</p>
   </div>
 
   <!-- Паспорт -->
-  <div id="content-passport">
-    <h4>Паспорт</h4>
+<div id="content-passport">
+  <h4>Паспорт</h4>
 
-    {% if narrative %}
-      {% for block in narrative %}
-        <details class="acc">
-          <summary>{{ block.title }}</summary>
-          <div class="acc-body">
-            <p>{{ block.text }}</p>
-          </div>
-        </details>
-      {% endfor %}
-    {% endif %}
-
-    {% if planes %}
-      <details class="acc">
-        <summary>Плоскости</summary>
+  {% if narrative %}
+    {% for block in narrative %}
+      <details class="acc" name="passport">
+        <summary>{{ block.title }}</summary>
         <div class="acc-body">
-          {% for p in planes %}
-            <p><strong>{{ p.title }}</strong> — {{ p.text }}</p>
-          {% endfor %}
+          <p>{{ block.text }}</p>
         </div>
       </details>
-    {% endif %}
+    {% endfor %}
+  {% endif %}
 
-    {% if luoshu %}
-      <details class="acc">
-        <summary>{{ luoshu.title }}</summary>
-        <div class="acc-body">
-          {% for b in luoshu.blocks %}
-            <p><strong>{{ b.title }}</strong> — {{ b.text }}</p>
-          {% endfor %}
-        </div>
-      </details>
-    {% endif %}
+  {% if planes %}
+    <details class="acc" name="passport">
+      <summary>Плоскости</summary>
+      <div class="acc-body">
+        {% for p in planes %}
+          <p><strong>{{ p.title }}</strong> — {{ p.text }}</p>
+        {% endfor %}
+      </div>
+    </details>
+  {% endif %}
 
-    {% if transitions %}
-      <details class="acc">
-        <summary>{{ transitions.title }}</summary>
-        <div class="acc-body">
-          <p>{{ transitions.text }}</p>
-        </div>
-      </details>
-    {% endif %}
+  {% if luoshu %}
+    <details class="acc" name="passport">
+      <summary>{{ luoshu.title }}</summary>
+      <div class="acc-body">
+        {% for b in luoshu.blocks %}
+          <p><strong>{{ b.title }}</strong> — {{ b.text }}</p>
+        {% endfor %}
+      </div>
+    </details>
+  {% endif %}
 
-    {% if conflicts %}
-      <details class="acc">
-        <summary>Противоречия ({{ conflicts.top|length + conflicts.rest|length }})</summary>
-        <div class="acc-body">
-          {% for c in conflicts.top %}
-            <p><strong>{{ c.title }}</strong> — {{ c.text }}</p>
-          {% endfor %}
-          {% for c in conflicts.rest %}
-            <p><strong>{{ c.title }}</strong> — {{ c.text }}</p>
-          {% endfor %}
-        </div>
-      </details>
-    {% endif %}
-  </div>
+  {% if transitions %}
+    <details class="acc" name="passport">
+      <summary>{{ transitions.title }}</summary>
+      <div class="acc-body">
+        <p>{{ transitions.text }}</p>
+      </div>
+    </details>
+  {% endif %}
+
+  {% if conflicts %}
+    <details class="acc" name="passport">
+      <summary>Противоречия ({{ conflicts.top|length + conflicts.rest|length }})</summary>
+      <div class="acc-body">
+        {% for c in conflicts.top %}
+          <p><strong>{{ c.title }}</strong> — {{ c.text }}</p>
+        {% endfor %}
+        {% for c in conflicts.rest %}
+          <p><strong>{{ c.title }}</strong> — {{ c.text }}</p>
+        {% endfor %}
+      </div>
+    </details>
+  {% endif %}
+</div>
 
   <!-- Интерпретация -->
-  <div id="content-interp">
-    <h4>Интерпретация</h4>
+<div id="content-interp">
+  <h4>Интерпретация</h4>
 
-    {% if karma %}
-      <details class="acc">
-        <summary>{{ karma.title }}</summary>
-        <div class="acc-body">
-          {% if karma.digits %}
-            <h5>Уроки цифр</h5>
-            {% for k in karma.digits %}
-              <p><strong>{{ k.digit }} — {{ k.name }}</strong> — {{ k.text }}</p>
-            {% endfor %}
-          {% endif %}
-          {% if karma.lines %}
-            <h5>Задачи линий</h5>
-            {% for k in karma.lines %}
-              <p><strong>{{ k.name }}</strong> — {{ k.text }}</p>
-            {% endfor %}
-          {% endif %}
-        </div>
-      </details>
-    {% endif %}
-
-    {% if scenarios %}
-      <details class="acc">
-        <summary>{{ scenarios.title }}</summary>
-        <div class="acc-body">
-          {% for b in scenarios.blocks %}
-            <p><strong>{{ b.title }}</strong> — {{ b.text }}</p>
+  {% if karma %}
+    <details class="acc" name="interp">
+      <summary>{{ karma.title }}</summary>
+      <div class="acc-body">
+        {% if karma.digits %}
+          <h5>Уроки цифр</h5>
+          {% for k in karma.digits %}
+            <p><strong>{{ k.digit }} — {{ k.name }}</strong> — {{ k.text }}</p>
           {% endfor %}
-        </div>
-      </details>
-    {% endif %}
-  </div>
+        {% endif %}
+        {% if karma.lines %}
+          <h5>Задачи линий</h5>
+          {% for k in karma.lines %}
+            <p><strong>{{ k.name }}</strong> — {{ k.text }}</p>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </details>
+  {% endif %}
+
+  {% if scenarios %}
+    <details class="acc" name="interp">
+      <summary>{{ scenarios.title }}</summary>
+      <div class="acc-body">
+        {% for b in scenarios.blocks %}
+          <p><strong>{{ b.title }}</strong> — {{ b.text }}</p>
+        {% endfor %}
+      </div>
+    </details>
+  {% endif %}
+</div>
 
   <!-- Рекомендации -->
   <div id="content-recs">
@@ -202,32 +217,31 @@
   </div>
 
   <!-- Тех.инфа -->
-  <div id="content-tech">
-    <h4>Тех.инфа</h4>
+<div id="content-tech">
+  <h4>Тех.инфа</h4>
 
-    <details class="acc">
-      <summary>Цифры</summary>
-      <div class="acc-body">
-        {% for item in digits %}
-          <details class="item" {% if item.count > 0 %}open{% endif %}>
-            <summary>
-              <span class="item-title">{{ item.digit }} — {{ item.name }}</span>
-              <span class="badge {% if item.count == 0 %}badge-empty{% endif %}">
-                {% if item.count %}{{ item.count }}{% else %}0{% endif %}
-              </span>
-            </summary>
-            <p class="item-text">{{ item.text }}</p>
-            {% set fact = facts.digits[item.digit] %}
-            {% if fact.captures %}
-              {% for cap in fact.captures %}
-                <p class="item-hint captured">
-                  Под захватом «{{ cap.line }}»: {{ cap.full }}
-                </p>
-              {% endfor %}
-            {% endif %}
-          </details>
-        {% endfor %}
-      </div>
+  <details class="acc" name="tech">
+    <summary>Цифры</summary>
+    <div class="acc-body">
+      {% for item in digits %}
+        <details class="item" name="tech-digits" {% if item.count > 0 %}open{% endif %}>
+          ...
+        </details>
+      {% endfor %}
+    </div>
+  </details>
+
+  <details class="acc" name="tech">
+    <summary>Линии</summary>
+    <div class="acc-body">
+      {% for line in lines %}
+        <details class="item" name="tech-lines" {% if line.filled > 0 %}open{% endif %}>
+          ...
+        </details>
+      {% endfor %}
+    </div>
+  </details>
+</div>
     </details>
 
     <details class="acc">
@@ -270,6 +284,7 @@
     interp: document.getElementById('content-interp'),
     recs: document.getElementById('content-recs'),
     tech: document.getElementById('content-tech'),
+    legend: document.getElementById('content-legend'),
   };
 
   const tabBody = document.getElementById('tabBody');

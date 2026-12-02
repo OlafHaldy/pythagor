@@ -57,18 +57,18 @@
 :root {
 
   /* --- Цвета: заголовки --- */
-  --color-title-main: #499732;        /* «Психоматрица» */
-  --color-title-section: #2b0e4d;     /* заголовки разделов, карточки, аккордеоны */
+  --color-title-main: #3f11039a;        /* «Психоматрица» */
+  --color-title-section: #448ac4;     /* заголовки разделов, карточки, аккордеоны */
   --color-title-sub: #09466e;         /* подзаголовки h5/h6, символ линии */
 
   /* --- Цвета: матрица --- */
-  --color-matrix-digit: #8d3e0a;      /* цифры в ячейках */
-  --color-matrix-empty: rgba(159, 185, 10, 0.3);  /* пустые ячейки */
+  --color-matrix-digit: #9aa81b;      /* цифры в ячейках */
+  --color-matrix-empty: rgba(36, 245, 8, 0.3);  /* пустые ячейки */
 
   /* --- Цвета: текст --- */
   --color-text: #181108;              /* основной */
-  --color-text-soft: #3a2e1e;         /* второстепенный */
-  --color-muted: #be051e;             /* приглушённый */
+  --color-text-soft: #0f0c07;         /* второстепенный */
+  --color-muted: #33050c;             /* приглушённый */
 
   /* --- Акцент и служебные --- */
   --color-accent: #8b5a2b;
@@ -535,15 +535,12 @@ body::before {
 
 .scroll-content {
   position: relative;
-  background-image: url('img/in.png');
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
   filter: drop-shadow(var(--shadow-scroll));
   min-height: 400px;
   transition: transform var(--transition-slow) cubic-bezier(0.4, 0, 0.2, 1),
               opacity 0.3s ease;
   transform-origin: top center;
-  overflow: hidden;
+  overflow: visible; /* Чтобы тени не обрезались */
 }
 
 .scroll-content.collapsed {
@@ -553,8 +550,93 @@ body::before {
 }
 
 .scroll-content-inner {
-  padding: 10% 12%;
+  position: relative;
+  /* Внутренние отступы: сверху и снизу даем место для краев */
+  padding: 60px 12% 80px; 
+  
+  /* 1. Базовый цвет старой бумаги */
+  background-color: #e3d5b8;
+  
+  /* 2. Пятна и состаривание (радиальные градиенты) */
+  background-image: 
+    radial-gradient(circle at 15% 20%, rgba(139, 90, 43, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(60, 40, 20, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+  
+  /* 3. Текстура волокон (мелкий шум через CSS, если браузер поддерживает) */
+  background-blend-mode: multiply;
+  
+  /* 4. Мягкие тени по краям, чтобы создать объем бумаги */
+  box-shadow: 
+    inset 0 0 40px rgba(139, 90, 43, 0.15),
+    inset 0 0 10px rgba(0, 0, 0, 0.05);
 }
+
+/* 5. Рваные / обугленные края */
+.scroll-content-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  
+  /* Несколько теней создают иллюзию неровного обгоревшего края */
+  box-shadow: 
+    inset 2px 2px 6px rgba(40, 20, 10, 0.3),
+    inset -2px -2px 6px rgba(40, 20, 10, 0.3),
+    inset 6px 6px 15px rgba(80, 50, 20, 0.1),
+    inset -6px -6px 15px rgba(80, 50, 20, 0.1);
+    
+  /* Маска для рваных краев (опционально, если хочешь совсем эффект "обгорелости") */
+  border-radius: 3px 8px 4px 10px / 10px 4px 8px 3px;
+}
+
+/* 3. Низ свитка (печать) — крепим к низу */
+.scroll-content::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 250px; /* Примерная высота нижней части с печатью */
+  background-image: url('img/in-bottom.png');
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  background-size: 100% auto;
+  pointer-events: none; /* чтобы можно было кликать по тексту под ним */
+  z-index: 1;
+}
+
+/* 4. Чтобы текст не залезал под печать и верхушку */
+.scroll-content-inner {
+  /* ... твои padding, background-color, box-shadow ... */
+
+  background-image: 
+    /* Затемнение сверху и снизу */
+    linear-gradient(to bottom, 
+      rgba(40, 20, 10, 0.25) 0%, 
+      transparent 8%, 
+      transparent 92%, 
+      rgba(40, 20, 10, 0.25) 100%
+    ),
+    
+    /* Затемнение по бокам */
+    linear-gradient(to right, 
+      rgba(40, 20, 10, 0.25) 0%, 
+      transparent 6%, 
+      transparent 94%, 
+      rgba(40, 20, 10, 0.25) 100%
+    ),
+
+    /* Твои старые пятна (оставляем для текстуры) */
+    radial-gradient(circle at 15% 20%, rgba(139, 90, 43, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(60, 40, 20, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+
+  background-blend-mode: multiply;
+  border-radius: 8px;
+
+}
+
 
 /* =========================================
    9. ТАБЫ — КОНТЕНТ
@@ -766,4 +848,359 @@ body::before {
   .landing .scroll-left {
     padding: 32px 24px;
   }
+}
+
+/* =========================================
+   12. МОБИЛЬНАЯ АДАПТАЦИЯ
+   PYTHAGOR — RESPONSIVE LAYOUT
+   ========================================= */
+
+/* --- Переменные фонового изображения --- */
+
+:root {
+  --background-image-desktop: url('img/ono.jpg');
+--background-image-mobile: url('img/ono-mobile.jpg');
+}
+
+/* --- Планшеты и небольшие экраны --- */
+
+@media (max-width: 900px) {
+
+  body {
+    padding: 28px 18px;
+  }
+
+  .spread {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    width: 100%;
+  }
+
+  .scroll-left {
+    min-height: 0;
+    padding: 36px 30px;
+  }
+
+  .scroll-right {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .scroll-content {
+    min-height: 360px;
+  }
+
+  .scroll-content-inner {
+    padding: 7% 9%;
+  }
+
+  .matrix-wrap {
+    max-width: 240px;
+  }
+
+  .bookmarks {
+    justify-content: center;
+  }
+
+}
+
+/* --- Смартфоны --- */
+
+@media (max-width: 600px) {
+
+  /* Общая геометрия */
+
+  html,
+  body {
+    width: 100%;
+    min-width: 0;
+  }
+
+  body {
+    padding: 16px 12px;
+    background-image: none;
+  }
+
+  /* Мобильный фон */
+
+  body::before {
+    background-image: var(--background-image-mobile);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    filter: blur(7px) brightness(0.4);
+    pointer-events: none;
+  }
+
+  /* Основная структура */
+
+  .spread {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 18px;
+  }
+
+  .scroll-left,
+  .scroll-right {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Левая панель */
+
+  .scroll-left {
+    min-height: 0;
+    padding: 28px 18px;
+    border-radius: 10px;
+  }
+
+  .scroll-title {
+    font-size: clamp(1.4rem, 6vw, 1.7rem);
+    letter-spacing: 1.5px;
+  }
+
+  .scroll-subtitle {
+    margin-bottom: 20px;
+  }
+
+  /* Стартовая страница */
+
+  .spread.landing {
+    display: flex;
+    min-height: calc(100vh - 32px);
+    min-height: calc(100svh - 32px);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .landing .scroll-left {
+    width: 100%;
+    max-width: 420px;
+    min-height: 0;
+    padding: 34px 22px;
+  }
+
+  .landing .scroll-input,
+  .landing .scroll-button {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  /* Квадрат Пифагора */
+
+  .matrix-wrap {
+    width: 100%;
+    max-width: 240px;
+    margin: 0 auto;
+  }
+
+  .matrix {
+    width: 100%;
+    height: 100%;
+    gap: 5px;
+    margin-bottom: 16px;
+  }
+
+  .cell {
+    min-width: 0;
+    font-size: clamp(1.05rem, 5vw, 1.3rem);
+    letter-spacing: 0;
+    padding: 0;
+  }
+
+  /* Всплывающее окно матрицы */
+
+  .matrix-popup {
+    padding: 30px 14px 18px;
+    overflow-y: auto;
+  }
+
+  .matrix-popup-digit {
+    font-size: 2rem;
+  }
+
+  .matrix-popup-title {
+    font-size: 1.05rem;
+  }
+
+  .matrix-popup-text {
+    font-size: 0.85rem;
+  }
+
+  /* Кнопка нового расчёта */
+
+  .new-calculation {
+    width: 100%;
+    max-width: 260px;
+    padding: 12px 14px;
+    font-size: 0.85rem;
+  }
+
+  /* Рабочие числа */
+
+  .wn {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .wn strong {
+    font-size: 1rem;
+  }
+
+  /* Информационные карточки */
+
+  .card {
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+
+  /* Правая панель */
+
+  .scroll-right {
+    gap: 12px;
+  }
+
+  /* Закладки */
+
+  .bookmarks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+  }
+
+  .bookmark {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 10px 11px;
+    font-size: 0.8rem;
+    letter-spacing: 0;
+    text-align: center;
+  }
+
+  /* Свиток с текстом */
+
+  .scroll-content {
+    width: 100%;
+    min-height: 320px;
+    background-size: 100% 100%;
+  }
+
+  .scroll-content-inner {
+    padding: 36px 25px;
+  }
+
+  /* Заголовки и текст */
+
+  .tab-body h4 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+  }
+
+  .tab-body h5 {
+    font-size: 1rem;
+  }
+
+  .tab-body h6 {
+    font-size: 0.9rem;
+  }
+
+  .tab-body p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+
+  /* Аккордеоны */
+
+  .acc {
+    padding: 9px 10px;
+  }
+
+  .acc summary {
+    font-size: 0.9rem;
+    gap: 8px;
+  }
+
+  .acc-body {
+    margin-top: 8px;
+    padding-top: 8px;
+  }
+
+  .acc-body p {
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+
+  /* Вложенные элементы */
+
+  .item {
+    padding: 8px 9px;
+  }
+
+  .item-title {
+    font-size: 0.85rem;
+  }
+
+  .item-text {
+    font-size: 0.83rem;
+    line-height: 1.55;
+  }
+
+  .item-hint {
+    font-size: 0.75rem;
+    overflow-wrap: break-word;
+  }
+
+  .item-symbol-title {
+    font-size: 0.95rem;
+  }
+
+  .item-symbol-text {
+    font-size: 0.82rem;
+  }
+
+}
+
+/* --- Очень узкие смартфоны --- */
+
+@media (max-width: 380px) {
+
+  body {
+    padding: 12px 8px;
+  }
+
+  .scroll-left {
+    padding: 24px 14px;
+  }
+
+  .landing .scroll-left {
+    padding: 28px 16px;
+  }
+
+  .scroll-content-inner {
+    padding: 30px 19px;
+  }
+
+  .bookmark {
+    padding: 9px 8px;
+    font-size: 0.75rem;
+  }
+
+  .matrix-wrap {
+    max-width: 220px;
+  }
+
+  .matrix {
+    gap: 4px;
+  }
+
+  .matrix-popup {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
 }
