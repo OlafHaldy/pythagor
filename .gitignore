@@ -4,23 +4,23 @@ __pycache__/
 venv/
 .env
 .pytest_cache/
-# Временные файлы
+# пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅ
 ADD_SYMBOLS.py
 *.bak
 PYTHAGOR_PROJECT_LOG_*.md
 
-# Будущие модули ИИ
-ai.py
-fact_collector.py
-schools.py
-schools.json
-school_interpretations.json
-square_prompt.py
+# пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅ
+#ai.py
+#fact_collector.py
+#schools.py
+#schools.json
+#school_interpretations.json
+#square_prompt.py
 
-# Скрипты миграции
+# пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 migrate_*.py
 
-# Тестовые картинки
+# пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
 static/img/2.png
 static/img/in1.png
 static/img/in2.png
