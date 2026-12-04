@@ -1234,3 +1234,56 @@ body::before {
   }
 
 }
+
+/* =========================================
+   Легенда и служебные сообщения
+   ========================================= */
+
+.legend-text {
+  background: var(--surface-white-25);
+  border: 1px solid var(--surface-bronze-25);
+  border-radius: var(--radius-medium);
+  padding: 14px 16px;
+  margin: 0 0 12px;
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  color: var(--color-text-soft);
+  white-space: pre-wrap;
+}
+
+.legend-meta {
+  margin: 0 0 12px;
+  font-family: var(--font-body);
+  font-size: var(--font-size-small-reading);
+  color: var(--color-text-soft);
+  opacity: 0.8;
+}
+
+.legend-form {
+  margin: 0;
+}
+
+.flash-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.flash {
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--surface-bronze-25);
+  border-radius: var(--radius-medium);
+  background: var(--surface-white-25);
+  font-family: var(--font-body);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-body);
+  color: var(--color-text-soft);
+}
+
+.flash-error {
+  border-color: var(--color-error);
+  color: var(--color-error);
+}

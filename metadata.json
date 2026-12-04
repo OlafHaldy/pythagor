@@ -1,0 +1,13 @@
+{
+  "planes": {
+    "mental": {"title": "Ментальная плоскость"},
+    "emotional": {"title": "Эмоциональная плоскость"},
+    "physical": {"title": "Физическая плоскость"}
+  },
+  "arch_names": {
+    "action": "действия",
+    "connection": "связи",
+    "stability": "устойчивости",
+    "intensity": "накала"
+  }
+}

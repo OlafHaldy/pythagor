@@ -238,6 +238,7 @@ def _build_luoshu(matrix):
             "level": level,
         }
     return result
+
 def build_facts(
     matrix: dict[str, int],
     lines: list[dict],
@@ -246,61 +247,100 @@ def build_facts(
     current_year: int | None = None,
 ) -> dict:
     captured_by = {}
+
     for line in lines:
         if line["overloaded"]:
-            for dgt in line["captured_digits"]:
+            for dgt in line["captured_digits_filled"]:
                 if matrix[dgt] > 0:
                     captured_by.setdefault(dgt, []).append(line)
 
     digit_facts = {}
+    capture_relationships = []
+
     for d in digits:
         dgt = d["digit"]
         count = d["count"]
+
         fact = {
             "name": d["name"],
             "count": count,
             "level": _digit_level(count),
             "thesis": d["text"].split(".")[0].strip().lower(),
         }
+
         if dgt in captured_by:
-            archetypes = []
             capture_texts = []
+
             for line in captured_by[dgt]:
                 arch = _ARCH_BY_LINE.get(line["cells"])
-                if arch and arch not in archetypes:
-                    archetypes.append(arch)
-                    cap = _CAPTURES["captures"][dgt][arch]
-                    capture_texts.append({
-                        "archetype": arch,
-                        "line": line["name"],
-                        "short": cap["short"],
-                        "full": cap["full"],
-                    })
-            fact["captured_by"] = [l["name"] for l in captured_by[dgt]]
+
+                if not arch:
+                    continue
+
+                cap = _CAPTURES["captures"][dgt][arch]
+
+                capture = {
+                    "digit": dgt,
+                    "line_cells": line["cells"],
+                    "line": line["name"],
+                    "archetype": arch,
+                    "short": cap["short"],
+                    "full": cap["full"],
+                }
+
+                capture_texts.append(capture)
+                capture_relationships.append(capture)
+
+            fact["captured_by"] = [
+                line["name"] for line in captured_by[dgt]
+            ]
             fact["captures"] = capture_texts
+
         digit_facts[dgt] = fact
 
     line_facts = {}
+
     for line in lines:
         line_facts[line["cells"]] = {
             "name": line["name"],
             "filled": line["filled"],
             "total": line["total"],
             "overloaded": line["overloaded"],
-            "level": _line_level(line["filled"], line["overloaded"]),
+            "level": _line_level(
+                line["filled"],
+                line["overloaded"],
+            ),
             "thesis": line["text"].split(".")[0].strip().lower(),
-            "captures": line["captured_digits"] if line["overloaded"] else [],
+            "captures": (
+                line["captured_digits_filled"]
+                if line["overloaded"] else []
+            ),
         }
 
     planes = [
-        {"key": "mental", "title": "Ментальная плоскость", "cells": "147"},
-        {"key": "emotional", "title": "Эмоциональная плоскость", "cells": "258"},
-        {"key": "physical", "title": "Физическая плоскость", "cells": "369"},
+        {
+            "key": "mental",
+            "title": "Ментальная плоскость",
+            "cells": "147",
+        },
+        {
+            "key": "emotional",
+            "title": "Эмоциональная плоскость",
+            "cells": "258",
+        },
+        {
+            "key": "physical",
+            "title": "Физическая плоскость",
+            "cells": "369",
+        },
     ]
+
     plane_facts = {}
+
     for p in planes:
         total = sum(matrix[c] for c in p["cells"])
         filled = sum(1 for c in p["cells"] if matrix[c] > 0)
+
         plane_facts[p["key"]] = {
             "title": p["title"],
             "total": total,
@@ -308,16 +348,29 @@ def build_facts(
             "level": _plane_level(total, filled),
         }
 
+    transitions = build_transitions(matrix)
+
+    relationships = {
+        "captures": capture_relationships,
+        "transitions": transitions,
+    }
+
     return {
         "digits": digit_facts,
         "lines": line_facts,
         "planes": plane_facts,
-        "transitions": build_transitions(matrix),
-        "dominant": _build_dominant(matrix, lines, plane_facts),
-        "conflicts": _build_conflicts(matrix, lines, plane_facts),
+        "transitions": transitions,
+        "relationships": relationships,
+        "dominant": _build_dominant(
+            matrix, lines, plane_facts
+        ),
+        "conflicts": _build_conflicts(
+            matrix, lines, plane_facts
+        ),
         "karma": _build_karma(matrix, lines, digits),
-        "temporal": _build_temporal(birthdate, current_year)
-                    if birthdate and current_year else None,
-        "luoshu": _build_luoshu(matrix), 
-    
+        "temporal": (
+            _build_temporal(birthdate, current_year)
+            if birthdate and current_year else None
+        ),
+        "luoshu": _build_luoshu(matrix),
     }

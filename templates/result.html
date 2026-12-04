@@ -1,8 +1,9 @@
-
 {% extends "base.html" %}
 {% block title %}Результат — Психоматрица{% endblock %}
 
 {% block content %}
+{% set flashes = get_flashed_messages(with_categories=true) %}
+{% set default_tab = 'legend' if flashes else 'passport' %}
 <div class="spread">
 
   <!-- Левый свиток: матрица, рабочие числа, портрет и текущий год -->
@@ -77,13 +78,17 @@
   <div class="scroll-right">
 
     <div class="bookmarks">
-      <button class="bookmark active" data-tab="start">Начало</button>
-      <button class="bookmark" data-tab="legend">Легенда</button>
-      <button class="bookmark" data-tab="passport">Паспорт</button>
-      <button class="bookmark" data-tab="interp">Интерпретация</button>
-      <button class="bookmark" data-tab="recs">Рекомендации</button>
-      <button class="bookmark" data-tab="tech">Тех.инфа</button>
+      <button class="bookmark {% if default_tab == 'passport' %}active{% endif %}" data-tab="passport">Паспорт</button>
+      <button class="bookmark {% if default_tab == 'legend' %}active{% endif %}" data-tab="legend">Легенда</button>
     </div>
+
+    {% if flashes %}
+      <div class="flash-messages">
+        {% for category, message in flashes %}
+          <p class="flash flash-{{ category or 'info' }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
 
     <div class="scroll-content" id="scrollContent">
       <div class="scroll-content-inner">
@@ -98,242 +103,301 @@
 <!-- Скрытые блоки контента для переключения вкладок -->
 <div hidden>
 
-  <!-- Начало -->
-  <div id="content-start">
-    <h4>Начало</h4>
-    <p>
-      Матрица, рабочие числа, портрет и текущий год —
-      в левой части свитка.
-    </p>
-    <p>Справа — закладки с подробным разбором.</p>
-  </div>
-
-
-  <!-- Легенда AI -->
+  <!-- Легенда -->
   <div id="content-legend">
     <h4>Легенда</h4>
 
-    {% if ai_legend %}
-      <div class="ai-legend">
-        {{ ai_legend | markdown if false else ai_legend }}
-      </div>
-    {% elif ai_error %}
-      <p>Не удалось создать легенду: {{ ai_error }}</p>
+    {% if legend and legend.text %}
+      <p class="item-hint">
+        Единый аналитический текст, созданный по расчётным данным этого паспорта.
+      </p>
+
+      <div class="legend-text">{{ legend.text }}</div>
+
+      <p class="legend-meta">
+        Создано: {{ legend.generated_at }}
+        {% if legend.provider %} · провайдер: {{ legend.provider }}{% endif %}
+        {% if legend.model %} · модель: {{ legend.model }}{% endif %}
+      </p>
+
+      <form
+        method="post"
+        action="{{ url_for('generate_legend', passport_id=passport_id) }}"
+        class="legend-form"
+      >
+        <button type="submit" class="scroll-button">Создать заново</button>
+      </form>
     {% else %}
       <p>Легенда пока не создана.</p>
+      <p class="item-hint">
+        Нажмите кнопку ниже, чтобы сформировать единый аналитический текст
+        по этому расчёту. Генерация выполняется по вашему запросу, результат
+        сохраняется и открывается без повторного обращения к ИИ.
+      </p>
+
+      <form
+        method="post"
+        action="{{ url_for('generate_legend', passport_id=passport_id) }}"
+        class="legend-form"
+      >
+        <button type="submit" class="scroll-button">Создать Легенду</button>
+      </form>
     {% endif %}
   </div>
 
 
-  <!-- Паспорт -->
-  <div id="content-passport">
-    <h4>Паспорт</h4>
+<!-- Паспорт: расчётная карта -->
+<div id="content-passport">
+  <h4>Паспорт — расчётная карта</h4>
+  <p class="item-hint">
+    Здесь собраны все показатели, рассчитанные системой. Трактовки и тексты — в разделе «Легенда».
+  </p>
 
-    {% if narrative %}
-      {% for block in narrative %}
-        <details class="acc" name="passport">
-          <summary>{{ block.title }}</summary>
-          <div class="acc-body">
-            <p>{{ block.text }}</p>
+  {% if not calculation_data %}
+    <p>Расчётные данные этого паспорта недоступны.</p>
+  {% else %}
+
+  {% set level_ru = {
+    "zone": "пусто", "weak": "слабо", "balanced": "уравновешено",
+    "strong": "сильно", "overload": "перегруз",
+    "empty": "пусто", "partial": "частично", "complete": "полно"
+  } %}
+
+  {# 1. Дата рождения и рабочие числа #}
+  <details class="acc" name="passport" open>
+    <summary>Дата рождения и рабочие числа</summary>
+    <div class="acc-body">
+      <p>Дата рождения: <strong>{{ birthdate.strftime('%d.%m.%Y') }}</strong></p>
+      <p>Рабочие числа: <strong>{{ wn | join(', ') }}</strong></p>
+    </div>
+  </details>
+
+  {# 2. Матрица 3×3 #}
+  <details class="acc" name="passport" open>
+    <summary>Матрица 3×3</summary>
+    <div class="acc-body">
+      <div class="matrix">
+        {% for n in ["1", "4", "7", "2", "5", "8", "3", "6", "9"] %}
+          <div class="cell {% if not matrix[n] %}empty{% endif %}">
+            {% if matrix[n] %}{{ n * matrix[n] }}{% else %}—{% endif %}
           </div>
-        </details>
-      {% endfor %}
-    {% endif %}
-
-    {% if planes %}
-      <details class="acc" name="passport">
-        <summary>Плоскости</summary>
-        <div class="acc-body">
-          {% for p in planes %}
-            <p><strong>{{ p.title }}</strong> — {{ p.text }}</p>
-          {% endfor %}
-        </div>
-      </details>
-    {% endif %}
-
-    {% if luoshu %}
-      <details class="acc" name="passport">
-        <summary>{{ luoshu.title }}</summary>
-        <div class="acc-body">
-          {% for b in luoshu.blocks %}
-            <p><strong>{{ b.title }}</strong> — {{ b.text }}</p>
-          {% endfor %}
-        </div>
-      </details>
-    {% endif %}
-
-    {% if transitions %}
-      <details class="acc" name="passport">
-        <summary>{{ transitions.title }}</summary>
-        <div class="acc-body">
-          <p>{{ transitions.text }}</p>
-        </div>
-      </details>
-    {% endif %}
-
-    {% if conflicts %}
-      <details class="acc" name="passport">
-        <summary>
-          Противоречия ({{ conflicts.top|length + conflicts.rest|length }})
-        </summary>
-        <div class="acc-body">
-          {% for c in conflicts.top %}
-            <p><strong>{{ c.title }}</strong> — {{ c.text }}</p>
-          {% endfor %}
-
-          {% for c in conflicts.rest %}
-            <p><strong>{{ c.title }}</strong> — {{ c.text }}</p>
-          {% endfor %}
-        </div>
-      </details>
-    {% endif %}
-  </div>
-
-
-  <!-- Интерпретация -->
-  <div id="content-interp">
-    <h4>Интерпретация</h4>
-
-    {% if karma %}
-      <details class="acc" name="interp">
-        <summary>{{ karma.title }}</summary>
-        <div class="acc-body">
-
-          {% if karma.digits %}
-            <h5>Уроки цифр</h5>
-            {% for k in karma.digits %}
-              <p>
-                <strong>{{ k.digit }} — {{ k.name }}</strong> — {{ k.text }}
-              </p>
-            {% endfor %}
-          {% endif %}
-
-          {% if karma.lines %}
-            <h5>Задачи линий</h5>
-            {% for k in karma.lines %}
-              <p><strong>{{ k.name }}</strong> — {{ k.text }}</p>
-            {% endfor %}
-          {% endif %}
-
-        </div>
-      </details>
-    {% endif %}
-
-    {% if scenarios %}
-      <details class="acc" name="interp">
-        <summary>{{ scenarios.title }}</summary>
-        <div class="acc-body">
-          {% for b in scenarios.blocks %}
-            <p><strong>{{ b.title }}</strong> — {{ b.text }}</p>
-          {% endfor %}
-        </div>
-      </details>
-    {% endif %}
-  </div>
-
-
-  <!-- Рекомендации -->
-  <div id="content-recs">
-    <h4>Рекомендации</h4>
-
-    {% if recommendations %}
-      {% for b in recommendations.blocks %}
-        <p><strong>{{ b.title }}</strong> — {{ b.text }}</p>
-      {% endfor %}
-    {% else %}
-      <p>Рекомендаций нет.</p>
-    {% endif %}
-  </div>
-
-
-  <!-- Техническая информация -->
-  <div id="content-tech">
-    <h4>Тех.инфа</h4>
-
-    <!-- Цифры -->
-    <details class="acc" name="tech">
-      <summary>Цифры</summary>
-
-      <div class="acc-body">
-        {% for item in digits %}
-          <details
-            class="item"
-            name="tech-digits"
-            {% if item.count > 0 %}open{% endif %}
-          >
-            <summary>
-              <span class="item-title">
-                {{ item.digit }} — {{ item.name }}
-              </span>
-
-              <span class="badge {% if item.count == 0 %}badge-empty{% endif %}">
-                {% if item.count %}{{ item.count }}{% else %}0{% endif %}
-              </span>
-            </summary>
-
-            <p class="item-text">{{ item.text }}</p>
-
-            {% set fact = facts.digits[item.digit] %}
-            {% if fact.captures %}
-              {% for cap in fact.captures %}
-                <p class="item-hint captured">
-                  Под захватом «{{ cap.line }}»: {{ cap.full }}
-                </p>
-              {% endfor %}
-            {% endif %}
-
-          </details>
         {% endfor %}
       </div>
-    </details>
+      <p class="item-hint">
+        В ячейке — цифра, повторённая столько раз, сколько встречается в расчёте. «—» — пустая позиция.
+      </p>
+    </div>
+  </details>
 
-
-    <!-- Линии -->
-    <details class="acc" name="tech">
-      <summary>Линии</summary>
-
-      <div class="acc-body">
-        {% for line in lines %}
-          <details
-            class="item"
-            name="tech-lines"
-            {% if line.filled > 0 %}open{% endif %}
-          >
-            <summary>
-              <span class="item-title">{{ line.name }}</span>
-
-              <span class="badge {% if line.overloaded %}badge-overload{% elif line.filled == 0 %}badge-empty{% endif %}">
-                {% if line.overloaded %}
-                  перегруз
-                {% else %}
-                  {{ line.filled }}
-                {% endif %}
-              </span>
-            </summary>
-
-            <h4 class="item-symbol-title">{{ line.symbol_title }}</h4>
-            <p class="item-symbol-text">{{ line.symbol_text }}</p>
-
-            <p class="item-text">{{ line.text }}</p>
-
-            {% if line.overloaded and line.captured_digits_filled %}
-              <p class="item-hint captured">
-                Захватывает цифры:
-                {{ line.captured_digits_filled | join(', ') }}
-                — они работают на линию, а не на себя.
-              </p>
-            {% endif %}
-
-            <p class="item-hint">
-              Ячейки: {{ line.cells[0] }}-{{ line.cells[1] }}-{{ line.cells[2] }}
+  {# 3. Линии #}
+  <details class="acc" name="passport">
+    <summary>Линии (8)</summary>
+    <div class="acc-body">
+      {% for cells, line in calculation_data.indicators.lines.items() %}
+        <div class="item">
+          <div class="item-title">{{ line_names.get(cells, cells) }}</div>
+          <p class="item-hint">Ячейки: {{ cells[0] }}-{{ cells[1] }}-{{ cells[2] }}</p>
+          <p class="item-text">
+            Заполнено: {{ line.filled }} · Сумма: {{ line.total }} ·
+            Уровень: {{ level_ru.get(line.level, line.level) }}
+          </p>
+          {% if line.captured_digits %}
+            <p class="item-hint captured">
+              Захватывает цифры: {{ line.captured_digits | join(', ') }}
             </p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </details>
 
-          </details>
+  {# 4. Плоскости #}
+  <details class="acc" name="passport">
+    <summary>Плоскости</summary>
+    <div class="acc-body">
+      {% for key, plane in calculation_data.indicators.planes.items() %}
+        <div class="item">
+          <div class="item-title">
+            {{ metadata.planes[key].title if key in metadata.planes else key }}
+          </div>
+          <p class="item-text">
+            Сумма: {{ plane.total }} · Заполнено: {{ plane.filled }} ·
+            Уровень: {{ level_ru.get(plane.level, plane.level) }}
+          </p>
+        </div>
+      {% endfor %}
+    </div>
+  </details>
+
+  {# 5. Доминанты #}
+  <details class="acc" name="passport">
+    <summary>Доминанты</summary>
+    <div class="acc-body">
+      {% set dom = calculation_data.indicators.dominant %}
+      <p>
+        <strong>Ведущая линия:</strong>
+        {{ line_names.get(dom.line.cells, dom.line.cells) }} ({{ dom.line.cells }}),
+        тип «{{ dom.line.type }}»,
+        архетип «{{ metadata.arch_names.get(dom.line.arch, dom.line.arch) }}»,
+        сумма {{ dom.line.total }}{% if dom.line.overloaded %}, перегруз{% endif %}
+      </p>
+      <p>
+        <strong>Ведущая цифра:</strong>
+        {{ dom.digit.digit }} — {{ digit_names.get(dom.digit.digit, dom.digit.digit) }},
+        количество {{ dom.digit.count }}
+      </p>
+      <p>
+        <strong>Ведущая плоскость:</strong>
+        {{ metadata.planes[dom.plane.key].title if dom.plane.key in metadata.planes else dom.plane.key }},
+        уровень {{ level_ru.get(dom.plane.level, dom.plane.level) }}
+      </p>
+    </div>
+  </details>
+
+  {# 6. Пустые позиции #}
+  <details class="acc" name="passport">
+    <summary>Пустые позиции</summary>
+    <div class="acc-body">
+      <p>
+        Цифры, отсутствующие в матрице:
+        {% for d in "123456789" if calculation_data.indicators.digits[d].count == 0 %}
+          {{ d }} — {{ digit_names.get(d, d) }}{% if not loop.last %}; {% endif %}
+        {% else %}
+          нет
         {% endfor %}
-      </div>
-    </details>
+      </p>
+    </div>
+  </details>
 
-  </div>
+  {# 7. Конфликты #}
+  <details class="acc" name="passport">
+    <summary>Конфликты</summary>
+    <div class="acc-body">
+      {% if calculation_data.indicators.conflicts %}
+        {% for c in calculation_data.indicators.conflicts %}
+          <div class="item">
+            <div class="item-title">
+              {{ c.line }} <span class="badge">вес {{ c.weight }}</span>
+            </div>
+            <p class="item-hint">
+              Ячейки: {{ c.cells }}{% if c.plane %} · плоскость: {{ c.plane }}{% endif %}
+            </p>
+            <p class="item-text">
+              Сильные: {{ c.strong | join(', ') or '—' }} ·
+              Слабые: {{ c.weak | join(', ') or '—' }} ·
+              Пустые: {{ c.empty | join(', ') or '—' }}
+              {% if c.overloaded %} · перегруз линии{% endif %}
+            </p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>Структурных конфликтов не обнаружено.</p>
+      {% endif %}
+    </div>
+  </details>
+
+  {# 8. Кармические показатели #}
+  <details class="acc" name="passport">
+    <summary>Кармические показатели</summary>
+    <div class="acc-body">
+      {% set karma_calc = calculation_data.indicators.karma %}
+      <h5>Уроки цифр</h5>
+      <p>
+        {% for d in karma_calc.digits %}
+          {{ d }} — {{ digit_names.get(d, d) }}{% if not loop.last %}; {% endif %}
+        {% else %}
+          Отсутствующих цифр нет.
+        {% endfor %}
+      </p>
+      <h5>Задачи линий</h5>
+      <p>
+        {% for cells in karma_calc.lines %}
+          {{ line_names.get(cells, cells) }} ({{ cells }}){% if not loop.last %}; {% endif %}
+        {% else %}
+          Пустых линий нет.
+        {% endfor %}
+      </p>
+    </div>
+  </details>
+
+  {# 9. Захваты #}
+  <details class="acc" name="passport">
+    <summary>Захваты</summary>
+    <div class="acc-body">
+      {% if calculation_data.relationships.captures %}
+        {% for cap in calculation_data.relationships.captures %}
+          <div class="item">
+            <div class="item-title">
+              {{ cap.digit }} — {{ digit_names.get(cap.digit, cap.digit) }}
+            </div>
+            <p class="item-hint">
+              Линия: {{ line_names.get(cap.line_cells, cap.line_cells) }} ({{ cap.line_cells }}) ·
+              архетип: {{ metadata.arch_names.get(cap.archetype, cap.archetype) }}
+            </p>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>Захватов нет.</p>
+      {% endif %}
+    </div>
+  </details>
+
+  {# 10. Компенсационные переходы #}
+  <details class="acc" name="passport">
+    <summary>Компенсационные переходы</summary>
+    <div class="acc-body">
+      {% if calculation_data.relationships.transitions %}
+        {% for tr in calculation_data.relationships.transitions %}
+          <div class="item">
+            <div class="item-title">
+              {{ digit_names.get(tr.from, tr.from) }} ({{ tr.from }})
+              →
+              {{ digit_names.get(tr.to, tr.to) }} ({{ tr.to }})
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p>Активных переходов нет.</p>
+      {% endif %}
+    </div>
+  </details>
+
+  {# 11. Ло-Шу #}
+  <details class="acc" name="passport">
+    <summary>Ло-Шу (дополнительные плоскости)</summary>
+    <div class="acc-body">
+      {% for key, plane in calculation_data.indicators.luoshu.planes.items() %}
+        {% set label = luoshu_labels.get(key, {}) %}
+        <div class="item">
+          <div class="item-title">
+            {{ label.get('name') or key }}
+            <span class="badge">{{ level_ru.get(plane.level, plane.level) }}</span>
+          </div>
+          <p class="item-text">
+            Сумма: {{ plane.total }}
+            {% if label.get('cells') %} · Ячейки: {{ label.get('cells') }}{% endif %}
+          </p>
+        </div>
+      {% endfor %}
+    </div>
+  </details>
+
+  {# 12. Временные показатели #}
+  <details class="acc" name="passport">
+    <summary>Временные показатели</summary>
+    <div class="acc-body">
+      {% set temporal_calc = calculation_data.indicators.temporal %}
+      {% if temporal_calc %}
+        <p>Текущий год: <strong>{{ temporal_calc.current_year }}</strong></p>
+        <p>Персональный год: <strong>{{ temporal_calc.personal_year }}</strong></p>
+      {% else %}
+        <p>Временные показатели не рассчитаны.</p>
+      {% endif %}
+    </div>
+  </details>
+
+  {% endif %}
+</div>
 
 </div>
 
@@ -348,12 +412,8 @@
 <script>
 (() => {
   const tabs = {
-    start: document.getElementById('content-start'),
-    legend: document.getElementById('content-legend'),
     passport: document.getElementById('content-passport'),
-    interp: document.getElementById('content-interp'),
-    recs: document.getElementById('content-recs'),
-    tech: document.getElementById('content-tech')
+    legend: document.getElementById('content-legend')
   };
 
   const tabBody = document.getElementById('tabBody');
@@ -362,7 +422,7 @@
 
   if (!tabBody || !scrollContent) return;
 
-  let currentTab = 'start';
+  let currentTab = '{{ default_tab }}';
   let isAnimating = false;
 
   function renderTab(id) {
@@ -393,7 +453,7 @@
     }, 500);
   }
 
-  renderTab('start');
+  renderTab(currentTab);
 
   bookmarkButtons.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -467,6 +527,25 @@
     closeButton.addEventListener('click', closePopup);
   }
 
+})();
+</script>
+
+
+<!-- Состояние генерации Легенды -->
+<script>
+(() => {
+  document.addEventListener('submit', event => {
+    const form = event.target;
+
+    if (!form.classList || !form.classList.contains('legend-form')) return;
+
+    const button = form.querySelector('button[type="submit"]');
+
+    if (button) {
+      button.disabled = true;
+      button.textContent = 'Генерация…';
+    }
+  });
 })();
 </script>
 
