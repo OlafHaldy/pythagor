@@ -64,7 +64,7 @@ html, body {
   padding: 40px 20px;
   min-height: 100vh;
   background-color: var(--color-background);
-  background-image: url('img/ono.jpg');
+  background-image: url('img/ono.png');
   background-size: contain;
   background-position: center;
   background-attachment: fixed;
@@ -78,7 +78,7 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: url('img/ono.jpg');
+  background-image: url('img/ono.png');
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
@@ -779,7 +779,7 @@ body::before {
 /* --- Переменные фонового изображения --- */
 
 :root {
-  --background-image-desktop: url('img/ono.jpg');
+  --background-image-desktop: url('img/ono.png');
   --background-image-mobile: url('img/ono-mobile.jpg');
 }
 
