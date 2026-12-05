@@ -831,10 +831,13 @@ body::before {
 
   /* Общая геометрия */
 
+  /* Общая геометрия */
+
   html,
   body {
     width: 100%;
     min-width: 0;
+    background-color: transparent;
   }
 
   body {
@@ -842,18 +845,17 @@ body::before {
     background-image: none;
   }
 
-  /* Мобильный фон */
+  /* Мобильное фоновое изображение */
 
   body::before {
     background-image: var(--background-image-mobile);
     background-size: cover;
     background-position: center center;
     background-repeat: no-repeat;
-    background-attachment: scroll;
-    filter: blur(7px) brightness(0.4);
+    background-color: transparent;
+    filter: blur(2px) brightness(0.72);
     pointer-events: none;
   }
-
   /* Основная структура */
 
   .spread {
@@ -871,10 +873,19 @@ body::before {
 
   /* Левая панель */
 
+  /* Левая панель с матрицей */
+
   .scroll-left {
     min-height: 0;
     padding: 28px 18px;
     border-radius: 10px;
+  }
+
+  .spread:not(.landing) .scroll-left {
+    background: rgba(205, 210, 215, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
   }
 
   .scroll-title {
@@ -929,8 +940,10 @@ body::before {
     font-size: clamp(1.05rem, 5vw, 1.3rem);
     letter-spacing: 0;
     padding: 0;
-  }
 
+    background: rgba(215, 220, 225, 0.38);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
   /* Всплывающее окно матрицы */
 
   .matrix-popup {
