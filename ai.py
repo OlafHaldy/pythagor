@@ -1,4 +1,4 @@
-
+﻿
 import os
 import requests
 
@@ -8,7 +8,7 @@ load_dotenv()
 
 TIMEOUT = 120
 
-# Имена моделей провайдеров (используются для запросов и метаданных Легенды).
+# РРјРµРЅР° РјРѕРґРµР»РµР№ РїСЂРѕРІР°Р№РґРµСЂРѕРІ (РёСЃРїРѕР»СЊР·СѓСЋС‚СЃСЏ РґР»СЏ Р·Р°РїСЂРѕСЃРѕРІ Рё РјРµС‚Р°РґР°РЅРЅС‹С… Р›РµРіРµРЅРґС‹).
 MODELS = {
     "Groq": "openai/gpt-oss-120b",
     "DeepSeek": "deepseek-flash",
@@ -268,7 +268,7 @@ def _call_gemini(prompt):
 def generate_with_meta(prompt):
     """
     Генерация текста с автоматическим переключением провайдеров.
-    Порядок: Groq → DeepSeek → Gemini.
+    Порядок: Groq → Gemini (DeepSeek временно отключён: 402, баланс 0).
 
     Возвращает кортеж ``(текст, {"provider": имя, "model": модель})``.
     """
@@ -278,7 +278,6 @@ def generate_with_meta(prompt):
 
     providers = [
         ("Groq", _call_groq),
-        ("DeepSeek", _call_deepseek),
         ("Gemini", _call_gemini),
     ]
 
@@ -305,7 +304,8 @@ def generate_with_meta(prompt):
 def generate(prompt):
     """
     Генерация текста с автоматическим переключением провайдеров.
-    Порядок: Groq → DeepSeek → Gemini.
+    Порядок: Groq → Gemini (DeepSeek временно отключён: 402, баланс 0).
     """
 
     return generate_with_meta(prompt)[0]
+
