@@ -97,4 +97,20 @@
   --color-error: #e8a0a0;
   --color-popup-close: #d6c5a5;
   --color-white: #ffffff;
+  /* Вводный раздел */
+
+--intro-title-color: #3f1103;
+--intro-title-font: 'AmXix', 'Playfair Display', serif;
+
+--intro-subtitle-color: #09466e;
+--intro-subtitle-font: 'Typey', 'Playfair Display', serif;
+
+--intro-text-color: #181108;
+--intro-text-font: 'KyivTypeSans', 'Inter', sans-serif;
+
+--intro-text-size: 0.9rem;
+--intro-text-line-height: 1.7;
+  /* --- Оформление аккордеонов Портрета --- */
+  --font-portrait-accordion: var(--font-body);
+  --color-portrait-accordion: var(--color-text-soft);
 }

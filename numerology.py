@@ -16,7 +16,41 @@ def working_numbers(day: int, month: int, year: int) -> list[int]:
         w3 = w1 - 2 * int(str(day)[0])
     w4 = sum(int(c) for c in str(w3))
     return [w1, w2, w3, w4]
+def birth_day_number(day: int) -> dict:
+    """Число дня рождения: исходное значение и цифровое сведение."""
+    if not 1 <= day <= 31:
+        raise ValueError("День рождения должен быть от 1 до 31")
 
+    reduced = day
+
+    while reduced > 9:
+        reduced = sum(int(c) for c in str(reduced))
+
+    return {
+        "original": day,
+        "reduced": reduced,
+    }
+
+def interpret_birth_day(day: int) -> dict:
+    """Интерпретация дня рождения: составное число и базовый архетип."""
+    number = birth_day_number(day)
+
+    original = number["original"]
+    reduced = number["reduced"]
+
+    base = _INTERP["birth_day"]["base"][str(reduced)]
+
+    compound = None
+    if original > 9:
+        compound = _INTERP["birth_day"]["compound"][str(original)]
+
+    return {
+        "original": original,
+        "reduced": reduced,
+        "notation": f"{original}/{reduced}",
+        "base": base,
+        "compound": compound,
+    }
 
 def build_matrix(day: int, month: int, year: int) -> dict[str, int]:
     all_digits = [int(c) for c in f"{day:02d}{month:02d}{year:04d}"]

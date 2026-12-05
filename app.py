@@ -12,6 +12,7 @@ from resolver import load_metadata, resolve_luoshu
 from ai import generate_with_meta, AIError
 from square_prompt import build_square_prompt
 from numerology import (
+    interpret_birth_day,
     build_matrix,
     interpret_digits,
     interpret_lines,
@@ -74,6 +75,7 @@ def _template_context(record):
         "matrix": view.get("matrix", {}),
         "wn": view.get("working_numbers", []),
         "birthdate": _to_date(view.get("birthdate")),
+        "birth_day": view.get("birth_day"),
         "digit_info": {item["digit"]: item for item in digits_data},
         "portrait": view.get("portrait"),
         "temporal": view.get("temporal"),
@@ -136,6 +138,7 @@ def index():
             "matrix": matrix,
             "digits": digits_data,
             "lines": lines_data,
+            "birth_day": interpret_birth_day(d),
             "portrait": build_portrait(facts),
             "temporal": build_temporal_block(facts),
         }

@@ -1287,3 +1287,55 @@ body::before {
   border-color: var(--color-error);
   color: var(--color-error);
 }
+/* ==========================================
+   ВВОДНЫЙ РАЗДЕЛ
+   ========================================== */
+
+.intro {
+  width: 100%;
+}
+
+.intro-title {
+  color: var(--intro-title-color);
+  font-family: var(--intro-title-font);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 1.5rem;
+}
+
+.intro-subtitle {
+  color: var(--intro-subtitle-color);
+  font-family: var(--intro-subtitle-font);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-top: 1.7rem;
+  margin-bottom: 0.8rem;
+}
+
+.intro-body {
+  color: var(--intro-text-color);
+  font-family: var(--intro-text-font);
+  font-size: var(--intro-text-size);
+  line-height: var(--intro-text-line-height);
+}
+
+.intro-body p {
+  margin-bottom: 1rem;
+}
+
+.intro-body strong {
+  font-weight: 600;
+}
+/* =========================================
+   АККОРДЕОНЫ — ПОРТРЕТ
+   ========================================= */
+
+.portrait-accordions .acc summary,
+.portrait-accordions .acc-body,
+.portrait-accordions .acc-body p,
+.portrait-accordions .acc-body h5 {
+  font-family: var(--font-portrait-accordion);
+  color: var(--color-portrait-accordion);
+}

@@ -3,10 +3,11 @@
 
 {% block content %}
 {% set flashes = get_flashed_messages(with_categories=true) %}
-{% set default_tab = 'legend' if flashes else 'passport' %}
+{% set default_tab = 'legend' if flashes else 'start' %}
+
 <div class="spread">
 
-  <!-- Левый свиток: матрица, рабочие числа, портрет и текущий год -->
+  <!-- ЛЕВАЯ КОЛОНКА: постоянная матрица -->
   <div class="scroll-left">
 
     <h1 class="scroll-title">Психоматрица</h1>
@@ -31,53 +32,33 @@
       </div>
     </div>
 
-    <!-- Всплывающее окно цифры -->
+    <!-- Popup постоянной матрицы -->
     <div class="matrix-popup" id="matrixPopup" hidden>
-      <button
-        type="button"
-        class="matrix-popup-close"
-        id="matrixPopupClose"
-        aria-label="Закрыть"
-      >×</button>
-
+      <button type="button" class="matrix-popup-close" id="matrixPopupClose" aria-label="Закрыть">×</button>
       <div class="matrix-popup-digit" id="popupDigit"></div>
-
       <h3 class="matrix-popup-symbol-title" id="popupSymbolTitle"></h3>
       <p class="matrix-popup-symbol-text" id="popupSymbolText"></p>
-
       <h4 class="matrix-popup-title" id="popupTitle"></h4>
       <p class="matrix-popup-count" id="popupCount"></p>
       <p class="matrix-popup-text" id="popupText"></p>
     </div>
 
+    <p class="wn">Рабочие числа: <strong>{{ wn | join(', ') }}</strong></p>
+
     <a class="scroll-button new-calculation" href="{{ url_for('index') }}">
       Сделать другой расчёт
     </a>
 
-    <p class="wn">
-      Рабочие числа: <strong>{{ wn | join(', ') }}</strong>
-    </p>
-
-    {% if portrait %}
-      <div class="card">
-        <h3>{{ portrait.title }}</h3>
-        <p>{{ portrait.text }}</p>
-      </div>
-    {% endif %}
-
-    {% if temporal %}
-      <div class="card">
-        <h3>{{ temporal.title }}</h3>
-        <p>{{ temporal.text }}</p>
-      </div>
-    {% endif %}
-
   </div>
 
-  <!-- Правый свиток: закладки и контент -->
+
+  <!-- ПРАВАЯ КОЛОНКА: переключаемые разделы -->
   <div class="scroll-right">
 
     <div class="bookmarks">
+      <button class="bookmark {% if default_tab == 'start' %}active{% endif %}" data-tab="start">Начало</button>
+      <button class="bookmark {% if default_tab == 'matrix' %}active{% endif %}" data-tab="matrix">Матрица</button>
+      <button class="bookmark {% if default_tab == 'portrait' %}active{% endif %}" data-tab="portrait">Портрет</button>
       <button class="bookmark {% if default_tab == 'passport' %}active{% endif %}" data-tab="passport">Паспорт</button>
       <button class="bookmark {% if default_tab == 'legend' %}active{% endif %}" data-tab="legend">Легенда</button>
     </div>
@@ -97,57 +78,260 @@
     </div>
 
   </div>
+
 </div>
 
 
-<!-- Скрытые блоки контента для переключения вкладок -->
-<div hidden>
+<!-- Скрытые блоки контента -->
+<!-- Вкладка: Начало -->
 
-  <!-- Легенда -->
-  <div id="content-legend">
-    <h4>Легенда</h4>
+<div id="content-start" hidden>
+  <article class="intro">
 
-    {% if legend and legend.text %}
-      <p class="item-hint">
-        Единый аналитический текст, созданный по расчётным данным этого паспорта.
+    <h2 class="intro-title">
+      Число как символ. Дата как структура.
+    </h2>
+
+    <div class="intro-body">
+
+      <p>
+        Числа сопровождают человеческую мысль с древнейших времён.
+        Они служили не только инструментом счёта, но и способом
+        осмысления порядка, пропорции и взаимосвязи явлений.
+        В различных философских и эзотерических традициях числу
+        придавалось особое символическое значение: его рассматривали
+        как выражение определённых качеств, закономерностей и отношений.
       </p>
 
-      <div class="legend-text">{{ legend.text }}</div>
-
-      <p class="legend-meta">
-        Создано: {{ legend.generated_at }}
-        {% if legend.provider %} · провайдер: {{ legend.provider }}{% endif %}
-        {% if legend.model %} · модель: {{ legend.model }}{% endif %}
+      <p>
+        Нумерология продолжает эту традицию символического прочтения
+        чисел. Одним из её направлений является исследование числовой
+        структуры даты рождения.
       </p>
 
-      <form
-        method="post"
-        action="{{ url_for('generate_legend', passport_id=passport_id) }}"
-        class="legend-form"
-      >
-        <button type="submit" class="scroll-button">Создать заново</button>
-      </form>
-    {% else %}
-      <p>Легенда пока не создана.</p>
-      <p class="item-hint">
-        Нажмите кнопку ниже, чтобы сформировать единый аналитический текст
-        по этому расчёту. Генерация выполняется по вашему запросу, результат
-        сохраняется и открывается без повторного обращения к ИИ.
+    </div>
+
+    <h3 class="intro-subtitle">От показателя к целому</h3>
+
+    <div class="intro-body">
+      <p>
+        В данном проекте традиционная структура психоматрицы дополнена
+        системой взаимосвязанных показателей. Помимо анализа девяти
+        цифровых позиций рассматриваются доминанты, пустые позиции,
+        структурные конфликты, кармические показатели, захваты,
+        компенсационные переходы и дополнительные числовые конфигурации.
       </p>
 
-      <form
-        method="post"
-        action="{{ url_for('generate_legend', passport_id=passport_id) }}"
-        class="legend-form"
-      >
-        <button type="submit" class="scroll-button">Создать Легенду</button>
-      </form>
-    {% endif %}
+      <p>
+        Такой подход позволяет перейти от изолированного толкования
+        отдельных цифр к рассмотрению матрицы как единой
+        символической структуры.
+      </p>
+    </div>
+
+    <h3 class="intro-subtitle">Как пользоваться результатами</h3>
+
+    <div class="intro-body">
+      <p>
+        Результаты расчёта представлены в двух взаимодополняющих разделах.
+      </p>
+
+      <p>
+        <strong>Паспорт</strong> содержит числовые данные, показатели
+        и структурные связи, полученные в ходе расчёта. Это основа,
+        на которой строится дальнейший анализ.
+      </p>
+
+      <p>
+        <strong>Легенда</strong> представляет собой связное повествование,
+        составленное на основании данных паспорта. Она объединяет
+        отдельные показатели в общую интерпретацию.
+      </p>
+
+      <p>
+        Матрица, портрет и паспорт позволяют рассматривать различные
+        стороны числовой структуры, а Легенда связывает их
+        в единое повествование.
+      </p>
+    </div>
+
+  </article>
+</div>
+
+<!-- Таб 1: Матрица -->
+<div id="content-matrix" hidden>
+  <div class="matrix-wrap">
+    <div class="matrix">
+      {% for n in ["1","4","7","2","5","8","3","6","9"] %}
+        <button
+          type="button"
+          class="cell matrix-cell {% if not matrix[n] %}empty{% endif %}"
+          data-digit="{{ n }}"
+          aria-label="Цифра {{ n }}, повторений: {{ matrix[n] }}"
+        >
+          {% if matrix[n] %}
+            {{ n * matrix[n] }}
+          {% else %}
+            —
+          {% endif %}
+        </button>
+      {% endfor %}
+    </div>
   </div>
 
 
-<!-- Паспорт: расчётная карта -->
-<div id="content-passport">
+
+  <p class="wn">Рабочие числа: <strong>{{ wn | join(', ') }}</strong></p>
+
+  <a class="scroll-button new-calculation" href="{{ url_for('index') }}">Сделать другой расчёт</a>
+</div>
+
+
+<!-- Вкладка: Портрет -->
+<div id="content-portrait" hidden>
+  <h4>Портрет</h4>
+
+  <div class="portrait-accordions">
+
+    <!-- 1. Психологический профиль -->
+    <details class="acc" name="portrait" open>
+      <summary>Психологический профиль</summary>
+      <div class="acc-body">
+        {% if portrait and portrait.text %}
+          <p>{{ portrait.text }}</p>
+        {% else %}
+          <p>Психологический профиль пока не сформирован.</p>
+        {% endif %}
+      </div>
+    </details>
+
+
+    <!-- 2. Число дня рождения -->
+    <details class="acc" name="portrait">
+      <summary>Число дня рождения</summary>
+      <div class="acc-body">
+
+        {% if birth_day and birth_day.base %}
+
+          <div class="birth-day-heading">
+            <div class="birth-day-notation">
+              {{ birth_day.notation }}
+            </div>
+
+            {% if birth_day.compound %}
+              <h5>{{ birth_day.compound.title }}</h5>
+            {% else %}
+              <h5>{{ birth_day.base.title }}</h5>
+            {% endif %}
+
+            <p class="item-hint">
+              Исходное число: {{ birth_day.original }} ·
+              Базовый архетип: {{ birth_day.reduced }}
+            </p>
+          </div>
+
+          {% if birth_day.compound %}
+            <div class="birth-day-section">
+              <h5>Состав числа</h5>
+              <p>{{ birth_day.compound.composition }}</p>
+            </div>
+
+            <div class="birth-day-section">
+              <h5>Проявление</h5>
+              <p>{{ birth_day.compound.manifestation }}</p>
+            </div>
+
+            <div class="birth-day-section">
+              <h5>Сильная сторона</h5>
+              <p>{{ birth_day.compound.strength }}</p>
+            </div>
+
+            <div class="birth-day-section">
+              <h5>Теневая сторона</h5>
+              <p>{{ birth_day.compound.shadow }}</p>
+            </div>
+          {% endif %}
+
+          <div class="birth-day-section">
+            <h5>Базовый архетип — {{ birth_day.base.title }}</h5>
+            <p>{{ birth_day.base.essence }}</p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Проявление архетипа</h5>
+            <p>{{ birth_day.base.manifestation }}</p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Сильная сторона архетипа</h5>
+            <p>{{ birth_day.base.strength }}</p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Теневая сторона архетипа</h5>
+            <p>{{ birth_day.base.shadow }}</p>
+          </div>
+
+        {% else %}
+          <p>Данные числа дня рождения отсутствуют.</p>
+        {% endif %}
+
+      </div>
+    </details>
+
+    <!-- 3. Число месяца -->
+    <details class="acc" name="portrait">
+      <summary>Число месяца</summary>
+      <div class="acc-body">
+        <p>Интерпретация будет добавлена после разработки соответствующей методики.</p>
+      </div>
+    </details>
+
+    <!-- 4. Число года -->
+    <details class="acc" name="portrait">
+      <summary>Число года</summary>
+      <div class="acc-body">
+        <p>Интерпретация будет добавлена после разработки соответствующей методики.</p>
+      </div>
+    </details>
+
+    <!-- 5. Число жизненного пути -->
+    <details class="acc" name="portrait">
+      <summary>Число жизненного пути</summary>
+      <div class="acc-body">
+        <p>Интерпретация будет добавлена после разработки соответствующей методики.</p>
+      </div>
+    </details>
+
+    <!-- 6. Энергетический вампиризм -->
+    <details class="acc" name="portrait">
+      <summary>Энергетический вампиризм</summary>
+      <div class="acc-body">
+        <p>Интерпретация будет добавлена после разработки соответствующей методики.</p>
+      </div>
+    </details>
+
+    <!-- 7. Текущий год -->
+    <details class="acc" name="portrait">
+      <summary>Текущий год</summary>
+      <div class="acc-body">
+        {% if temporal and temporal.text %}
+          {% if temporal.title %}
+            <h5>{{ temporal.title }}</h5>
+          {% endif %}
+          <p>{{ temporal.text }}</p>
+        {% else %}
+          <p>Временная интерпретация пока недоступна.</p>
+        {% endif %}
+      </div>
+    </details>
+
+  </div>
+</div>
+
+
+<!-- Таб 3: Паспорт -->
+<div id="content-passport" hidden>
   <h4>Паспорт — расчётная карта</h4>
   <p class="item-hint">
     Здесь собраны все показатели, рассчитанные системой. Трактовки и тексты — в разделе «Легенда».
@@ -163,8 +347,26 @@
     "empty": "пусто", "partial": "частично", "complete": "полно"
   } %}
 
+  <!-- Оглавление -->
+  <nav class="toc">
+    <p class="toc-title">Оглавление</p>
+    <ol class="toc-list">
+      <li><a href="#acc-1" data-acc="acc-1">Дата рождения и рабочие числа</a></li>
+      <li><a href="#acc-3" data-acc="acc-3">Линии (8)</a></li>
+      <li><a href="#acc-4" data-acc="acc-4">Плоскости</a></li>
+      <li><a href="#acc-5" data-acc="acc-5">Доминанты</a></li>
+      <li><a href="#acc-6" data-acc="acc-6">Пустые позиции</a></li>
+      <li><a href="#acc-7" data-acc="acc-7">Конфликты</a></li>
+      <li><a href="#acc-8" data-acc="acc-8">Кармические показатели</a></li>
+      <li><a href="#acc-9" data-acc="acc-9">Захваты</a></li>
+      <li><a href="#acc-10" data-acc="acc-10">Компенсационные переходы</a></li>
+      <li><a href="#acc-11" data-acc="acc-11">Ло-Шу</a></li>
+      <li><a href="#acc-12" data-acc="acc-12">Временные показатели</a></li>
+    </ol>
+  </nav>
+
   {# 1. Дата рождения и рабочие числа #}
-  <details class="acc" name="passport" open>
+  <details class="acc" id="acc-1" name="passport" open>
     <summary>Дата рождения и рабочие числа</summary>
     <div class="acc-body">
       <p>Дата рождения: <strong>{{ birthdate.strftime('%d.%m.%Y') }}</strong></p>
@@ -172,25 +374,8 @@
     </div>
   </details>
 
-  {# 2. Матрица 3×3 #}
-  <details class="acc" name="passport" open>
-    <summary>Матрица 3×3</summary>
-    <div class="acc-body">
-      <div class="matrix">
-        {% for n in ["1", "4", "7", "2", "5", "8", "3", "6", "9"] %}
-          <div class="cell {% if not matrix[n] %}empty{% endif %}">
-            {% if matrix[n] %}{{ n * matrix[n] }}{% else %}—{% endif %}
-          </div>
-        {% endfor %}
-      </div>
-      <p class="item-hint">
-        В ячейке — цифра, повторённая столько раз, сколько встречается в расчёте. «—» — пустая позиция.
-      </p>
-    </div>
-  </details>
-
   {# 3. Линии #}
-  <details class="acc" name="passport">
+  <details class="acc" id="acc-3" name="passport">
     <summary>Линии (8)</summary>
     <div class="acc-body">
       {% for cells, line in calculation_data.indicators.lines.items() %}
@@ -202,9 +387,7 @@
             Уровень: {{ level_ru.get(line.level, line.level) }}
           </p>
           {% if line.captured_digits %}
-            <p class="item-hint captured">
-              Захватывает цифры: {{ line.captured_digits | join(', ') }}
-            </p>
+            <p class="item-hint captured">Захватывает цифры: {{ line.captured_digits | join(', ') }}</p>
           {% endif %}
         </div>
       {% endfor %}
@@ -212,14 +395,12 @@
   </details>
 
   {# 4. Плоскости #}
-  <details class="acc" name="passport">
+  <details class="acc" id="acc-4" name="passport">
     <summary>Плоскости</summary>
     <div class="acc-body">
       {% for key, plane in calculation_data.indicators.planes.items() %}
         <div class="item">
-          <div class="item-title">
-            {{ metadata.planes[key].title if key in metadata.planes else key }}
-          </div>
+          <div class="item-title">{{ metadata.planes[key].title if key in metadata.planes else key }}</div>
           <p class="item-text">
             Сумма: {{ plane.total }} · Заполнено: {{ plane.filled }} ·
             Уровень: {{ level_ru.get(plane.level, plane.level) }}
@@ -230,7 +411,7 @@
   </details>
 
   {# 5. Доминанты #}
-  <details class="acc" name="passport">
+  <details class="acc" id="acc-5" name="passport">
     <summary>Доминанты</summary>
     <div class="acc-body">
       {% set dom = calculation_data.indicators.dominant %}
@@ -255,7 +436,7 @@
   </details>
 
   {# 6. Пустые позиции #}
-  <details class="acc" name="passport">
+  <details class="acc" id="acc-6" name="passport">
     <summary>Пустые позиции</summary>
     <div class="acc-body">
       <p>
@@ -270,18 +451,14 @@
   </details>
 
   {# 7. Конфликты #}
-  <details class="acc" name="passport">
+  <details class="acc" id="acc-7" name="passport">
     <summary>Конфликты</summary>
     <div class="acc-body">
       {% if calculation_data.indicators.conflicts %}
         {% for c in calculation_data.indicators.conflicts %}
           <div class="item">
-            <div class="item-title">
-              {{ c.line }} <span class="badge">вес {{ c.weight }}</span>
-            </div>
-            <p class="item-hint">
-              Ячейки: {{ c.cells }}{% if c.plane %} · плоскость: {{ c.plane }}{% endif %}
-            </p>
+            <div class="item-title">{{ c.line }} <span class="badge">вес {{ c.weight }}</span></div>
+            <p class="item-hint">Ячейки: {{ c.cells }}{% if c.plane %} · плоскость: {{ c.plane }}{% endif %}</p>
             <p class="item-text">
               Сильные: {{ c.strong | join(', ') or '—' }} ·
               Слабые: {{ c.weak | join(', ') or '—' }} ·
@@ -297,7 +474,7 @@
   </details>
 
   {# 8. Кармические показатели #}
-  <details class="acc" name="passport">
+  <details class="acc" id="acc-8" name="passport">
     <summary>Кармические показатели</summary>
     <div class="acc-body">
       {% set karma_calc = calculation_data.indicators.karma %}
@@ -321,15 +498,13 @@
   </details>
 
   {# 9. Захваты #}
-  <details class="acc" name="passport">
+  <details class="acc" id="acc-9" name="passport">
     <summary>Захваты</summary>
     <div class="acc-body">
       {% if calculation_data.relationships.captures %}
         {% for cap in calculation_data.relationships.captures %}
           <div class="item">
-            <div class="item-title">
-              {{ cap.digit }} — {{ digit_names.get(cap.digit, cap.digit) }}
-            </div>
+            <div class="item-title">{{ cap.digit }} — {{ digit_names.get(cap.digit, cap.digit) }}</div>
             <p class="item-hint">
               Линия: {{ line_names.get(cap.line_cells, cap.line_cells) }} ({{ cap.line_cells }}) ·
               архетип: {{ metadata.arch_names.get(cap.archetype, cap.archetype) }}
@@ -343,15 +518,14 @@
   </details>
 
   {# 10. Компенсационные переходы #}
-  <details class="acc" name="passport">
+  <details class="acc" id="acc-10" name="passport">
     <summary>Компенсационные переходы</summary>
     <div class="acc-body">
       {% if calculation_data.relationships.transitions %}
         {% for tr in calculation_data.relationships.transitions %}
           <div class="item">
             <div class="item-title">
-              {{ digit_names.get(tr.from, tr.from) }} ({{ tr.from }})
-              →
+              {{ digit_names.get(tr.from, tr.from) }} ({{ tr.from }}) →
               {{ digit_names.get(tr.to, tr.to) }} ({{ tr.to }})
             </div>
           </div>
@@ -363,7 +537,7 @@
   </details>
 
   {# 11. Ло-Шу #}
-  <details class="acc" name="passport">
+  <details class="acc" id="acc-11" name="passport">
     <summary>Ло-Шу (дополнительные плоскости)</summary>
     <div class="acc-body">
       {% for key, plane in calculation_data.indicators.luoshu.planes.items() %}
@@ -383,7 +557,7 @@
   </details>
 
   {# 12. Временные показатели #}
-  <details class="acc" name="passport">
+  <details class="acc" id="acc-12" name="passport">
     <summary>Временные показатели</summary>
     <div class="acc-body">
       {% set temporal_calc = calculation_data.indicators.temporal %}
@@ -399,6 +573,29 @@
   {% endif %}
 </div>
 
+
+<!-- Таб 4: Легенда -->
+<div id="content-legend" hidden>
+  <h4>Легенда</h4>
+
+  {% if legend and legend.text %}
+    <p class="item-hint">Единый аналитический текст, созданный по расчётным данным этого паспорта.</p>
+    <div class="legend-text">{{ legend.text }}</div>
+
+    <form method="post" action="{{ url_for('generate_legend', passport_id=passport_id) }}" class="legend-form">
+      <button type="submit" class="scroll-button">Создать заново</button>
+    </form>
+  {% else %}
+    <p>Легенда пока не создана.</p>
+    <p class="item-hint">
+      Нажмите кнопку ниже, чтобы сформировать единый аналитический текст
+      по этому расчёту. Генерация выполняется по вашему запросу, результат
+      сохраняется и открывается без повторного обращения.
+    </p>
+    <form method="post" action="{{ url_for('generate_legend', passport_id=passport_id) }}" class="legend-form">
+      <button type="submit" class="scroll-button">Создать Легенду</button>
+    </form>
+  {% endif %}
 </div>
 
 
@@ -408,136 +605,200 @@
 </script>
 
 
-<!-- Переключение вкладок -->
+
+
 <script>
 (() => {
+  'use strict';
+
+  // 1. ЭЛЕМЕНТЫ И СОСТОЯНИЕ
+
   const tabs = {
+    start: document.getElementById('content-start'),
+    matrix: document.getElementById('content-matrix'),
+    portrait: document.getElementById('content-portrait'),
     passport: document.getElementById('content-passport'),
     legend: document.getElementById('content-legend')
   };
 
   const tabBody = document.getElementById('tabBody');
   const scrollContent = document.getElementById('scrollContent');
-  const bookmarkButtons = document.querySelectorAll('.bookmark');
+  const bookmarkButtons = [...document.querySelectorAll('.bookmark')];
+  const dataElement = document.getElementById('digitInfoData');
+  const popup = document.getElementById('matrixPopup');
 
   if (!tabBody || !scrollContent) return;
 
-  let currentTab = '{{ default_tab }}';
-  let isAnimating = false;
+  const initialTab = '{{ default_tab }}';
 
-  function renderTab(id) {
-    if (!tabs[id]) return;
-    tabBody.innerHTML = tabs[id].innerHTML;
+  let currentTab = initialTab;
+  let isAnimating = false;
+  let digitInfo = {};
+
+  try {
+    digitInfo = JSON.parse(dataElement?.textContent || '{}');
+  } catch (error) {
+    console.error('Ошибка чтения данных цифр:', error);
   }
 
-  function switchTab(id) {
-    if (!tabs[id] || isAnimating || id === currentTab) return;
+
+  // 2. ОТОБРАЖЕНИЕ ВКЛАДОК
+
+  function renderTab(id) {
+    const source = tabs[id];
+    if (!source) return;
+
+    tabBody.innerHTML = source.innerHTML;
+    updateBookmarkState(id);
+  }
+
+  function updateBookmarkState(id) {
+    bookmarkButtons.forEach(button => {
+      button.classList.toggle('active', button.dataset.tab === id);
+    });
+  }
+
+  function delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  async function switchTab(id) {
+    if (!tabs[id]) return false;
+    if (id === currentTab) return true;
+    if (isAnimating) return false;
 
     isAnimating = true;
-    currentTab = id;
-
     scrollContent.classList.add('collapsed');
 
-    setTimeout(() => {
-      renderTab(id);
+    await delay(500);
 
-      setTimeout(() => {
-        scrollContent.classList.remove('collapsed');
+    currentTab = id;
+    renderTab(id);
 
-        setTimeout(() => {
-          isAnimating = false;
-        }, 500);
+    if (popup) closePopup(popup);
 
-      }, 50);
+    await delay(50);
+    scrollContent.classList.remove('collapsed');
 
-    }, 500);
+    await delay(500);
+    isAnimating = false;
+
+    return true;
   }
 
   renderTab(currentTab);
 
-  bookmarkButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      bookmarkButtons.forEach(b => b.classList.remove('active'));
 
-      btn.classList.add('active');
-      switchTab(btn.dataset.tab);
+  // 3. ПЕРЕКЛЮЧЕНИЕ ЗАКЛАДОК
+
+  bookmarkButtons.forEach(button => {
+    button.addEventListener('click', async () => {
+      await switchTab(button.dataset.tab);
     });
   });
 
-})();
-</script>
 
+  // 4. ОБРАБОТКА МАТРИЦЫ И ОГЛАВЛЕНИЯ
 
-<!-- Popup матрицы -->
-<script>
-(() => {
-  const dataElement = document.getElementById('digitInfoData');
-  const popup = document.getElementById('matrixPopup');
+  document.addEventListener('click', async event => {
 
-  if (!dataElement || !popup) return;
+    // Клик по цифре в любой из двух матриц
 
-  let digitInfo;
+    const cell = event.target.closest('.matrix-cell');
 
-  try {
-    digitInfo = JSON.parse(dataElement.textContent);
-  } catch (error) {
-    console.error('Ошибка чтения данных цифр:', error);
-    return;
-  }
-
-  const popupDigit = document.getElementById('popupDigit');
-  const popupTitle = document.getElementById('popupTitle');
-  const popupSymbolTitle = document.getElementById('popupSymbolTitle');
-  const popupSymbolText = document.getElementById('popupSymbolText');
-  const popupCount = document.getElementById('popupCount');
-  const popupText = document.getElementById('popupText');
-  const closeButton = document.getElementById('matrixPopupClose');
-
-  function closePopup() {
-    popup.hidden = true;
-    delete popup.dataset.activeDigit;
-  }
-
-  document.querySelectorAll('.matrix-cell').forEach(cell => {
-    cell.addEventListener('click', () => {
+    if (cell && popup) {
       const digit = cell.dataset.digit;
 
       if (!popup.hidden && popup.dataset.activeDigit === digit) {
-        closePopup();
+        closePopup(popup);
         return;
       }
 
       const info = digitInfo[digit];
       if (!info) return;
 
-      popupDigit.textContent = digit;
-      popupSymbolTitle.textContent = info.symbol_title || '';
-      popupSymbolText.textContent = info.symbol_text || '';
-      popupTitle.textContent = info.name || '';
-      popupCount.textContent = 'Количество повторений: ' + info.count;
-      popupText.textContent =
-        info.text || 'Для этой цифры пока нет отдельной трактовки.';
+      const setText = (selector, value) => {
+        const element = popup.querySelector(selector);
+        if (element) element.textContent = value;
+      };
+
+      setText('#popupDigit', digit);
+      setText('#popupSymbolTitle', info.symbol_title || '');
+      setText('#popupSymbolText', info.symbol_text || '');
+      setText('#popupTitle', info.name || '');
+      setText('#popupCount', 'Количество повторений: ' + info.count);
+      setText(
+        '#popupText',
+        info.text || 'Для этой цифры пока нет отдельной трактовки.'
+      );
 
       popup.dataset.activeDigit = digit;
       popup.hidden = false;
-    });
+      return;
+    }
+
+
+    // Закрытие popup
+
+    if (event.target.closest('#matrixPopupClose')) {
+      if (popup) closePopup(popup);
+      return;
+    }
+
+
+    // Переходы из оглавления паспорта
+
+    const link = event.target.closest('a[data-acc]');
+
+    if (link) {
+      event.preventDefault();
+
+      const sectionId = link.dataset.acc;
+
+      if (currentTab !== 'passport') {
+        const switched = await switchTab('passport');
+        if (!switched) return;
+      }
+
+      const section = tabBody.querySelector('#' + sectionId);
+
+      if (section) {
+        section.open = true;
+        section.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    }
+
   });
 
-  if (closeButton) {
-    closeButton.addEventListener('click', closePopup);
+
+  // 5. ЗАКРЫТИЕ POPUP
+
+  function closePopup(element) {
+    element.hidden = true;
+    delete element.dataset.activeDigit;
   }
 
-})();
-</script>
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && popup && !popup.hidden) {
+      closePopup(popup);
+    }
+  });
 
 
-<!-- Состояние генерации Легенды -->
-<script>
-(() => {
+  // 6. СОСТОЯНИЕ ГЕНЕРАЦИИ ЛЕГЕНДЫ
+
   document.addEventListener('submit', event => {
     const form = event.target;
 
-    if (!form.classList || !form.classList.contains('legend-form')) return;
+    if (
+      !form.classList ||
+      !form.classList.contains('legend-form')
+    ) {
+      return;
+    }
 
     const button = form.querySelector('button[type="submit"]');
 
@@ -546,6 +807,7 @@
       button.textContent = 'Генерация…';
     }
   });
+
 })();
 </script>
 
