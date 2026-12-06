@@ -13,6 +13,10 @@ from ai import generate_with_meta, AIError
 from square_prompt import build_square_prompt
 from numerology import (
     interpret_birth_day,
+    interpret_birth_month,
+    interpret_birth_year,
+    interpret_life_path,
+    interpret_energy_exchange,
     build_matrix,
     interpret_digits,
     interpret_lines,
@@ -75,7 +79,11 @@ def _template_context(record):
         "matrix": view.get("matrix", {}),
         "wn": view.get("working_numbers", []),
         "birthdate": _to_date(view.get("birthdate")),
+        "birth_month": view.get("birth_month"),
+        "birth_year": view.get("birth_year"),
         "birth_day": view.get("birth_day"),
+        "life_path": view.get("life_path"),
+        "energy_exchange": view.get("energy_exchange"),
         "digit_info": {item["digit"]: item for item in digits_data},
         "portrait": view.get("portrait"),
         "temporal": view.get("temporal"),
@@ -139,6 +147,10 @@ def index():
             "digits": digits_data,
             "lines": lines_data,
             "birth_day": interpret_birth_day(d),
+            "birth_month": interpret_birth_month(birthdate.month),
+            "birth_year": interpret_birth_year(birthdate.year),
+            "life_path": interpret_life_path(birthdate),
+            "energy_exchange": interpret_energy_exchange(matrix),
             "portrait": build_portrait(facts),
             "temporal": build_temporal_block(facts),
         }
@@ -190,8 +202,17 @@ def generate_legend(passport_id):
         prompt = build_square_prompt(calculation_data, interpretations)
         text, meta = generate_with_meta(prompt)
     except AIError as error:
-        # Ранее сохранённая Легенда не трогается.
-        flash(f"Не удалось создать Легенду: {error}", "error")
+        # Техническая причина остаётся в серверном журнале.
+        app.logger.exception("Не удалось создать Легенду: %s", error)
+
+        # Посетителю показываем литературное сообщение.
+        flash(
+            "Сочинитель увлёкся новым романом… "
+            "Похоже, автор отвлёкся от вашей Легенды и погрузился в другую историю. "
+            "Не будем его торопить. Попробуйте заглянуть немного позже. "
+            "Даже у вдохновения бывают свои сюжеты.",
+            "error",
+        )
         return redirect(url_for("passport_view", passport_id=passport_id))
 
     if not text or not text.strip():

@@ -1352,3 +1352,250 @@ body::before {
   font-family: var(--font-portrait-accordion);
   color: var(--color-portrait-accordion);
 }
+/* =========================================
+   ЭКРАН ОЖИДАНИЯ ГЕНЕРАЦИИ ЛЕГЕНДЫ
+   ========================================= */
+
+.legend-loading[hidden] {
+  display: none !important;
+}
+
+.legend-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  padding: 24px;
+
+  /* Полноэкранная иллюстрация */
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(10, 8, 7, 0.22),
+      rgba(10, 8, 7, 0.68)
+    ),
+    url("/static/img/legend-loading.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+body.legend-generating {
+  overflow: hidden;
+}
+
+.legend-loading-content {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 620px;
+
+  margin-top: 28vh;
+  text-align: center;
+}
+
+/* Заголовок */
+
+.legend-loading h2 {
+  margin: 0 0 14px;
+
+  color: #e2c38d;
+  font-family: var(--font-title-section, serif);
+  font-size: clamp(27px, 4vw, 40px);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+
+  text-shadow: 0 2px 14px #000;
+}
+
+/* Подзаголовок */
+
+.legend-loading-subtitle {
+  margin: 0 0 28px;
+
+  color: #d1b68a;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+
+  text-shadow: 0 2px 10px #000;
+}
+
+/* Колесо загрузки */
+
+.legend-loader {
+  position: relative;
+
+  width: 58px;
+  height: 58px;
+
+  margin: 0 auto 24px;
+}
+
+.legend-loader-ring {
+  position: absolute;
+  inset: 0;
+
+  border: 2px solid rgba(205, 169, 108, 0.2);
+  border-top-color: #dfbd7c;
+  border-right-color: rgba(223, 189, 124, 0.7);
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 10px rgba(218, 177, 105, 0.25),
+    inset 0 0 8px rgba(218, 177, 105, 0.1);
+
+  animation: legend-spin 2.2s linear infinite;
+}
+
+.legend-loader-core {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+
+  top: 50%;
+  left: 50%;
+
+  border-radius: 50%;
+  background: #e4c487;
+
+  transform: translate(-50%, -50%);
+
+  box-shadow:
+    0 0 8px #e4c487,
+    0 0 20px rgba(228, 196, 135, 0.8);
+}
+
+/* Светящаяся линия */
+
+.legend-progress {
+  position: relative;
+
+  width: min(300px, 75%);
+  height: 2px;
+
+  margin: 0 auto 20px;
+
+  overflow: hidden;
+  background: rgba(218, 177, 105, 0.2);
+
+  box-shadow: 0 0 8px rgba(218, 177, 105, 0.15);
+}
+
+.legend-progress span {
+  position: absolute;
+  top: 0;
+  left: -40%;
+
+  width: 40%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e8c77f,
+    #fff0c7,
+    #e8c77f,
+    transparent
+  );
+
+  box-shadow:
+    0 0 8px #e8c77f,
+    0 0 16px rgba(232, 199, 127, 0.8);
+
+  animation: legend-progress-move 2s ease-in-out infinite;
+}
+
+/* Статус */
+
+.legend-loading-status {
+  margin: 0 0 26px;
+
+  color: #d0b78d;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+
+  text-shadow: 0 2px 8px #000;
+
+  animation: legend-status 2.5s ease-in-out infinite;
+}
+
+/* Девиз */
+
+.legend-loading-motto {
+  margin: 0;
+
+  color: #c0a77d;
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 0.04em;
+
+  text-shadow: 0 2px 8px #000;
+}
+
+/* Анимации */
+
+@keyframes legend-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes legend-progress-move {
+  0% {
+    left: -40%;
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+@keyframes legend-status {
+  0%, 100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Мобильные устройства */
+
+@media (max-width: 600px) {
+  .legend-loading {
+    background-position: center;
+  }
+
+  .legend-loading-content {
+    margin-top: 25vh;
+    padding: 0 10px;
+  }
+
+  .legend-loading-subtitle {
+    font-size: 14px;
+  }
+
+  .legend-loading-motto {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+/* Уменьшение анимации */
+
+@media (prefers-reduced-motion: reduce) {
+  .legend-loader-ring,
+  .legend-progress span,
+  .legend-loading-status {
+    animation: none;
+  }
+}

@@ -81,7 +81,35 @@
 
 </div>
 
+<!-- Экран ожидания генерации Легенды -->
+<div class="legend-loading" id="legendLoading" hidden>
+  <div class="legend-loading-content">
 
+    <h2>Порядок обретает форму</h2>
+
+    <p class="legend-loading-subtitle">
+      Составление индивидуальной Легенды
+    </p>
+
+    <div class="legend-loader" aria-hidden="true">
+      <span class="legend-loader-ring"></span>
+      <span class="legend-loader-core"></span>
+    </div>
+
+    <div class="legend-progress" aria-hidden="true">
+      <span></span>
+    </div>
+
+    <p class="legend-loading-status">
+      Подготовка повествования…
+    </p>
+
+    <p class="legend-loading-motto">
+      Каждое число — знак. Каждая связь — часть целого.
+    </p>
+
+  </div>
+</div>
 <!-- Скрытые блоки контента -->
 <!-- Вкладка: Начало -->
 
@@ -283,7 +311,72 @@
     <details class="acc" name="portrait">
       <summary>Число месяца</summary>
       <div class="acc-body">
-        <p>Интерпретация будет добавлена после разработки соответствующей методики.</p>
+
+        {% if birth_month and birth_month.base %}
+
+          <div class="birth-day-heading">
+            <div class="birth-day-notation">
+              {{ birth_month.notation }}
+            </div>
+
+            {% if birth_month.compound %}
+              <h5>{{ birth_month.compound.title }}</h5>
+            {% else %}
+              <h5>{{ birth_month.base.title }}</h5>
+            {% endif %}
+
+            <p class="item-hint">
+              Исходное число: {{ birth_month.original }} ·
+              Базовый архетип: {{ birth_month.reduced }}
+            </p>
+          </div>
+
+          {% if birth_month.compound %}
+            <div class="birth-day-section">
+              <h5>Состав числа</h5>
+              <p>{{ birth_month.compound.composition }}</p>
+            </div>
+
+            <div class="birth-day-section">
+              <h5>Проявление</h5>
+              <p>{{ birth_month.compound.manifestation }}</p>
+            </div>
+
+            <div class="birth-day-section">
+              <h5>Сильная сторона</h5>
+              <p>{{ birth_month.compound.strength }}</p>
+            </div>
+
+            <div class="birth-day-section">
+              <h5>Теневая сторона</h5>
+              <p>{{ birth_month.compound.shadow }}</p>
+            </div>
+          {% endif %}
+
+          <div class="birth-day-section">
+            <h5>Базовый архетип — {{ birth_month.base.title }}</h5>
+            <p>{{ birth_month.base.essence }}</p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Проявление архетипа</h5>
+            <p>{{ birth_month.base.manifestation }}</p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Сильная сторона архетипа</h5>
+            <p>{{ birth_month.base.strength }}</p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Теневая сторона архетипа</h5>
+            <p>{{ birth_month.base.shadow }}</p>
+          </div>
+
+        {% else %}
+          <p>Данные числа месяца рождения отсутствуют.</p>
+        {% endif %}
+
       </div>
     </details>
 
@@ -291,7 +384,50 @@
     <details class="acc" name="portrait">
       <summary>Число года</summary>
       <div class="acc-body">
-        <p>Интерпретация будет добавлена после разработки соответствующей методики.</p>
+
+        {% if birth_year and birth_year.base %}
+
+          <div class="birth-day-heading">
+            <div class="birth-day-notation">
+              {{ birth_year.original }}
+            </div>
+
+            <h5>{{ birth_year.base.title }}</h5>
+
+            <p class="item-hint">
+              Сумма цифр: {{ birth_year.sum }} ·
+              Базовый архетип: {{ birth_year.reduced }}
+            </p>
+
+            <p class="item-hint">
+              Числовая запись: {{ birth_year.notation }}
+            </p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Смысл года</h5>
+            <p>{{ birth_year.base.essence }}</p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Проявление</h5>
+            <p>{{ birth_year.base.manifestation }}</p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Сильная сторона</h5>
+            <p>{{ birth_year.base.strength }}</p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Теневая сторона</h5>
+            <p>{{ birth_year.base.shadow }}</p>
+          </div>
+
+        {% else %}
+          <p>Данные числа года рождения отсутствуют.</p>
+        {% endif %}
+
       </div>
     </details>
 
@@ -299,15 +435,108 @@
     <details class="acc" name="portrait">
       <summary>Число жизненного пути</summary>
       <div class="acc-body">
-        <p>Интерпретация будет добавлена после разработки соответствующей методики.</p>
+
+        {% if life_path and life_path.base %}
+
+          <div class="birth-day-heading">
+            <div class="birth-day-notation">
+              {{ life_path.notation }}
+            </div>
+
+            <h5>{{ life_path.base.title }}</h5>
+
+            <p class="item-hint">
+              Дата рождения: {{ life_path.original }}
+            </p>
+
+            <p class="item-hint">
+              Сумма цифр: {{ life_path.sum }} ·
+              Базовый архетип: {{ life_path.reduced }}
+            </p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Смысл жизненного пути</h5>
+            <p>{{ life_path.base.essence }}</p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Проявление</h5>
+            <p>{{ life_path.base.manifestation }}</p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Сильная сторона</h5>
+            <p>{{ life_path.base.strength }}</p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Теневая сторона</h5>
+            <p>{{ life_path.base.shadow }}</p>
+          </div>
+
+        {% else %}
+          <p>Данные числа жизненного пути отсутствуют.</p>
+        {% endif %}
+
       </div>
     </details>
 
-    <!-- 6. Энергетический вампиризм -->
+    <!-- 6. Энергетический обмен -->
     <details class="acc" name="portrait">
-      <summary>Энергетический вампиризм</summary>
+      <summary>Энергетический обмен</summary>
       <div class="acc-body">
-        <p>Интерпретация будет добавлена после разработки соответствующей методики.</p>
+
+        {% if energy_exchange %}
+
+          <div class="birth-day-heading">
+            <div class="birth-day-notation">
+              {{ energy_exchange.notation }}
+            </div>
+
+            <h5>{{ energy_exchange.title }}</h5>
+
+            <p class="item-hint">
+              Количество двоек в психоматрице:
+              {{ energy_exchange.count }}
+            </p>
+
+            <p class="item-hint">
+              Классификация: {{ energy_exchange.classification }}
+            </p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Смысл показателя</h5>
+            <p>{{ energy_exchange.essence }}</p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Проявление</h5>
+            <p>{{ energy_exchange.manifestation }}</p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Сильная сторона</h5>
+            <p>{{ energy_exchange.strength }}</p>
+          </div>
+
+          <div class="birth-day-section">
+            <h5>Теневая сторона</h5>
+            <p>{{ energy_exchange.shadow }}</p>
+          </div>
+
+          {% if energy_exchange.note %}
+            <div class="birth-day-section">
+              <h5>Методологическое примечание</h5>
+              <p>{{ energy_exchange.note }}</p>
+            </div>
+          {% endif %}
+
+        {% else %}
+          <p>Данные энергетического обмена отсутствуют.</p>
+        {% endif %}
+
       </div>
     </details>
 
@@ -347,23 +576,7 @@
     "empty": "пусто", "partial": "частично", "complete": "полно"
   } %}
 
-  <!-- Оглавление -->
-  <nav class="toc">
-    <p class="toc-title">Оглавление</p>
-    <ol class="toc-list">
-      <li><a href="#acc-1" data-acc="acc-1">Дата рождения и рабочие числа</a></li>
-      <li><a href="#acc-3" data-acc="acc-3">Линии (8)</a></li>
-      <li><a href="#acc-4" data-acc="acc-4">Плоскости</a></li>
-      <li><a href="#acc-5" data-acc="acc-5">Доминанты</a></li>
-      <li><a href="#acc-6" data-acc="acc-6">Пустые позиции</a></li>
-      <li><a href="#acc-7" data-acc="acc-7">Конфликты</a></li>
-      <li><a href="#acc-8" data-acc="acc-8">Кармические показатели</a></li>
-      <li><a href="#acc-9" data-acc="acc-9">Захваты</a></li>
-      <li><a href="#acc-10" data-acc="acc-10">Компенсационные переходы</a></li>
-      <li><a href="#acc-11" data-acc="acc-11">Ло-Шу</a></li>
-      <li><a href="#acc-12" data-acc="acc-12">Временные показатели</a></li>
-    </ol>
-  </nav>
+
 
   {# 1. Дата рождения и рабочие числа #}
   <details class="acc" id="acc-1" name="passport" open>
@@ -574,29 +787,49 @@
 </div>
 
 
+
+
 <!-- Таб 4: Легенда -->
 <div id="content-legend" hidden>
   <h4>Легенда</h4>
 
   {% if legend and legend.text %}
-    <p class="item-hint">Единый аналитический текст, созданный по расчётным данным этого паспорта.</p>
+
+    <p class="item-hint">
+      Перед вами целостная интерпретация числовой структуры даты рождения.
+      Отдельные показатели, линии и взаимосвязи объединены в единое
+      повествование, позволяющее увидеть не только отдельные качества,
+      но и их взаимодействие.
+    </p>
+
     <div class="legend-text">{{ legend.text }}</div>
 
-    <form method="post" action="{{ url_for('generate_legend', passport_id=passport_id) }}" class="legend-form">
-      <button type="submit" class="scroll-button">Создать заново</button>
-    </form>
   {% else %}
-    <p>Легенда пока не создана.</p>
-    <p class="item-hint">
-      Нажмите кнопку ниже, чтобы сформировать единый аналитический текст
-      по этому расчёту. Генерация выполняется по вашему запросу, результат
-      сохраняется и открывается без повторного обращения.
+
+    <p>
+      Паспорт представляет числовую структуру в виде отдельных показателей.
+      Легенда соединяет их в единое повествование, раскрывая взаимосвязи,
+      внутренние противоречия, ведущие тенденции и возможные направления
+      развития.
     </p>
-    <form method="post" action="{{ url_for('generate_legend', passport_id=passport_id) }}" class="legend-form">
+
+    <p class="item-hint">
+      Создание Легенды выполняется по вашему запросу. Сформированный текст
+      сохраняется в паспорте и остаётся доступным при последующих обращениях
+      без повторной генерации.
+    </p>
+
+    <form
+      method="post"
+      action="{{ url_for('generate_legend', passport_id=passport_id) }}"
+      class="legend-form"
+    >
       <button type="submit" class="scroll-button">Создать Легенду</button>
     </form>
+
   {% endif %}
 </div>
+
 
 
 <!-- Данные для Popup -->
@@ -790,6 +1023,9 @@
 
   // 6. СОСТОЯНИЕ ГЕНЕРАЦИИ ЛЕГЕНДЫ
 
+  const legendLoading = document.getElementById('legendLoading');
+  let legendSubmitting = false;
+
   document.addEventListener('submit', event => {
     const form = event.target;
 
@@ -800,11 +1036,26 @@
       return;
     }
 
+    // Защита от повторной отправки
+    if (legendSubmitting) {
+      event.preventDefault();
+      return;
+    }
+
+    legendSubmitting = true;
+
+    // Блокируем кнопку
     const button = form.querySelector('button[type="submit"]');
 
     if (button) {
       button.disabled = true;
-      button.textContent = 'Генерация…';
+      button.textContent = 'Подготовка…';
+    }
+
+    // Показываем экран ожидания
+    if (legendLoading) {
+      legendLoading.hidden = false;
+      document.body.classList.add('legend-generating');
     }
   });
 
