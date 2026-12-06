@@ -51,7 +51,40 @@ def interpret_birth_day(day: int) -> dict:
         "base": base,
         "compound": compound,
     }
+def birth_month_number(month: int) -> dict:
+    """Число месяца рождения: исходное значение и цифровое сведение."""
+    if not 1 <= month <= 12:
+        raise ValueError("Месяц рождения должен быть от 1 до 12")
 
+    reduced = month
+
+    while reduced > 9:
+        reduced = sum(int(c) for c in str(reduced))
+
+    return {
+        "original": month,
+        "reduced": reduced,
+    }
+def interpret_birth_month(month: int) -> dict:
+    """Интерпретация месяца рождения: составное число и базовый архетип."""
+    number = birth_month_number(month)
+
+    original = number["original"]
+    reduced = number["reduced"]
+
+    base = _INTERP["birth_month"]["base"][str(reduced)]
+
+    compound = None
+    if original > 9:
+        compound = _INTERP["birth_month"]["compound"][str(original)]
+
+    return {
+        "original": original,
+        "reduced": reduced,
+        "notation": f"{original}/{reduced}",
+        "base": base,
+        "compound": compound,
+    }    
 def build_matrix(day: int, month: int, year: int) -> dict[str, int]:
     all_digits = [int(c) for c in f"{day:02d}{month:02d}{year:04d}"]
     for n in working_numbers(day, month, year):
@@ -106,6 +139,90 @@ def interpret_lines(matrix: dict[str, int]) -> list[dict]:
             "symbol_text": entry["symbol_text"],
         })
     return result
+def birth_year_number(year: int) -> dict:
+    """Число года рождения: календарный год, сумма цифр и цифровое сведение."""
+    if not 1 <= year <= 9999:
+        raise ValueError("Год рождения должен быть от 1 до 9999")
+
+    total = sum(int(c) for c in str(year))
+
+    reduced = total
+    while reduced > 9:
+        reduced = sum(int(c) for c in str(reduced))
+
+    return {
+        "original": year,
+        "sum": total,
+        "reduced": reduced,
+    }
+def interpret_birth_year(year: int) -> dict:
+    """Интерпретация года рождения через базовый архетип."""
+    number = birth_year_number(year)
+
+    original = number["original"]
+    total = number["sum"]
+    reduced = number["reduced"]
+
+    base = _INTERP["birth_year"]["base"][str(reduced)]
+
+    return {
+        "original": original,
+        "sum": total,
+        "reduced": reduced,
+        "notation": f"{total}/{reduced}",
+        "base": base,
+    }
+def life_path_number(birthdate) -> dict:
+    """Число жизненного пути: сумма цифр полной даты рождения."""
+    digits = birthdate.strftime("%Y%m%d")
+
+    total = sum(int(digit) for digit in digits)
+
+    reduced = total
+    while reduced > 9:
+        reduced = sum(int(c) for c in str(reduced))
+
+    return {
+        "original": birthdate.isoformat(),
+        "sum": total,
+        "reduced": reduced,
+    }
+def interpret_life_path(birthdate) -> dict:
+    """Интерпретация жизненного пути через базовый архетип."""
+    number = life_path_number(birthdate)
+
+    original = number["original"]
+    total = number["sum"]
+    reduced = number["reduced"]
+
+    base = _INTERP["life_path"]["base"][str(reduced)]
+
+    return {
+        "original": original,
+        "sum": total,
+        "reduced": reduced,
+        "notation": f"{total}/{reduced}",
+        "base": base,
+    }
+def interpret_energy_exchange(matrix: dict) -> dict:
+    """Интерпретация энергетического обмена по количеству двоек."""
+
+    count = int(matrix.get("2", 0))
+
+    if count < 0:
+        raise ValueError("Количество двоек не может быть отрицательным")
+
+    if count >= 4:
+        level_key = "4_plus"
+    else:
+        level_key = str(count)
+
+    level = _INTERP["energy_exchange"]["levels"][level_key]
+
+    return {
+        "count": count,
+        **level,
+    }
 def personal_year(birthdate, current_year: int) -> int:
     """Персональный год: день + месяц + текущий год, свёрнутые до 1–9."""
     total = (
