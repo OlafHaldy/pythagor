@@ -1,0 +1,181 @@
+
+{% extends "base.html" %}
+{% block body_class %}noreg-result-page{% endblock %}
+{% block title %}Результат — Психоматрица{% endblock %}
+
+{% block content %}
+<div class="spread">
+
+  <!-- ЛЕВАЯ КОЛОНКА -->
+  <div class="scroll-left">
+    <h1 class="scroll-title">Психоматрица</h1>
+    <p class="scroll-subtitle">
+      {{ birthdate.strftime('%d.%m.%Y') }}
+    </p>
+
+    <p>Три числа даты рождения</p>
+
+    <div>
+      <p>День: <strong>{{ birth_day.notation }}</strong></p>
+      <p>Месяц: <strong>{{ birth_month.notation }}</strong></p>
+      <p>Год: <strong>{{ birth_year.notation }}</strong></p>
+    </div>
+
+    <a class="scroll-button new-calculation"
+       href="{{ url_for('index') }}">
+      Другой расчёт
+    </a>
+  </div>
+
+  <!-- ПРАВАЯ КОЛОНКА -->
+  <div class="scroll-right">
+    <div class="scroll-content">
+      <div class="scroll-content-inner">
+
+        <h4>Интерпретация даты рождения</h4>
+
+        <div class="portrait-accordions">
+
+          <!-- ДЕНЬ -->
+          <details class="acc" name="guest-portrait">
+            <summary>
+              День рождения — {{ birth_day.base.title }}
+            </summary>
+
+            <div class="acc-body">
+
+              <div class="birth-day-heading">
+                <div class="birth-day-notation">
+                  {{ birth_day.notation }}
+                </div>
+                <h5>{{ birth_day.base.title }}</h5>
+              </div>
+
+              <div class="birth-day-section">
+                <h5>Смысл числа</h5>
+                <p>{{ birth_day.base.essence }}</p>
+              </div>
+
+              <div class="birth-day-section">
+                <h5>Проявление</h5>
+                <p>{{ birth_day.base.manifestation }}</p>
+              </div>
+
+              <div class="birth-day-section">
+                <h5>Сильная сторона</h5>
+                <p>{{ birth_day.base.strength }}</p>
+              </div>
+
+              <div class="birth-day-section">
+                <h5>Теневая сторона</h5>
+                <p>{{ birth_day.base.shadow }}</p>
+              </div>
+
+              {% if birth_day.compound %}
+                <div class="birth-day-section">
+                  <h5>Составное число — {{ birth_day.compound.title }}</h5>
+                  <p>{{ birth_day.compound.composition }}</p>
+                </div>
+
+                <div class="birth-day-section">
+                  <h5>Проявление составного числа</h5>
+                  <p>{{ birth_day.compound.manifestation }}</p>
+                </div>
+
+                <div class="birth-day-section">
+                  <h5>Сильная сторона</h5>
+                  <p>{{ birth_day.compound.strength }}</p>
+                </div>
+
+                <div class="birth-day-section">
+                  <h5>Теневая сторона</h5>
+                  <p>{{ birth_day.compound.shadow }}</p>
+                </div>
+              {% endif %}
+
+            </div>
+          </details>
+
+          <!-- МЕСЯЦ -->
+          <details class="acc" name="guest-portrait">
+            <summary>
+              Месяц рождения — {{ birth_month.base.title }}
+            </summary>
+
+            <div class="acc-body">
+
+              <div class="birth-day-heading">
+                <div class="birth-day-notation">
+                  {{ birth_month.notation }}
+                </div>
+                <h5>{{ birth_month.base.title }}</h5>
+              </div>
+
+              <div class="birth-day-section">
+                <h5>Смысл числа</h5>
+                <p>{{ birth_month.base.essence }}</p>
+              </div>
+
+              <div class="birth-day-section">
+                <h5>Проявление</h5>
+                <p>{{ birth_month.base.manifestation }}</p>
+              </div>
+
+              <div class="birth-day-section">
+                <h5>Сильная сторона</h5>
+                <p>{{ birth_month.base.strength }}</p>
+              </div>
+
+              <div class="birth-day-section">
+                <h5>Теневая сторона</h5>
+                <p>{{ birth_month.base.shadow }}</p>
+              </div>
+
+            </div>
+          </details>
+
+          <!-- ГОД -->
+          <details class="acc" name="guest-portrait">
+            <summary>
+              Год рождения — {{ birth_year.base.title }}
+            </summary>
+
+            <div class="acc-body">
+
+              <div class="birth-day-heading">
+                <div class="birth-day-notation">
+                  {{ birth_year.original }}
+                </div>
+                <h5>{{ birth_year.base.title }}</h5>
+              </div>
+
+              <div class="birth-day-section">
+                <h5>Смысл года</h5>
+                <p>{{ birth_year.base.essence }}</p>
+              </div>
+
+              <div class="birth-day-section">
+                <h5>Проявление</h5>
+                <p>{{ birth_year.base.manifestation }}</p>
+              </div>
+
+              <div class="birth-day-section">
+                <h5>Сильная сторона</h5>
+                <p>{{ birth_year.base.strength }}</p>
+              </div>
+
+              <div class="birth-day-section">
+                <h5>Теневая сторона</h5>
+                <p>{{ birth_year.base.shadow }}</p>
+              </div>
+
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

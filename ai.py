@@ -93,7 +93,7 @@ def _call_openai_compatible(
             {"role": "user", "content": prompt}
         ],
         "temperature": 0.7,
-        "max_tokens": 2200,
+        "max_completion_tokens": 8000,
     }
 
     if extra_payload:

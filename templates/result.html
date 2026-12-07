@@ -824,6 +824,7 @@
       action="{{ url_for('generate_legend', passport_id=passport_id) }}"
       class="legend-form"
     >
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <button type="submit" class="scroll-button">Создать Легенду</button>
     </form>
 

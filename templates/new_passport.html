@@ -1,0 +1,47 @@
+
+{% extends "base.html" %}
+
+{% block title %}Новый паспорт — Квадрат Пифагора{% endblock %}
+
+{% block content %}
+<div class="spread landing">
+  <div class="scroll-left">
+    <h1 class="scroll-title">Новый паспорт</h1>
+    <p class="scroll-subtitle">Создание личного исследования</p>
+
+    <form class="scroll-form" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <input
+        type="text"
+        name="title"
+        class="scroll-input"
+        placeholder="Название паспорта"
+        maxlength="150"
+        required
+      >
+
+      <input
+        type="date"
+        name="birthdate"
+        class="scroll-input"
+        required
+        min="1900-01-01"
+        max="{{ today.isoformat() }}"
+      >
+
+      <button type="submit" class="scroll-button">
+        Рассчитать и сохранить
+      </button>
+    </form>
+
+    {% if error %}
+      <p class="scroll-error">{{ error }}</p>
+    {% endif %}
+
+    <p class="scroll-subtitle">
+      <a href="{{ url_for('dashboard') }}">Вернуться в личное пространство</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

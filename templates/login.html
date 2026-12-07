@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Вход — Квадрат Пифагора{% endblock %}
+
+{% block content %}
+<div class="spread landing">
+  <div class="scroll-left">
+    <h1 class="scroll-title">Личное пространство</h1>
+    <p class="scroll-subtitle">Вход в учётную запись</p>
+
+    <form class="scroll-form" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <input
+        type="email"
+        name="email"
+        class="scroll-input"
+        placeholder="Электронная почта"
+        autocomplete="email"
+        required
+      >
+
+      <input
+        type="password"
+        name="password"
+        class="scroll-input"
+        placeholder="Пароль"
+        autocomplete="current-password"
+        required
+      >
+
+      <button type="submit" class="scroll-button">
+        Войти
+      </button>
+    </form>
+
+    {% if error %}
+      <p class="scroll-error">{{ error }}</p>
+    {% endif %}
+
+    <p class="scroll-subtitle">
+      Ещё нет аккаунта?
+      <a href="{{ url_for('register') }}">Зарегистрироваться</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

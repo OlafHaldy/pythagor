@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Мои паспорта — Квадрат Пифагора{% endblock %}
+{% block body_class %}account-page{% endblock %}
+
+{% block content %}
+<main class="account-shell">
+
+  <header class="account-header">
+    <div>
+      <p class="account-eyebrow">PYTHAGOR · КОЛЛЕКЦИЯ</p>
+      <h1 class="account-title">Мои паспорта</h1>
+      <p class="account-description">
+        Сохранённые исследования и их история.
+      </p>
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="account-back">
+      ← Личное пространство
+    </a>
+  </header>
+
+  <div class="account-collection-actions">
+    <a href="{{ url_for('new_passport') }}" class="account-create">
+      + Создать паспорт
+    </a>
+    <span class="account-total">
+      Всего: {{ passports|length }}
+    </span>
+  </div>
+
+  {% if passports %}
+    <section class="account-passport-grid">
+      {% for passport in passports %}
+        <a
+          href="{{ url_for('passport_view', passport_id=passport.id) }}"
+          class="account-passport"
+        >
+          <span class="account-card-number">ИССЛЕДОВАНИЕ</span>
+          <h2>{{ passport.title }}</h2>
+          <p>
+            Дата рождения:
+            {{ passport.birthdate.strftime('%d.%m.%Y') }}
+          </p>
+          <span class="account-card-footer">
+            Открыть паспорт →
+          </span>
+        </a>
+      {% endfor %}
+    </section>
+  {% else %}
+    <section class="account-empty">
+      <span class="account-empty-symbol">✧</span>
+      <h2>Коллекция пока пуста</h2>
+      <p>
+        Здесь будут храниться ваши исследования.
+        Создайте первый паспорт, чтобы начать.
+      </p>
+      <a href="{{ url_for('new_passport') }}" class="account-create">
+        Создать первый паспорт
+      </a>
+    </section>
+  {% endif %}
+
+  <footer class="account-footer">
+    <span>Квадрат Пифагора</span>
+    <span>Порядок обретает форму</span>
+  </footer>
+
+</main>
+{% endblock %}

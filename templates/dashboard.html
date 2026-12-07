@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Личное пространство — Квадрат Пифагора{% endblock %}
+{% block body_class %}account-page{% endblock %}
+
+{% block content %}
+<main class="account-shell">
+
+  <header class="account-header">
+    <div>
+      <p class="account-eyebrow">PYTHAGOR · ЛИЧНЫЙ КАБИНЕТ</p>
+      <h1 class="account-title">Личное пространство</h1>
+      <p class="account-description">
+        Пространство ваших исследований и открытий.
+      </p>
+    </div>
+
+    <form method="POST" action="{{ url_for('logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="account-logout">Выйти</button>
+    </form>
+  </header>
+
+  <section class="account-grid">
+
+    <a href="{{ url_for('passports') }}" class="account-card">
+      <span class="account-card-number">01</span>
+      <h2>Мои паспорта</h2>
+      <p>
+        Коллекция сохранённых исследований и доступ к их истории.
+      </p>
+      <span class="account-card-footer">
+        Открыть коллекцию →
+      </span>
+      <span class="account-card-count">
+        {{ passports|length }}
+      </span>
+    </a>
+
+    <a href="{{ url_for('new_passport') }}" class="account-card">
+      <span class="account-card-number">02</span>
+      <h2>Новое исследование</h2>
+      <p>
+        Создать паспорт и приступить к исследованию психоматрицы.
+      </p>
+      <span class="account-card-footer">
+        Создать паспорт →
+      </span>
+      <span class="account-card-symbol">+</span>
+    </a>
+
+  </section>
+
+  <footer class="account-footer">
+    <span>Квадрат Пифагора</span>
+    <span>Порядок обретает форму</span>
+  </footer>
+
+</main>
+{% endblock %}

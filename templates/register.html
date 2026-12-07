@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — Квадрат Пифагора{% endblock %}
+
+{% block content %}
+<div class="spread landing">
+  <div class="scroll-left">
+    <h1 class="scroll-title">Личное пространство</h1>
+    <p class="scroll-subtitle">Создание учётной записи</p>
+
+    <form class="scroll-form" method="POST">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <input
+        type="email"
+        name="email"
+        class="scroll-input"
+        placeholder="Электронная почта"
+        autocomplete="email"
+        required
+      >
+
+      <input
+        type="password"
+        name="password"
+        class="scroll-input"
+        placeholder="Пароль"
+        autocomplete="new-password"
+        minlength="8"
+        required
+      >
+
+      <input
+        type="password"
+        name="password_confirm"
+        class="scroll-input"
+        placeholder="Повторите пароль"
+        autocomplete="new-password"
+        minlength="8"
+        required
+      >
+
+      <button type="submit" class="scroll-button">
+        Создать аккаунт
+      </button>
+    </form>
+
+    {% if error %}
+      <p class="scroll-error">{{ error }}</p>
+    {% endif %}
+
+    <p class="scroll-subtitle">
+      Уже есть аккаунт?
+      <a href="{{ url_for('login') }}">Войти</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

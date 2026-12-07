@@ -1,7 +1,14 @@
+
 import os
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 
 from flask import Flask, flash, redirect, render_template, request, url_for
+from flask_login import login_user, logout_user, login_required, current_user
+from sqlalchemy.exc import IntegrityError
+from werkzeug.security import generate_password_hash, check_password_hash
+
+from extensions import db, login_manager, csrf, migrate
+from models import User, Passport, Generation, Legend
 
 from facts import build_facts
 from calculation import build_calculation_data
@@ -25,7 +32,172 @@ from numerology import (
 
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("PYTHAGOR_SECRET_KEY", "pythagor-dev-secret")
+
+# Секретный ключ: локальный резерв допустим только для разработки.
+secret_key = os.environ.get("PYTHAGOR_SECRET_KEY")
+is_production = (
+    os.environ.get("RENDER") == "true"
+    or os.environ.get("FLASK_ENV") == "production"
+)
+
+if not secret_key:
+    if is_production:
+        raise RuntimeError("В production необходимо задать PYTHAGOR_SECRET_KEY")
+    secret_key = "pythagor-local-development-key"
+
+app.config["SECRET_KEY"] = secret_key
+
+# PostgreSQL на Render, SQLite локально.
+database_url = os.environ.get("DATABASE_URL")
+
+if database_url:
+    if database_url.startswith("postgres://"):
+        database_url = database_url.replace(
+            "postgres://", "postgresql+psycopg://", 1
+        )
+    elif database_url.startswith("postgresql://"):
+        database_url = database_url.replace(
+            "postgresql://", "postgresql+psycopg://", 1
+        )
+else:
+    os.makedirs(app.instance_path, exist_ok=True)
+    database_url = "sqlite:///" + os.path.join(
+        app.instance_path, "pythagor.db"
+    ).replace("\\", "/")
+
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+# Подключаем расширения.
+db.init_app(app)
+login_manager.init_app(app)
+csrf.init_app(app)
+migrate.init_app(app, db)
+
+login_manager.login_view = "login"
+
+
+@login_manager.user_loader
+def load_user(user_id):
+    return db.session.get(User, user_id)
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+        password_confirm = request.form.get("password_confirm", "")
+
+        if not email or len(email) > 255:
+            return render_template(
+                "register.html",
+                error="Введите корректный адрес электронной почты.",
+            ), 400
+
+        if len(password) < 8:
+            return render_template(
+                "register.html",
+                error="Пароль должен содержать не менее 8 символов.",
+            ), 400
+
+        if len(password) > 128:
+            return render_template(
+                "register.html",
+                error="Пароль слишком длинный.",
+            ), 400
+
+        if password != password_confirm:
+            return render_template(
+                "register.html",
+                error="Пароли не совпадают.",
+            ), 400
+
+        if User.query.filter_by(email=email).first():
+            return render_template(
+                "register.html",
+                error="Аккаунт с такой почтой уже существует.",
+            ), 409
+
+        user = User(
+            email=email,
+            password_hash=generate_password_hash(password),
+        )
+
+        try:
+            db.session.add(user)
+            db.session.commit()
+        except IntegrityError:
+            db.session.rollback()
+            return render_template(
+                "register.html",
+                error="Аккаунт с такой почтой уже существует.",
+            ), 409
+
+        login_user(user)
+        flash("Аккаунт создан. Добро пожаловать!", "success")
+        return redirect(url_for("dashboard"))
+
+    return render_template("register.html")
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        email = request.form.get("email", "").strip().lower()
+        password = request.form.get("password", "")
+
+        user = User.query.filter_by(email=email).first()
+
+        if (
+            user is None
+            or not user.is_active
+            or not check_password_hash(user.password_hash, password)
+        ):
+            return render_template(
+                "login.html",
+                error="Неверная почта или пароль.",
+            ), 401
+
+        login_user(user)
+        flash("Вы вошли в личное пространство.", "success")
+        return redirect(url_for("dashboard"))
+
+    return render_template("login.html")
+
+
+@app.route("/logout", methods=["POST"])
+@login_required
+def logout():
+    logout_user()
+    flash("Вы вышли из аккаунта.", "success")
+    return redirect(url_for("login"))
+@app.route("/dashboard")
+@login_required
+def dashboard():
+    passports = (
+        Passport.query
+        .filter_by(user_id=current_user.id)
+        .order_by(Passport.created_at.desc())
+        .all()
+    )
+
+    return render_template(
+        "dashboard.html",
+        passports=passports,
+    )
+@app.route("/passports")
+@login_required
+def passports():
+    passport_list = (
+        Passport.query
+        .filter_by(user_id=current_user.id)
+        .order_by(Passport.created_at.desc())
+        .all()
+    )
+
+    return render_template(
+        "passports.html",
+        passports=passport_list,
+    )
 
 
 def _parse_birthdate(value):
@@ -102,16 +274,69 @@ def healthz():
     return "ok"
 
 
-@app.route("/", methods=["GET", "POST"])
+@app.route("/")
 def index():
+    if current_user.is_authenticated:
+        return redirect(url_for("dashboard"))
+
+    return render_template(
+        "index.html",
+        today=date.today(),
+    )
+
+
+@app.route("/result", methods=["POST"])
+def guest_result():
+    if current_user.is_authenticated:
+        return redirect(url_for("dashboard"))
+
+    birthdate = _parse_birthdate(
+        request.form.get("birthdate", "")
+    )
+
+    if birthdate is None:
+        return (
+            render_template(
+                "index.html",
+                today=date.today(),
+                error="Укажите корректную дату рождения.",
+            ),
+            400,
+        )
+
+    birth_day = interpret_birth_day(birthdate.day)
+    birth_month = interpret_birth_month(birthdate.month)
+    birth_year = interpret_birth_year(birthdate.year)
+
+    return render_template(
+        "guest_result.html",
+        birthdate=birthdate,
+        birth_day=birth_day,
+        birth_month=birth_month,
+        birth_year=birth_year,
+    )
+@app.route("/passport/new", methods=["GET", "POST"])
+@login_required
+def new_passport():
+    today = date.today()
+
     if request.method == "POST":
+        title = request.form.get("title", "").strip()
         birthdate = _parse_birthdate(request.form.get("birthdate", ""))
 
+        if not title or len(title) > 150:
+            return render_template(
+                "new_passport.html",
+                today=today,
+                error="Введите название паспорта (не более 150 символов).",
+            ), 400
+
         if birthdate is None:
-            return (
-                render_template("index.html", error="Введите корректную дату рождения"),
-                400,
-            )
+            return render_template(
+                "new_passport.html",
+                today=today,
+                error="Введите корректную дату рождения.",
+            ), 400
 
         y, m, d = birthdate.year, birthdate.month, birthdate.day
 
@@ -125,7 +350,7 @@ def index():
             lines_data,
             digits_data,
             birthdate=birthdate,
-            current_year=date.today().year,
+            current_year=today.year,
         )
 
         calculation_data = build_calculation_data(
@@ -134,12 +359,11 @@ def index():
             lines=lines_data,
             digits=digits_data,
             working_numbers=wn,
-            current_year=date.today().year,
+            current_year=today.year,
         )
 
         author_interpretations = load_interpretations()["interpretations"]["author"]
 
-        # Данные для отрисовки страницы без повторного расчёта при открытии.
         view = {
             "birthdate": birthdate.isoformat(),
             "working_numbers": list(wn),
@@ -155,87 +379,204 @@ def index():
             "temporal": build_temporal_block(facts),
         }
 
-        passport_id = create_passport(view, author_interpretations, calculation_data)
+        passport = Passport(
+            user_id=current_user.id,
+            title=title,
+            birthdate=birthdate,
+            view_data=view,
+            calculation_data=calculation_data,
+            author_interpretations=author_interpretations,
+        )
 
-        # PRG: после создания перенаправляем на открытие паспорта,
-        # чтобы обновление страницы не запускало расчёт заново.
-        return redirect(url_for("passport_view", passport_id=passport_id))
+        db.session.add(passport)
+        db.session.commit()
 
-    return render_template("index.html")
+        return redirect(
+            url_for("passport_view", passport_id=passport.id)
+        )
+
+    return render_template("new_passport.html", today=today)
 
 
 @app.route("/passport/<passport_id>")
+@login_required
 def passport_view(passport_id):
-    record = get_passport(passport_id)
+    passport = Passport.query.filter_by(
+        id=passport_id,
+        user_id=current_user.id,
+    ).first()
 
-    if record is None:
+    if passport is None:
         return (
             render_template("index.html", error="Паспорт не найден"),
             404,
         )
+
+    # Берём последнюю сохранённую версию Легенды.
+    legend = passport.legends[-1] if passport.legends else None
+
+    # Адаптируем ORM-модель к формату,
+    # который уже ожидает функция _template_context().
+    record = {
+        "id": passport.id,
+        "view": passport.view_data,
+        "calculation_data": passport.calculation_data,
+        "author_interpretations": passport.author_interpretations,
+        "legend": legend,
+    }
 
     context = _template_context(record)
     return render_template("result.html", **context)
 
-
 @app.route("/passport/<passport_id>/legend", methods=["POST"])
+@login_required
 def generate_legend(passport_id):
-    record = get_passport(passport_id)
+    # Ищем паспорт только среди паспортов текущего пользователя.
+    passport = Passport.query.filter_by(
+        id=passport_id,
+        user_id=current_user.id,
+    ).first()
 
-    if record is None:
-        return (
-            render_template("index.html", error="Паспорт не найден"),
-            404,
-        )
+    if passport is None:
+        flash("Паспорт не найден или недоступен.", "error")
+        return redirect(url_for("dashboard"))
 
-    calculation_data = record.get("calculation_data")
+    calculation_data = passport.calculation_data
     interpretations = (
-        record.get("author_interpretations")
+        passport.author_interpretations
         or load_interpretations()["interpretations"]["author"]
     )
 
     if not calculation_data:
-        flash("Для этого паспорта нет расчётных данных — генерация недоступна.", "error")
+        flash(
+            "Для этого паспорта нет расчётных данных — генерация недоступна.",
+            "error",
+        )
         return redirect(url_for("passport_view", passport_id=passport_id))
 
+    # Сначала регистрируем попытку генерации в БД.
+    generation = Generation(
+        user_id=current_user.id,
+        passport_id=passport.id,
+        status="pending",
+    )
+
+    db.session.add(generation)
+
+    try:
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        flash(
+            "У вас уже выполняется генерация Легенды. "
+            "Дождитесь её завершения.",
+            "error",
+        )
+        return redirect(url_for("passport_view", passport_id=passport_id))
+
+    # Обращаемся к ИИ только после сохранения pending.
     try:
         prompt = build_square_prompt(calculation_data, interpretations)
         text, meta = generate_with_meta(prompt)
+
     except AIError as error:
-        # Техническая причина остаётся в серверном журнале.
         app.logger.exception("Не удалось создать Легенду: %s", error)
 
-        # Посетителю показываем литературное сообщение.
+        generation.status = "failed"
+        generation.error = type(error).__name__
+        generation.finished_at = datetime.now(timezone.utc)
+        db.session.commit()
+
         flash(
             "Сочинитель увлёкся новым романом… "
             "Похоже, автор отвлёкся от вашей Легенды и погрузился в другую историю. "
-            "Не будем его торопить. Попробуйте заглянуть немного позже. "
-            "Даже у вдохновения бывают свои сюжеты.",
+            "Попробуйте заглянуть немного позже.",
+            "error",
+        )
+        return redirect(url_for("passport_view", passport_id=passport_id))
+
+    except Exception as error:
+        app.logger.exception("Непредвиденная ошибка генерации Легенды: %s", error)
+
+        generation.status = "failed"
+        generation.error = type(error).__name__
+        generation.finished_at = datetime.now(timezone.utc)
+        db.session.commit()
+
+        flash(
+            "Во время создания Легенды произошла техническая ошибка.",
             "error",
         )
         return redirect(url_for("passport_view", passport_id=passport_id))
 
     if not text or not text.strip():
-        flash("Провайдер вернул пустой ответ — Легенда не обновлена.", "error")
+        generation.status = "failed"
+        generation.error = "empty_response"
+        generation.finished_at = datetime.now(timezone.utc)
+        db.session.commit()
+
+        flash(
+            "Провайдер вернул пустой ответ — Легенда не обновлена.",
+            "error",
+        )
         return redirect(url_for("passport_view", passport_id=passport_id))
 
-    saved = save_legend(
-        passport_id,
-        text,
-        provider=meta.get("provider"),
-        model=meta.get("model"),
+    # Определяем следующую версию Легенды.
+    latest_version = (
+        db.session.query(db.func.max(Legend.version))
+        .filter_by(passport_id=passport.id)
+        .scalar()
+        or 0
     )
 
-    if not saved:
+    meta = meta or {}
+    provider = meta.get("provider")
+    model = meta.get("model")
+
+    # Успешная генерация и новая версия сохраняются одной транзакцией.
+    generation.status = "success"
+    generation.finished_at = datetime.now(timezone.utc)
+    generation.provider = provider
+    generation.model = model
+
+    legend = Legend(
+        passport_id=passport.id,
+        generation_id=generation.id,
+        version=latest_version + 1,
+        text=text.strip(),
+        provider=provider,
+        model=model,
+    )
+
+    db.session.add(legend)
+
+    try:
+        db.session.commit()
+    except Exception:
+        db.session.rollback()
+        app.logger.exception(
+            "Не удалось сохранить новую версию Легенды для паспорта %s",
+            passport.id,
+        )
+
+        # Если сохранение не удалось, не оставляем попытку в pending.
+        failed_generation = db.session.get(Generation, generation.id)
+
+        if failed_generation is not None:
+            failed_generation.status = "failed"
+            failed_generation.error = "legend_persistence_failed"
+            failed_generation.finished_at = datetime.now(timezone.utc)
+            db.session.commit()
+
         flash(
-            "Не удалось сохранить Легенду. Ранее сохранённый текст оставлен без изменений.",
+            "Не удалось сохранить Легенду. "
+            "Предыдущие версии остались без изменений.",
             "error",
         )
         return redirect(url_for("passport_view", passport_id=passport_id))
 
     flash("Легенда создана и сохранена.", "success")
     return redirect(url_for("passport_view", passport_id=passport_id))
-
 
 if __name__ == "__main__":
     app.run(debug=True)
