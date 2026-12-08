@@ -59,32 +59,45 @@
   box-sizing: border-box;
 }
 
-html, body {
+html {
+  min-height: 100%;
+  background-color: var(--color-background);
+}
+
+html,
+body {
   margin: 0;
+}
+
+body {
   padding: 40px 20px;
   min-height: 100vh;
-  background-color: var(--color-background);
-  background-image: url('img/ono.png');
-  background-size: contain;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
+
+  background-color: transparent;
+  background-image: none;
+
   font-family: var(--font-body);
   font-size: 16px;
   color: var(--color-text);
 }
 
+/* Единый слой фонового изображения */
+
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: url('img/ono.png');
+
+  background-image: var(--background-image-desktop);
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
   background-color: var(--color-background);
+
   filter: blur(10px) brightness(0.4);
+
   z-index: -1;
+  pointer-events: none;
 }
 
 /* =========================================
@@ -833,12 +846,15 @@ body::before {
 
   /* Общая геометрия */
 
-  html,
-  body {
+html,
+body {
     width: 100%;
     min-width: 0;
-    background-color: transparent;
-  }
+}
+
+html {
+    background-color: var(--color-background);
+}
 
   body {
     padding: 16px 12px;
