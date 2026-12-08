@@ -1959,4 +1959,8 @@ body.noreg-page .landing a.scroll-button {
     box-sizing: border-box;
     margin-top: 16px;
     text-align: center;
+    /* NO REG — индивидуальный цвет заголовка */
+
+body.noreg-page .scroll-title {
+    color: #b6935a;
 }
