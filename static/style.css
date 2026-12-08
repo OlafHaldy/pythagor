@@ -1966,3 +1966,35 @@ body.noreg-page .landing a.scroll-button {
 body.noreg-page .scroll-title {
     color: #b6935a;
 }
+/* =========================================
+   NO REG — РЕЗУЛЬТАТ: ЛЕВАЯ КОЛОНКА
+   ========================================= */
+
+/* Название PYTHAGOR */
+body.noreg-result-page .guest-result-title {
+    font-family: var(--font-title-main);
+    color: #65cddb;
+}
+
+/* Дата рождения */
+body.noreg-result-page .guest-result-date {
+    font-family: var(--font-body);
+    color: #e5dccb;
+}
+
+/* Три числа даты рождения */
+body.noreg-result-page .guest-result-heading {
+    font-family: var(--font-title-section);
+    color: #c5a66d;
+}
+
+/* День, месяц, год */
+body.noreg-result-page .guest-result-number {
+    font-family: var(--font-portrait-accordion);
+    color: #f4ead2;
+}
+
+/* Год — отдельный акцент */
+body.noreg-result-page .guest-result-number-year {
+    color: #b6935a;
+}

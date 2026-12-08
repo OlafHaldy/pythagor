@@ -7,25 +7,40 @@
 <div class="spread">
 
   <!-- ЛЕВАЯ КОЛОНКА -->
-  <div class="scroll-left">
-    <h1 class="scroll-title">PYTHAGOR</h1>
-    <p class="scroll-subtitle">
+<div class="scroll-left">
+
+    <h1 class="guest-result-title">PYTHAGOR</h1>
+
+    <p class="guest-result-date">
         {{ birthdate.strftime('%d.%m.%Y') }}
     </p>
 
-    <p>Три числа даты рождения</p>
+    <p class="guest-result-heading">
+        Три числа даты рождения
+    </p>
 
-    <div>
-      <p>День: <strong>{{ birth_day.notation }}</strong></p>
-      <p>Месяц: <strong>{{ birth_month.notation }}</strong></p>
-      <p>Год: <strong>{{ birth_year.notation }}</strong></p>
+    <div class="guest-result-numbers">
+
+        <p class="guest-result-number">
+            День: <strong>{{ birth_day.notation }}</strong>
+        </p>
+
+        <p class="guest-result-number">
+            Месяц: <strong>{{ birth_month.notation }}</strong>
+        </p>
+
+        <p class="guest-result-number guest-result-number-year">
+            Год: <strong>{{ birth_year.notation }}</strong>
+        </p>
+
     </div>
 
     <a class="scroll-button new-calculation"
        href="{{ url_for('index') }}">
-      Другой расчёт
+        Другой расчёт
     </a>
-  </div>
+
+</div>
 
   <!-- ПРАВАЯ КОЛОНКА -->
   <div class="scroll-right">
