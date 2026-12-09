@@ -821,8 +821,8 @@ body.noreg-result-page::before {
 /* --- Переменные фонового изображения --- */
 
 :root {
-  --background-image-desktop: url('img/ono.png');
-  --background-image-mobile: url('img/ono-mobile.jpg');
+  --background-image-desktop: url('/static/img/ono.png');
+  --background-image-mobile: url('/static/img/ono-mobile.jpg');
 }
 
 /* --- Планшеты и небольшие экраны --- */
