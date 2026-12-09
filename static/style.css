@@ -82,7 +82,7 @@ body {
   color: var(--color-text);
 }
 
-/* Единый слой фонового изображения */
+/* Единый слой фонового изображения (для всех страниц) */
 
 body::before {
   content: '';
@@ -90,15 +90,23 @@ body::before {
   inset: 0;
 
   background-image: var(--background-image-desktop);
-  background-size: contain;
+  background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   background-color: var(--color-background);
 
-  filter: blur(10px) brightness(0.4);
+  filter: blur(4px) brightness(0.72);
 
   z-index: -1;
   pointer-events: none;
+}
+
+/* FIX: гостевые страницы не используют общий фон —
+   у них собственный background-image на body */
+
+body.noreg-page::before,
+body.noreg-result-page::before {
+  content: none;
 }
 
 /* =========================================
@@ -893,6 +901,12 @@ html {
     filter: blur(2px) brightness(0.72);
     pointer-events: none;
   }
+
+  /* FIX: на мобилке гостевые тоже без общего фона */
+  body.noreg-page::before,
+  body.noreg-result-page::before {
+    content: none;
+  }
   /* Основная структура */
 
   .spread {
@@ -1648,37 +1662,27 @@ body.noreg-page {
     background-attachment: fixed;
 }
 
-body.noreg-page::before {
-    content: none;
-}
-/* NO REG — страница результата */
+/* =========================================
+   NO REG — страница результата
+   ========================================= */
+
 body.noreg-result-page {
-    background-image: url("img/noreg1.jpg");
+    background-color: #211c19;
+    background-image:
+        linear-gradient(
+            rgba(12, 10, 9, 0.48),
+            rgba(12, 10, 9, 0.48)
+        ),
+        url("img/pyfagor.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
 }
 
-body.noreg-result-page::before {
-    content: none;
-}
-/* NO REG — убираем старый общий фон */
+/* Убираем старый общий фон html для страницы результата no-reg */
 html:has(body.noreg-result-page) {
     background-image: none;
-}
-
-/* Новый фон страницы результата */
-body.noreg-result-page {
-    background-image: url("img/noreg1.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-}
-
-body.noreg-result-page::before {
-    content: none;
 }
 /* =========================================
    ЛИЧНЫЙ КАБИНЕТ — ACCOUNT
