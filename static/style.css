@@ -1998,3 +1998,322 @@ body.noreg-result-page .guest-result-number {
 body.noreg-result-page .guest-result-number-year {
     color: #b6935a;
 }
+
+/* =========================================
+   NO REG — ГОСТЕВОЙ РЕЗУЛЬТАТ
+   Новая бронзово-пергаментная палитра
+   ========================================= */
+
+@font-face {
+    font-family: "Rye";
+    src: url("fonts/Rye-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+body.noreg-result-page {
+    padding: 35px 20px;
+    color: #f4ead2;
+    font-family: Georgia, "Times New Roman", serif;
+
+    background-color: #211c19;
+    background-image:
+        linear-gradient(
+            rgba(12, 10, 9, 0.48),
+            rgba(12, 10, 9, 0.48)
+        ),
+        url("img/pyfagor.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+body.noreg-result-page::before {
+    content: none;
+}
+
+/* Общая композиция */
+
+body.noreg-result-page .spread {
+    width: min(1180px, 100%);
+    max-width: 1180px;
+    min-height: 690px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns:
+        minmax(285px, 0.78fr)
+        minmax(360px, 1.22fr);
+
+    gap: 0;
+    align-items: stretch;
+    overflow: hidden;
+
+    border: 1px solid rgba(198, 165, 107, 0.35);
+    border-radius: 14px;
+
+    background: rgba(18, 15, 14, 0.38);
+    box-shadow: 0 22px 70px rgba(0, 0, 0, 0.48);
+}
+
+/* Левая колонка */
+
+body.noreg-result-page .scroll-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    min-height: 690px;
+    padding: 54px 38px 42px;
+
+    background: rgba(25, 21, 19, 0.86);
+    border: 0;
+    border-right: 1px solid rgba(198, 165, 107, 0.35);
+    border-radius: 0;
+
+    box-shadow: none;
+    backdrop-filter: blur(3px);
+}
+
+body.noreg-result-page .guest-result-title {
+    margin: 0;
+
+    color: #b6935a;
+    font-family: "Rye", Georgia, serif;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: center;
+    letter-spacing: 0.025em;
+}
+
+body.noreg-result-page .guest-result-date {
+    margin: 18px 0 42px;
+
+    color: #e5dccb;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    line-height: 1.4;
+    text-align: center;
+    letter-spacing: 0.12em;
+}
+
+body.noreg-result-page .guest-result-heading {
+    margin: 0 0 22px;
+
+    color: #c5a66d;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+}
+
+body.noreg-result-page .guest-result-numbers {
+    display: grid;
+    gap: 15px;
+
+    color: #f4ead2;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+body.noreg-result-page .guest-result-number {
+    margin: 0;
+    color: #f4ead2;
+}
+
+body.noreg-result-page .guest-result-number-year {
+    color: #b6935a;
+}
+
+/* Кнопка нового расчёта */
+
+body.noreg-result-page .new-calculation {
+    display: block;
+    width: 100%;
+    margin: auto 0 0;
+    padding: 14px 18px;
+
+    border: 1px solid #b6935a;
+    border-radius: 5px;
+
+    color: #e5dccb;
+    background: rgba(182, 147, 90, 0.10);
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+    text-decoration: none;
+    text-transform: none;
+
+    box-shadow: none;
+    transition: background 0.2s, color 0.2s;
+}
+
+body.noreg-result-page .new-calculation:hover {
+    color: #211c19;
+    background: #b6935a;
+}
+
+/* Правая колонка */
+
+body.noreg-result-page .scroll-right {
+    min-width: 0;
+    padding: 42px clamp(22px, 4vw, 48px);
+
+    display: block;
+    background: rgba(25, 21, 19, 0.78);
+}
+
+/* Убираем старую поверхность свитка */
+
+body.noreg-result-page .scroll-content {
+    min-height: 0;
+    filter: none;
+    transform: none;
+    overflow: visible;
+}
+
+body.noreg-result-page .scroll-content-inner {
+    padding: 0;
+    background: transparent;
+    background-image: none;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+body.noreg-result-page .scroll-content-inner::before,
+body.noreg-result-page .scroll-content::after {
+    content: none;
+}
+
+/* Заголовок правой колонки */
+
+body.noreg-result-page .scroll-content-inner > h4 {
+    margin: 0 0 26px;
+
+    color: #e5dccb;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 27px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+/* Аккордеоны */
+
+body.noreg-result-page .portrait-accordions {
+    display: grid;
+    gap: 13px;
+}
+
+body.noreg-result-page .portrait-accordions .acc {
+    overflow: hidden;
+    padding: 0;
+
+    border: 1px solid rgba(198, 165, 107, 0.35);
+    border-radius: 7px;
+
+    background: rgba(12, 10, 9, 0.35);
+}
+
+body.noreg-result-page .portrait-accordions .acc summary {
+    padding: 17px 19px;
+
+    color: #c5a66d;
+    cursor: pointer;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+body.noreg-result-page .portrait-accordions .acc-body {
+    padding: 3px 20px 20px;
+
+    color: #f4ead2;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+body.noreg-result-page .birth-day-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin: 8px 0 18px;
+}
+
+body.noreg-result-page .birth-day-notation {
+    color: #b6935a;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+body.noreg-result-page .birth-day-heading h5 {
+    margin: 0;
+
+    color: #e5dccb;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+body.noreg-result-page .birth-day-section {
+    margin-top: 17px;
+}
+
+body.noreg-result-page .birth-day-section h5 {
+    margin: 0 0 5px;
+
+    color: #c5a66d;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+body.noreg-result-page .birth-day-section p {
+    margin: 0;
+
+    color: #f4ead2;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Адаптация */
+
+@media (max-width: 760px) {
+
+    body.noreg-result-page {
+        padding: 12px;
+        background-attachment: scroll;
+    }
+
+    body.noreg-result-page .spread {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    body.noreg-result-page .scroll-left {
+        min-height: 520px;
+        padding: 42px 26px 30px;
+
+        border-right: 0;
+        border-bottom: 1px solid rgba(198, 165, 107, 0.35);
+    }
+
+    body.noreg-result-page .scroll-right {
+        padding: 30px 22px;
+    }
+
+    body.noreg-result-page .scroll-content-inner > h4 {
+        font-size: 23px;
+    }
+}
