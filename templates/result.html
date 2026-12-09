@@ -478,9 +478,18 @@
             </p>
 
             <p class="item-hint">
-              Классификация: {{ energy_exchange.classification }}
+              Классификация:
+
+              {% if energy_exchange.count == 0 %}
+                <span class="energy-type-symbol energy-type-symbol--moon"
+                      aria-hidden="true">☾</span>
+              {% elif energy_exchange.count >= 4 %}
+                <span class="energy-type-symbol energy-type-symbol--sun"
+                      aria-hidden="true">☼</span>
+              {% endif %}
+
+              {{ energy_exchange.classification }}
             </p>
-          </div>
 
           <div class="birth-day-section">
             <h5>Смысл показателя</h5>
