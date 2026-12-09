@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 _INTERP = json.loads(
-    Path(__file__).with_name("interpretations.json").read_text(encoding="utf-8")
+    Path(__file__).with_name("interpretations.json").read_text(encoding="utf-8-sig")
 )
 
 
