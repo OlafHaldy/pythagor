@@ -57,7 +57,6 @@
 
     <div class="bookmarks">
       <button class="bookmark {% if default_tab == 'start' %}active{% endif %}" data-tab="start">Начало</button>
-      <button class="bookmark {% if default_tab == 'matrix' %}active{% endif %}" data-tab="matrix">Матрица</button>
       <button class="bookmark {% if default_tab == 'portrait' %}active{% endif %}" data-tab="portrait">Портрет</button>
       <button class="bookmark {% if default_tab == 'passport' %}active{% endif %}" data-tab="passport">Паспорт</button>
       <button class="bookmark {% if default_tab == 'legend' %}active{% endif %}" data-tab="legend">Легенда</button>
@@ -185,29 +184,6 @@
 
   </article>
 </div>
-
-<!-- Таб 1: Матрица -->
-<div id="content-matrix" hidden>
-  <div class="matrix-wrap">
-    <div class="matrix">
-      {% for n in ["1","4","7","2","5","8","3","6","9"] %}
-        <button
-          type="button"
-          class="cell matrix-cell {% if not matrix[n] %}empty{% endif %}"
-          data-digit="{{ n }}"
-          aria-label="Цифра {{ n }}, повторений: {{ matrix[n] }}"
-        >
-          {% if matrix[n] %}
-            {{ n * matrix[n] }}
-          {% else %}
-            —
-          {% endif %}
-        </button>
-      {% endfor %}
-    </div>
-  </div>
-
-
 
   <p class="wn">Рабочие числа: <strong>{{ wn | join(', ') }}</strong></p>
 
@@ -849,7 +825,6 @@
 
   const tabs = {
     start: document.getElementById('content-start'),
-    matrix: document.getElementById('content-matrix'),
     portrait: document.getElementById('content-portrait'),
     passport: document.getElementById('content-passport'),
     legend: document.getElementById('content-legend')

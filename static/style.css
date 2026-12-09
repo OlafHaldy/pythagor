@@ -2287,7 +2287,12 @@ body.noreg-result-page .birth-day-section p {
     line-height: 1.7;
 }
 
-/* Адаптация */
+
+/* =========================================
+   NO REG — АДАПТИВНАЯ ВЕРСИЯ
+   ========================================= */
+
+/* Планшеты и смартфоны */
 
 @media (max-width: 760px) {
 
@@ -2297,23 +2302,142 @@ body.noreg-result-page .birth-day-section p {
     }
 
     body.noreg-result-page .spread {
-        grid-template-columns: 1fr;
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
         min-height: 0;
+        border-radius: 10px;
     }
 
-    body.noreg-result-page .scroll-left {
-        min-height: 520px;
-        padding: 42px 26px 30px;
+    /* Верхняя панель */
 
-        border-right: 0;
+    body.noreg-result-page .spread .scroll-left {
+        min-height: 0;
+        padding: 36px 26px 28px;
+
+        background: rgba(25, 21, 19, 0.90);
+        border: 0;
         border-bottom: 1px solid rgba(198, 165, 107, 0.35);
+        border-radius: 0;
     }
+
+    body.noreg-result-page .guest-result-title {
+        font-size: clamp(30px, 7vw, 42px);
+    }
+
+    body.noreg-result-page .guest-result-date {
+        margin: 14px 0 30px;
+        font-size: 16px;
+    }
+
+    body.noreg-result-page .guest-result-heading {
+        margin-bottom: 16px;
+        font-size: 17px;
+    }
+
+    body.noreg-result-page .guest-result-numbers {
+        gap: 10px;
+        font-size: 17px;
+    }
+
+    body.noreg-result-page .new-calculation {
+        margin: 30px 0 0;
+        min-height: 46px;
+    }
+
+    /* Нижняя панель */
 
     body.noreg-result-page .scroll-right {
-        padding: 30px 22px;
+        padding: 28px 20px;
+        background: rgba(25, 21, 19, 0.84);
     }
 
     body.noreg-result-page .scroll-content-inner > h4 {
+        margin-bottom: 20px;
         font-size: 23px;
+    }
+
+    /* Аккордеоны */
+
+    body.noreg-result-page .portrait-accordions {
+        gap: 11px;
+    }
+
+    body.noreg-result-page .portrait-accordions .acc summary {
+        min-height: 52px;
+        padding: 14px 15px;
+        font-size: 16px;
+    }
+
+    body.noreg-result-page .portrait-accordions .acc-body {
+        padding: 3px 15px 18px;
+        font-size: 15px;
+        line-height: 1.65;
+    }
+
+    body.noreg-result-page .birth-day-heading {
+        flex-wrap: wrap;
+        gap: 8px 12px;
+    }
+
+    body.noreg-result-page .birth-day-notation {
+        font-size: 22px;
+    }
+
+    body.noreg-result-page .birth-day-section p {
+        font-size: 15px;
+        line-height: 1.65;
+    }
+}
+
+/* Узкие смартфоны */
+
+@media (max-width: 420px) {
+
+    body.noreg-result-page {
+        padding: 8px;
+    }
+
+    body.noreg-result-page .spread {
+        border-radius: 8px;
+    }
+
+    body.noreg-result-page .spread .scroll-left {
+        padding: 30px 18px 24px;
+    }
+
+    body.noreg-result-page .guest-result-title {
+        font-size: 29px;
+    }
+
+    body.noreg-result-page .guest-result-date {
+        font-size: 15px;
+        letter-spacing: 0.08em;
+    }
+
+    body.noreg-result-page .guest-result-numbers {
+        font-size: 16px;
+    }
+
+    body.noreg-result-page .scroll-right {
+        padding: 24px 14px;
+    }
+
+    body.noreg-result-page .scroll-content-inner > h4 {
+        font-size: 21px;
+    }
+
+    body.noreg-result-page .portrait-accordions .acc summary {
+        padding: 13px 12px;
+        font-size: 15px;
+    }
+
+    body.noreg-result-page .portrait-accordions .acc-body {
+        padding-right: 12px;
+        padding-left: 12px;
+        font-size: 14px;
+    }
+
+    body.noreg-result-page .birth-day-section p {
+        font-size: 14px;
     }
 }
