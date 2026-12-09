@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 {% block title %}Результат — Психоматрица{% endblock %}
 
@@ -109,9 +110,10 @@
 
   </div>
 </div>
-<!-- Скрытые блоки контента -->
-<!-- Вкладка: Начало -->
 
+<!-- Скрытые блоки контента -->
+
+<!-- Вкладка: Начало -->
 <div id="content-start" hidden>
   <article class="intro">
 
@@ -183,11 +185,6 @@
     </div>
 
   </article>
-</div>
-
-  <p class="wn">Рабочие числа: <strong>{{ wn | join(', ') }}</strong></p>
-
-  <a class="scroll-button new-calculation" href="{{ url_for('index') }}">Сделать другой расчёт</a>
 </div>
 
 
@@ -283,6 +280,7 @@
       </div>
     </details>
 
+
     <!-- 3. Число месяца -->
     <details class="acc" name="portrait">
       <summary>Число месяца</summary>
@@ -356,6 +354,7 @@
       </div>
     </details>
 
+
     <!-- 4. Число года -->
     <details class="acc" name="portrait">
       <summary>Число года</summary>
@@ -406,6 +405,7 @@
 
       </div>
     </details>
+
 
     <!-- 5. Число жизненного пути -->
     <details class="acc" name="portrait">
@@ -458,6 +458,7 @@
       </div>
     </details>
 
+
     <!-- 6. Энергетический обмен -->
     <details class="acc" name="portrait">
       <summary>Энергетический обмен</summary>
@@ -490,6 +491,8 @@
 
               {{ energy_exchange.classification }}
             </p>
+
+          </div>
 
           <div class="birth-day-section">
             <h5>Смысл показателя</h5>
@@ -524,6 +527,7 @@
 
       </div>
     </details>
+
 
     <!-- 7. Текущий год -->
     <details class="acc" name="portrait">
@@ -560,7 +564,6 @@
     "strong": "сильно", "overload": "перегруз",
     "empty": "пусто", "partial": "частично", "complete": "полно"
   } %}
-
 
 
   {# 1. Дата рождения и рабочие числа #}
@@ -772,8 +775,6 @@
 </div>
 
 
-
-
 <!-- Таб 4: Легенда -->
 <div id="content-legend" hidden>
   <h4>Легенда</h4>
@@ -817,13 +818,10 @@
 </div>
 
 
-
 <!-- Данные для Popup -->
 <script type="application/json" id="digitInfoData">
   {{ digit_info | tojson }}
 </script>
-
-
 
 
 <script>
